@@ -78,7 +78,7 @@ export function TiltCard({
       }}
       style={{ rotateX, rotateY, transformPerspective: 900 }}
       className={cn(
-        "group relative rounded-2xl border border-border bg-card transition-colors duration-300 hover:border-primary/40",
+        "group relative rounded-2xl border border-border bg-card/80 backdrop-blur-md transition-colors duration-300 hover:border-primary/40",
         className,
       )}
     >

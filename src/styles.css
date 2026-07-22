@@ -48,7 +48,7 @@
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.96 0 0);
   --surface: oklch(0.19 0 0);
-  --card: oklch(0.225 0 0);
+  --card: oklch(0.225 0 0 / 0.80);
   --card-foreground: oklch(0.96 0 0);
   --popover: oklch(0.19 0 0);
   --popover-foreground: oklch(0.96 0 0);
@@ -125,12 +125,35 @@
     backdrop-filter: blur(16px) saturate(160%);
     border: 1px solid rgba(255, 255, 255, 0.08);
   }
+
+  .bg-card {
+    background-color: oklch(0.225 0 0 / 0.80);
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+  }
 }
 
 /* Custom cursor — hide default on pointer-capable devices */
 @media (hover: hover) and (pointer: fine) {
   * {
     cursor: none;
+  }
+
+  /* Restore native cursor inside Radix portals (modals, dialogs, etc.)
+     as fallback in case the custom cursor is obscured */
+  [data-radix-portal] *,
+  [role="dialog"] *,
+  [data-state="open"][role="dialog"] * {
+    cursor: auto;
+  }
+
+  [data-radix-portal] a,
+  [data-radix-portal] button,
+  [data-radix-portal] [data-cursor-hover],
+  [role="dialog"] a,
+  [role="dialog"] button,
+  [role="dialog"] [data-cursor-hover] {
+    cursor: pointer;
   }
 }
 

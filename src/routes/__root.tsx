@@ -8,12 +8,14 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { motion } from "motion/react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CustomCursor } from "../components/custom-cursor";
 import { ScrollProgress } from "../components/scroll-progress";
 import { SmoothScroll } from "../components/smooth-scroll";
+import { Particles } from "@/components/ui/particles";
 
 function NotFoundComponent() {
   return (
@@ -135,10 +137,26 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <div className="pointer-events-none fixed inset-0 z-0">
         <div className="absolute inset-0 grid-bg" />
+        <Particles
+          className="absolute inset-0 z-0"
+          quantity={130}
+          ease={70}
+          color="#ff7a00"
+          refresh
+        />
         <div className="noise absolute inset-0 opacity-[0.04] mix-blend-overlay" />
-        <div
+        <motion.div
           className="absolute left-1/2 top-1/2 h-[600px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[150px]"
-          style={{ background: "radial-gradient(circle, rgba(255,122,0,0.22), transparent 70%)" }}
+          style={{ background: "radial-gradient(circle, rgba(255,122,0,0.28), transparent 70%)" }}
+          animate={{
+            opacity: [0.4, 1, 0.4],
+            scale: [0.94, 1.06, 0.94],
+          }}
+          transition={{
+            duration: 6,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
         />
       </div>
       <div className="relative z-10">

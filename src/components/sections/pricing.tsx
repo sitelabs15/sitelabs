@@ -1,109 +1,85 @@
-import { Check } from "lucide-react";
-import { Reveal, Stagger, StaggerItem } from "@/components/motion-primitives";
+import { Check, Calendar, MessageSquare, Video } from "lucide-react";
+import { Reveal } from "@/components/motion-primitives";
 import { Btn } from "@/components/btn";
-import { cn } from "@/lib/utils";
 
-const plans = [
-  {
-    name: "Startup",
-    price: "32,000",
-    desc: "Para lanzar con una base sólida y profesional.",
-    features: [
-      "Landing page premium",
-      "Diseño a medida",
-      "SEO técnico esencial",
-      "Optimización de velocidad",
-      "Soporte 30 días",
-    ],
-    featured: false,
-  },
-  {
-    name: "Professional",
-    price: "84,000",
-    desc: "Para empresas que buscan crecer con estrategia.",
-    features: [
-      "Sitio web multipágina",
-      "Branding + identidad",
-      "Integraciones e IA básica",
-      "Analítica y tracking",
-      "Automatizaciones",
-      "Soporte 90 días",
-    ],
-    featured: true,
-  },
-  {
-    name: "Premium",
-    price: "A medida",
-    desc: "Producto digital completo, sin límites.",
-    features: [
-      "Producto/plataforma a medida",
-      "IA avanzada y automatización",
-      "Campañas y paid media",
-      "Optimización continua (CRO)",
-      "Equipo dedicado",
-      "Soporte prioritario",
-    ],
-    featured: false,
-  },
+const benefits = [
+  "Análisis completo de tu negocio",
+  "Presupuesto real de los servicios que necesites",
+  "Plan de acción personalizado",
 ];
 
 export function Pricing() {
   return (
-    <section id="planes" className="relative py-28">
+    <section id="cotiza" className="relative py-28">
       <div className="mx-auto max-w-6xl px-6">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-medium text-primary">Planes</p>
+          <p className="text-sm font-medium text-primary">Contáctanos</p>
           <h2 className="mt-3 text-4xl font-semibold tracking-tight text-gradient sm:text-5xl">
-            Inversión clara, resultados medibles
+            Reserva una sesión personalizada
           </h2>
+          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+            Reserva una sesión por mensaje, llamada o videollamada en Zoom o Meet. Analizamos tu caso, te damos un presupuesto real y un plan de acción personalizado. El tiempo que necesites.
+          </p>
         </Reveal>
 
-        <Stagger className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-3">
-          {plans.map((p) => (
-            <StaggerItem key={p.name}>
-              <div
-                className={cn(
-                  "relative flex h-full flex-col rounded-3xl border p-8 transition-all duration-300",
-                  p.featured
-                    ? "border-primary/50 bg-card shadow-[0_0_60px_-20px_rgba(255,122,0,0.5)]"
-                    : "border-border bg-card hover:border-primary/30",
-                )}
-              >
-                {p.featured && (
-                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary px-3 py-1 text-xs font-medium text-primary-foreground">
-                    Más elegido
-                  </span>
-                )}
-                <h3 className="text-lg font-semibold text-foreground">{p.name}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{p.desc}</p>
-                <div className="mt-6 flex items-end gap-1">
-                  {p.price !== "A medida" && <span className="text-lg text-muted-foreground">$</span>}
-                  <span className="text-4xl font-semibold text-foreground">{p.price}</span>
-                  {p.price !== "A medida" && <span className="mb-1 text-sm text-muted-foreground">MXN</span>}
+        <Reveal className="mt-14 mx-auto max-w-3xl">
+          <div className="relative overflow-hidden rounded-3xl border border-primary/40 bg-card p-8 sm:p-12 shadow-[0_0_80px_-20px_rgba(255,122,0,0.35)]">
+            <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:items-center">
+              <div>
+                <div className="flex items-center gap-3 text-sm font-medium text-primary">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-primary/30 bg-primary/10">
+                    <Calendar className="h-4 w-4" />
+                  </div>
+                  <span>Sesión 1 a 1 sin compromiso</span>
                 </div>
-                <ul className="mt-6 flex-1 space-y-3">
-                  {p.features.map((f) => (
-                    <li key={f} className="flex items-start gap-3 text-sm text-muted-foreground">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                      {f}
+
+                <h3 className="mt-4 text-2xl font-bold text-foreground">
+                  ¿Qué incluye tu sesión?
+                </h3>
+
+                <ul className="mt-6 space-y-4">
+                  {benefits.map((benefit) => (
+                    <li key={benefit} className="flex items-start gap-3">
+                      <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary">
+                        <Check className="h-3.5 w-3.5" />
+                      </div>
+                      <span className="text-sm leading-relaxed text-muted-foreground">
+                        {benefit}
+                      </span>
                     </li>
                   ))}
                 </ul>
+              </div>
+
+              <div className="flex flex-col justify-center rounded-2xl border border-border bg-surface/60 p-6 backdrop-blur">
+                <p className="text-sm font-medium text-foreground text-center">
+                  Elige tu canal preferido:
+                </p>
+
+                <div className="mt-4 flex justify-center gap-4 text-xs text-muted-foreground">
+                  <span className="flex items-center gap-1.5 rounded-full border border-border bg-background/50 px-3 py-1.5">
+                    <MessageSquare className="h-3.5 w-3.5 text-primary" /> Mensaje
+                  </span>
+                  <span className="flex items-center gap-1.5 rounded-full border border-border bg-background/50 px-3 py-1.5">
+                    <Video className="h-3.5 w-3.5 text-primary" /> Zoom / Meet
+                  </span>
+                </div>
+
                 <div className="mt-8">
                   <Btn
                     as="a"
                     href="#contacto"
-                    variant={p.featured ? "primary" : "secondary"}
+                    variant="primary"
                     className="w-full"
-                    magnetic={false}
+                    size="lg"
                   >
-                    Agenda una llamada
+                    Agendar mi sesión
                   </Btn>
                 </div>
               </div>
-            </StaggerItem>
-          ))}
-        </Stagger>
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

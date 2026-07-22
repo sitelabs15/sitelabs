@@ -1,15 +1,15 @@
 import { Mail, MessageCircle, MapPin, Github, Twitter, Linkedin, Instagram } from "lucide-react";
 import { LabMark } from "@/components/lab-mark";
-import logo from "@/assets/logo-full-white.png.asset.json";
+import { MadeWithLoveBadge } from "@/components/made-with-love-badge";
 
 const cols = [
   {
     title: "Servicios",
-    links: ["Website", "Branding", "Inteligencia Artificial", "Paid Media", "Copywriting"],
+    links: ["Sitio Web", "Landing Pages", "Branding / Rebranding", "Tiendas en Línea", "Gestión de Tiendas"],
   },
   {
     title: "Empresa",
-    links: ["Proceso", "Casos de éxito", "Planes", "FAQ", "Contacto"],
+    links: ["Proceso", "Casos de éxito", "Cotiza", "FAQ", "Contacto"],
   },
 ];
 
@@ -62,8 +62,8 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="mt-12 flex flex-col gap-4 border-t border-border pt-8 text-sm text-muted-foreground md:flex-row md:items-center md:justify-between">
-          <div className="flex flex-wrap gap-6">
+        <div className="mt-12 flex flex-col items-center gap-6 border-t border-border pt-8 text-sm text-muted-foreground md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-wrap items-center justify-center gap-6 md:justify-start">
             <a href="mailto:hola@sitelabs.dev" className="flex items-center gap-2 hover:text-foreground" data-cursor-hover>
               <Mail className="h-4 w-4 text-primary" /> hola@sitelabs.dev
             </a>
@@ -74,6 +74,9 @@ export function Footer() {
               <MapPin className="h-4 w-4 text-primary" /> Remoto · Global
             </span>
           </div>
+
+          <MadeWithLoveBadge />
+
           <p>© {new Date().getFullYear()} SiteLabs. Todos los derechos reservados.</p>
         </div>
       </div>
