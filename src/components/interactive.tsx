@@ -47,10 +47,12 @@ export function TiltCard({
   children,
   className,
   glowColor = "255, 122, 0",
+  glowSize = 180,
 }: {
   children: ReactNode;
   className?: string;
   glowColor?: string;
+  glowSize?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const px = useMotionValue(0.5);
@@ -89,7 +91,7 @@ export function TiltCard({
           background: useTransform(
             [mx, my],
             ([x, y]) =>
-              `radial-gradient(340px circle at ${x} ${y}, rgba(${glowColor}, 0.14), transparent 70%)`,
+              `radial-gradient(${glowSize}px circle at ${x} ${y}, rgba(${glowColor}, 0.25), transparent 70%)`,
           ),
         }}
       />

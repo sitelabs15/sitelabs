@@ -1,5 +1,5 @@
 import { Reveal, Stagger, StaggerItem } from "@/components/motion-primitives";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Sparkles } from "lucide-react";
 import fintech from "@/assets/case-fintech.jpg";
 import ecommerce from "@/assets/case-ecommerce.jpg";
 import ai from "@/assets/case-ai.jpg";
@@ -8,23 +8,23 @@ const cases = [
   {
     img: fintech,
     category: "Fintech · Producto",
-    title: "Nordvault",
+    title: "Plataforma de pagos transfronterizos con foco en conversión",
     problem: "Un panel financiero lento y confuso que frenaba la adopción.",
     solution: "Rediseño completo del producto con arquitectura escalable y datos en tiempo real.",
-    results: ["+3.2x activación", "-58% tiempo de carga", "94 NPS"],
+    results: ["+42% conversion", "-35% tiempo de registro", "< 1s tiempo de carga"],
   },
   {
     img: ecommerce,
-    category: "E-commerce · Web",
-    title: "Lumen Store",
+    category: "E-Commerce · Marca",
+    title: "Rediseño visual y checkout optimizado para marca direct-to-consumer",
     problem: "Una tienda con alto tráfico pero conversión estancada.",
     solution: "Nueva experiencia de compra premium, checkout optimizado y campañas de retención.",
-    results: ["+41% conversión", "+27% ticket medio", "2x recurrencia"],
+    results: ["+68% ventas móviles", "+28% ticket promedio", "99 Lighthouse score"],
   },
   {
     img: ai,
-    category: "SaaS · Inteligencia Artificial",
-    title: "Quantia AI",
+    category: "B2B SaaS · IA & Automatización",
+    title: "Plataforma de inteligencia de mercado impulsada por IA",
     problem: "Automatizar análisis complejos sin perder claridad para el usuario.",
     solution: "Plataforma con IA integrada, visualizaciones inteligentes y flujos automatizados.",
     results: ["-70% trabajo manual", "+5x insights", "99 Lighthouse"],
@@ -38,7 +38,11 @@ export function CaseStudies() {
         <Reveal className="max-w-2xl">
           <p className="text-sm font-medium text-primary">Casos de éxito</p>
           <h2 className="mt-3 text-4xl font-semibold tracking-tight text-gradient sm:text-5xl">
-            Resultados que hablan por sí solos
+            <span className="relative inline-block highlight-orange font-bold">
+              Resultados
+              <Sparkles className="absolute -top-2.5 -right-4.5 h-4 w-4 text-primary animate-pulse" />
+            </span>{" "}
+            que hablan por sí solos
           </h2>
         </Reveal>
 

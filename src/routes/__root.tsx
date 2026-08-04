@@ -15,6 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CustomCursor } from "../components/custom-cursor";
 import { ScrollProgress } from "../components/scroll-progress";
 import { SmoothScroll } from "../components/smooth-scroll";
+import { SupportAgent } from "../components/support-agent";
 import { Particles } from "@/components/ui/particles";
 
 function NotFoundComponent() {
@@ -165,6 +166,7 @@ function RootComponent() {
         <CustomCursor />
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <Outlet />
+        <SupportAgent />
       </div>
     </QueryClientProvider>
   );

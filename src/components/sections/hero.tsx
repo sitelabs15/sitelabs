@@ -54,7 +54,12 @@ export function Hero() {
             transition={{ delay: 0.4, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             className="mt-6 text-balance text-5xl font-semibold leading-[1.02] tracking-tight text-gradient sm:text-6xl lg:text-7xl"
           >
-            Diseñamos experiencias digitales que hacen crecer negocios.
+            Diseñamos experiencias digitales que hacen{" "}
+            <span className="relative inline-block highlight-orange font-bold uppercase">
+              CRECER
+              <Sparkles className="absolute -top-3 -right-5 h-5 w-5 text-primary animate-pulse" />
+            </span>{" "}
+            negocios.
           </motion.h1>
 
           <motion.p

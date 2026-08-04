@@ -17,6 +17,7 @@ import {
   BookOpen,
   Store,
   ArrowRight,
+  Sparkles,
 } from "lucide-react";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion-primitives";
 import { TiltCard } from "@/components/interactive";
@@ -313,7 +314,12 @@ export function Services() {
         <Reveal className="max-w-2xl">
           <p className="text-sm font-medium text-primary">Servicios</p>
           <h2 className="mt-3 text-4xl font-semibold tracking-tight text-gradient sm:text-5xl">
-            Un laboratorio completo para tu presencia digital
+            Un laboratorio completo para tu{" "}
+            <span className="relative inline-block highlight-orange font-bold">
+              presencia
+              <Sparkles className="absolute -top-2.5 -right-4.5 h-4 w-4 text-primary animate-pulse" />
+            </span>{" "}
+            digital
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
             Cada disciplina trabaja conectada. Diseñamos interfaces donde el rendimiento y la
@@ -331,20 +337,45 @@ export function Services() {
                 data-cursor-hover
                 aria-label={`Ver detalles de ${s.title}`}
               >
-                <TiltCard className="flex h-full flex-col justify-between p-6">
-                  <div>
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-surface text-primary transition-colors duration-300 group-hover:border-primary/40">
-                      <s.icon className="h-5 w-5" />
+                <TiltCard className="relative flex h-full flex-col justify-between overflow-hidden p-6">
+                  {/* Diagonal Masked Image Layer */}
+                  {s.images && s.images[0] && (
+                    <div
+                      className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+                      style={{
+                        WebkitMaskImage:
+                          "linear-gradient(135deg, transparent 0%, transparent 38%, rgba(0,0,0,0.2) 47%, rgba(0,0,0,0.75) 58%, #000 68%, #000 100%)",
+                        maskImage:
+                          "linear-gradient(135deg, transparent 0%, transparent 38%, rgba(0,0,0,0.2) 47%, rgba(0,0,0,0.75) 58%, #000 68%, #000 100%)",
+                      }}
+                    >
+                      <img
+                        src={s.images[0]}
+                        alt=""
+                        aria-hidden="true"
+                        className="h-full w-full object-cover object-right pointer-events-none brightness-[0.7] saturate-[0.85] opacity-80 transition-all duration-700 ease-out group-hover:scale-[1.03] group-hover:opacity-100 group-hover:brightness-[0.85]"
+                      />
                     </div>
-                    <h3 className="mt-5 text-lg font-semibold text-foreground">{s.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
-                  </div>
-                  <div className="mt-6 flex items-center justify-between border-t border-border/40 pt-4">
-                    <span className="text-xs font-semibold text-primary transition-colors group-hover:text-primary-hover">
-                      Ver más detalles
-                    </span>
-                    <div className="flex h-7 w-7 items-center justify-center rounded-full bg-primary/10 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground group-hover:translate-x-0.5">
-                      <ArrowRight className="h-3.5 w-3.5" />
+                  )}
+
+                  {/* Card Content Layer */}
+                  <div className="relative z-10 flex h-full flex-col justify-between">
+                    <div>
+                      <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-surface/90 text-primary backdrop-blur-md transition-colors duration-300 group-hover:border-primary/40">
+                        <s.icon className="h-5 w-5" />
+                      </div>
+                      <div className="max-w-[62%] sm:max-w-[65%]">
+                        <h3 className="mt-5 text-lg font-semibold text-foreground">{s.title}</h3>
+                        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
+                      </div>
+                    </div>
+                    <div className="mt-6 flex items-center justify-between border-t border-border/40 pt-4">
+                      <span className="text-xs font-semibold text-primary transition-colors group-hover:text-primary-hover">
+                        Ver más detalles
+                      </span>
+                      <div className="flex h-7 w-7 items-center justify-center rounded-full bg-primary/10 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground group-hover:translate-x-0.5 shadow-md">
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </div>
                     </div>
                   </div>
                 </TiltCard>

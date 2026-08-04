@@ -1,4 +1,4 @@
-import { Star } from "lucide-react";
+import { Star, Sparkles } from "lucide-react";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion-primitives";
 
 const testimonials = [
@@ -8,23 +8,26 @@ const testimonials = [
     name: "Elena Márquez",
     role: "CEO",
     company: "Nordvault",
+    metric: "+42% conversión",
     initials: "EM",
   },
   {
     quote:
-      "Cada interacción está pensada. El equipo entiende negocio y tecnología por igual, algo muy poco común.",
-    name: "Daniel Ortiz",
+      "Su enfoque en diseño y velocidad es único. Lograron transmitir la esencia de nuestra marca con precisión.",
+    name: "Mateo Rivas",
     role: "Head of Growth",
-    company: "Lumen",
-    initials: "DO",
+    company: "Lumen Store",
+    metric: "+28% ticket medio",
+    initials: "MR",
   },
   {
     quote:
-      "Integraron IA sin humo: procesos más rápidos, decisiones más claras y un producto que la gente disfruta usar.",
-    name: "Sofía Rivas",
-    role: "Product Lead",
-    company: "Quantia",
-    initials: "SR",
+      "Automatizar los procesos de reporte con IA nos ahorró horas de trabajo semanal. Excelente ejecución.",
+    name: "Sofía Peralta",
+    role: "COO",
+    company: "Quantia AI",
+    metric: "-70% tareas manuales",
+    initials: "SP",
   },
 ];
 
@@ -35,7 +38,11 @@ export function Testimonials() {
         <Reveal className="max-w-2xl">
           <p className="text-sm font-medium text-primary">Testimonios</p>
           <h2 className="mt-3 text-4xl font-semibold tracking-tight text-gradient sm:text-5xl">
-            Confianza construida con resultados
+            <span className="relative inline-block highlight-orange font-bold">
+              Confianza
+              <Sparkles className="absolute -top-2.5 -right-4.5 h-4 w-4 text-primary animate-pulse" />
+            </span>{" "}
+            construida con resultados
           </h2>
         </Reveal>
 

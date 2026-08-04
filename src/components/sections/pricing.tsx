@@ -1,4 +1,4 @@
-import { Check, Calendar, MessageSquare, Video } from "lucide-react";
+import { Check, Calendar, MessageSquare, Video, Sparkles } from "lucide-react";
 import { Reveal } from "@/components/motion-primitives";
 import { Btn } from "@/components/btn";
 
@@ -15,7 +15,11 @@ export function Pricing() {
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="text-sm font-medium text-primary">Contáctanos</p>
           <h2 className="mt-3 text-4xl font-semibold tracking-tight text-gradient sm:text-5xl">
-            Reserva una sesión personalizada
+            Reserva una sesión{" "}
+            <span className="relative inline-block highlight-orange font-bold">
+              personalizada
+              <Sparkles className="absolute -top-2.5 -right-4.5 h-4 w-4 text-primary animate-pulse" />
+            </span>
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
             Reserva una sesión por mensaje, llamada o videollamada en Zoom o Meet. Analizamos tu caso, te damos un presupuesto real y un plan de acción personalizado. El tiempo que necesites.

@@ -25,6 +25,7 @@ interface ServiceModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   accentColor?: "orange" | "purple";
+  ctaUrl?: string;
 }
 
 function ImageCarousel({
@@ -58,7 +59,7 @@ function ImageCarousel({
             initial={{ opacity: 0, scale: 1.05 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.3 }}
           />
         </AnimatePresence>
 
@@ -70,32 +71,32 @@ function ImageCarousel({
         <>
           <button
             onClick={prev}
-            className="absolute left-3 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-white/80 backdrop-blur-sm transition-all hover:bg-black/70 hover:text-white"
+            className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full border border-border bg-surface/80 p-1.5 backdrop-blur-sm transition-colors hover:bg-surface"
             aria-label="Imagen anterior"
           >
-            <ChevronLeft className="h-5 w-5" />
+            <ChevronLeft className="h-4 w-4" />
           </button>
           <button
             onClick={next}
-            className="absolute right-3 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-white/80 backdrop-blur-sm transition-all hover:bg-black/70 hover:text-white"
+            className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full border border-border bg-surface/80 p-1.5 backdrop-blur-sm transition-colors hover:bg-surface"
             aria-label="Siguiente imagen"
           >
-            <ChevronRight className="h-5 w-5" />
+            <ChevronRight className="h-4 w-4" />
           </button>
 
           {/* Dots */}
-          <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5">
+          <div className="absolute bottom-2 left-1/2 flex -translate-x-1/2 gap-1.5">
             {images.map((_, i) => (
               <button
                 key={i}
                 onClick={() => setCurrent(i)}
                 className={cn(
-                  "h-1.5 rounded-full transition-all duration-300",
+                  "h-1.5 rounded-full transition-all",
                   i === current
                     ? isPurple
                       ? "w-6 bg-[#8A3FFC]"
                       : "w-6 bg-primary"
-                    : "w-1.5 bg-white/40 hover:bg-white/60",
+                    : "w-1.5 bg-foreground/40",
                 )}
                 aria-label={`Ver imagen ${i + 1}`}
               />
@@ -112,6 +113,7 @@ export function ServiceModal({
   open,
   onOpenChange,
   accentColor = "orange",
+  ctaUrl,
 }: ServiceModalProps) {
   if (!service) return null;
 
@@ -121,7 +123,8 @@ export function ServiceModal({
   const whatsappMessage = encodeURIComponent(
     `Hola, me interesa el servicio de ${service.title}. ¿Podrían darme más información?`,
   );
-  const whatsappUrl = `https://wa.me/5215512345678?text=${whatsappMessage}`;
+  const defaultWhatsappUrl = `https://wa.me/5215512345678?text=${whatsappMessage}`;
+  const finalCtaUrl = ctaUrl || (isPurple ? "https://automatika-nu.vercel.app/" : defaultWhatsappUrl);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -195,7 +198,7 @@ export function ServiceModal({
 
           {/* CTA Button */}
           <motion.a
-            href={whatsappUrl}
+            href={finalCtaUrl}
             target="_blank"
             rel="noopener noreferrer"
             className={cn(

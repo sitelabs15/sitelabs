@@ -5,6 +5,8 @@ import { LabMark } from "@/components/lab-mark";
 import logo from "@/assets/logo-full-white.png.asset.json";
 import { cn } from "@/lib/utils";
 
+import { Bot, Sparkles } from "lucide-react";
+
 const links = [
   { label: "Servicios", href: "#servicios" },
   { label: "Proceso", href: "#proceso" },
@@ -16,6 +18,10 @@ const links = [
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+
+  function openSupportAgent() {
+    window.dispatchEvent(new CustomEvent("open-ai-support"));
+  }
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -53,6 +59,15 @@ export function Navbar() {
               {l.label}
             </a>
           ))}
+
+          <button
+            onClick={openSupportAgent}
+            data-cursor-hover
+            className="flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1.5 text-xs font-semibold text-primary transition-all duration-300 hover:border-primary hover:bg-primary/20 hover:text-foreground"
+          >
+            <Bot className="h-3.5 w-3.5 animate-pulse" />
+            <span>Soporte IA</span>
+          </button>
         </div>
 
         <div className="hidden md:block">
@@ -92,6 +107,16 @@ export function Navbar() {
                 {l.label}
               </a>
             ))}
+            <button
+              onClick={() => {
+                setOpen(false);
+                openSupportAgent();
+              }}
+              className="flex items-center justify-center gap-2 rounded-lg bg-primary/10 border border-primary/30 px-4 py-3 text-sm font-semibold text-primary hover:bg-primary/20"
+            >
+              <Bot className="h-4 w-4 animate-pulse" />
+              <span>Chatear con Soporte IA</span>
+            </button>
             <div className="mt-2">
               <Btn as="a" href="#contacto" className="w-full" magnetic={false}>
                 Agenda una llamada

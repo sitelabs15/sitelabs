@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion-primitives";
+import { TiltCard } from "@/components/interactive";
 import { Bot, Workflow, FileText, Sparkles, Cpu, BarChart3, ExternalLink, ArrowRight } from "lucide-react";
 import automatikaLogo from "@/assets/automatikalogo.png";
 import { ServiceModal, type ServiceDetail } from "./service-modal";
@@ -140,7 +141,11 @@ export function AISection() {
           </div>
 
           <h2 className="mt-4 text-4xl font-semibold tracking-tight text-gradient sm:text-5xl">
-            Soluciones de Automatización con IA
+            Soluciones de Automatización con{" "}
+            <span className="relative inline-block highlight-purple font-bold">
+              IA
+              <Sparkles className="absolute -top-2.5 -right-4.5 h-4 w-4 text-[#8A3FFC] animate-pulse" />
+            </span>
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
             Diseñamos e implementamos flujos y agentes inteligentes que optimizan procesos,
@@ -158,30 +163,54 @@ export function AISection() {
                 data-cursor-hover
                 aria-label={`Ver detalles de ${s.title}`}
               >
-                <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card/80 backdrop-blur-md p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[rgba(138,63,252,0.4)] hover:shadow-[0_0_40px_-15px_rgba(138,63,252,0.3)]">
-                  <div
-                    className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100"
-                    style={{ background: "rgba(138,63,252,0.35)" }}
-                  />
-                  <div>
+                <TiltCard
+                  glowColor="138, 63, 252"
+                  className="relative flex h-full flex-col justify-between overflow-hidden p-6 hover:border-[rgba(138,63,252,0.4)] hover:shadow-[0_0_40px_-15px_rgba(138,63,252,0.3)]"
+                >
+                  {/* Diagonal Masked Image Layer */}
+                  {s.images && s.images[0] && (
                     <div
-                      className="flex h-11 w-11 items-center justify-center rounded-xl border border-[rgba(138,63,252,0.3)] bg-surface/80"
-                      style={{ color: "#8A3FFC" }}
+                      className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+                      style={{
+                        WebkitMaskImage:
+                          "linear-gradient(135deg, transparent 0%, transparent 38%, rgba(0,0,0,0.2) 47%, rgba(0,0,0,0.75) 58%, #000 68%, #000 100%)",
+                        maskImage:
+                          "linear-gradient(135deg, transparent 0%, transparent 38%, rgba(0,0,0,0.2) 47%, rgba(0,0,0,0.75) 58%, #000 68%, #000 100%)",
+                      }}
                     >
-                      <s.icon className="h-5 w-5" />
+                      <img
+                        src={s.images[0]}
+                        alt=""
+                        aria-hidden="true"
+                        className="h-full w-full object-cover object-right pointer-events-none brightness-[0.7] saturate-[0.85] opacity-80 transition-all duration-700 ease-out group-hover:scale-[1.03] group-hover:opacity-100 group-hover:brightness-[0.85]"
+                      />
                     </div>
-                    <h3 className="mt-5 text-lg font-semibold text-foreground">{s.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
-                  </div>
-                  <div className="mt-6 flex items-center justify-between border-t border-border/40 pt-4">
-                    <span className="text-xs font-semibold text-[#8A3FFC] transition-colors">
-                      Ver más detalles
-                    </span>
-                    <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#8A3FFC]/10 text-[#8A3FFC] transition-all duration-300 group-hover:bg-[#8A3FFC] group-hover:text-white group-hover:translate-x-0.5">
-                      <ArrowRight className="h-3.5 w-3.5" />
+                  )}
+
+                  {/* Card Content Layer */}
+                  <div className="relative z-10 flex h-full flex-col justify-between">
+                    <div>
+                      <div
+                        className="flex h-11 w-11 items-center justify-center rounded-xl border border-[rgba(138,63,252,0.3)] bg-surface/90 backdrop-blur-md"
+                        style={{ color: "#8A3FFC" }}
+                      >
+                        <s.icon className="h-5 w-5" />
+                      </div>
+                      <div className="max-w-[62%] sm:max-w-[65%]">
+                        <h3 className="mt-5 text-lg font-semibold text-foreground">{s.title}</h3>
+                        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
+                      </div>
+                    </div>
+                    <div className="mt-6 flex items-center justify-between border-t border-border/40 pt-4">
+                      <span className="text-xs font-semibold text-[#8A3FFC] transition-colors">
+                        Ver más detalles
+                      </span>
+                      <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#8A3FFC]/10 text-[#8A3FFC] transition-all duration-300 group-hover:bg-[#8A3FFC] group-hover:text-white group-hover:translate-x-0.5 shadow-md">
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </div>
                     </div>
                   </div>
-                </div>
+                </TiltCard>
               </button>
             </StaggerItem>
           ))}
@@ -204,7 +233,7 @@ export function AISection() {
             {/* Sliding "Visitar sitio" button on hover */}
             <div className="flex items-center transition-all duration-500 ease-out opacity-0 max-w-0 overflow-hidden group-hover:max-w-[160px] group-hover:opacity-100">
               <a
-                href="#"
+                href="https://automatika-nu.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cursor-hover
@@ -223,6 +252,7 @@ export function AISection() {
         open={modalOpen}
         onOpenChange={setModalOpen}
         accentColor="purple"
+        ctaUrl="https://automatika-nu.vercel.app/"
       />
     </section>
   );

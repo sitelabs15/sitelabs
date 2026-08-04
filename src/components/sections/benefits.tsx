@@ -25,7 +25,11 @@ export function Benefits() {
         <Reveal className="max-w-2xl">
           <p className="text-sm font-medium text-primary">Beneficios</p>
           <h2 className="mt-3 text-4xl font-semibold tracking-tight text-gradient sm:text-5xl">
-            La tecnología solo tiene valor cuando produce resultados
+            La tecnología solo tiene valor cuando produce{" "}
+            <span className="relative inline-block highlight-orange font-bold">
+              resultados
+              <Sparkles className="absolute -top-2.5 -right-4.5 h-4 w-4 text-primary animate-pulse" />
+            </span>
           </h2>
         </Reveal>
 
