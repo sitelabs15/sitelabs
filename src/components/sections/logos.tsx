@@ -3,14 +3,15 @@ import { Reveal } from "@/components/motion-primitives";
 import logoBlopi from "@/assets/marcas/Blopi.png";
 import logoAlpha from "@/assets/marcas/Logo alpha.png";
 import logoSliders from "@/assets/marcas/Sliders.png";
-import logoSpaceWings from "@/assets/marcas/Space wings letras DEF Blanco.png";
+import logoSpaceWings from "@/assets/marcas/Space wings.png";
 import logoBelahome from "@/assets/marcas/belahome.png";
 import logoFernanda from "@/assets/marcas/fernanda ainz style.png";
-import logoLavotenis from "@/assets/marcas/lavotenis.png";
+import logoLavotenis from "@/assets/marcas/lavotenis-logo-1.png";
 import logoLetrasBlanco from "@/assets/marcas/letras logo blanco.png";
-import logoM3M6 from "@/assets/marcas/m3m6.png";
-import logoPipirin from "@/assets/marcas/pipirin.png";
+import logoM3M6 from "@/assets/marcas/M3M6Ambiental-logo-1.png";
+import logoPipirin from "@/assets/marcas/pipirin-logo-1.png";
 import logoViken from "@/assets/marcas/viken.png";
+import logoReylim from "@/assets/marcas/Reylim-logo-2-Photoroom.png";
 
 const marcas = [
   { name: "Blopi", src: logoBlopi, scale: "max-h-10 sm:max-h-12" },
@@ -24,6 +25,7 @@ const marcas = [
   { name: "M3M6", src: logoM3M6, scale: "max-h-9 sm:max-h-11" },
   { name: "Pipirin", src: logoPipirin, scale: "max-h-10 sm:max-h-12" },
   { name: "Viken", src: logoViken, scale: "max-h-9 sm:max-h-11" },
+  { name: "Reylim", src: logoReylim, scale: "max-h-9 sm:max-h-11" },
 ];
 
 export function Logos() {

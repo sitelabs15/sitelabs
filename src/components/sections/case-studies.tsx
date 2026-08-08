@@ -1,20 +1,47 @@
+import { useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion-primitives";
-import { ArrowUpRight, Sparkles } from "lucide-react";
+import {
+  ArrowUpRight,
+  Sparkles,
+  ChevronDown,
+  ArrowRight,
+  Globe,
+  LayoutTemplate,
+  Palette,
+  Video,
+  Clapperboard,
+  Mail,
+  Megaphone,
+  PenLine,
+  Rocket,
+  HandCoins,
+  Send,
+  Box,
+  ShoppingCart,
+  CreditCard,
+  BookOpen,
+  Store,
+} from "lucide-react";
+import { cn } from "@/lib/utils";
 import fintech from "@/assets/case-fintech.jpg";
 import ecommerce from "@/assets/case-ecommerce.jpg";
 import ai from "@/assets/case-ai.jpg";
+import caseIdentity from "@/assets/casos de exito/tarjeta1.png";
+import caseCard2 from "@/assets/casos de exito/tarjeta2.png";
+import caseCard3 from "@/assets/casos de exito/tarjeta3.png";
 
 const cases = [
   {
-    img: fintech,
-    category: "Fintech · Producto",
-    title: "Plataforma de pagos transfronterizos con foco en conversión",
-    problem: "Un panel financiero lento y confuso que frenaba la adopción.",
-    solution: "Rediseño completo del producto con arquitectura escalable y datos en tiempo real.",
-    results: ["+42% conversion", "-35% tiempo de registro", "< 1s tiempo de carga"],
+    img: caseIdentity,
+    category: "Diseño & Desarrollo · Marca",
+    title: "Páginas Web con Identidad",
+    problem: "Sitios estáticos y genéricos que no transmiten la esencia de la marca ni generan confianza.",
+    solution: "Desarrollo a medida con identidad visual de impacto, código optimizado y estructura orientada a conversión.",
+    results: ["100% Identidad Única", "Carga en < 1s", "+45% conversión"],
   },
   {
-    img: ecommerce,
+    img: caseCard2,
     category: "E-Commerce · Marca",
     title: "Rediseño visual y checkout optimizado para marca direct-to-consumer",
     problem: "Una tienda con alto tráfico pero conversión estancada.",
@@ -22,16 +49,37 @@ const cases = [
     results: ["+68% ventas móviles", "+28% ticket promedio", "99 Lighthouse score"],
   },
   {
-    img: ai,
-    category: "B2B SaaS · IA & Automatización",
-    title: "Plataforma de inteligencia de mercado impulsada por IA",
-    problem: "Automatizar análisis complejos sin perder claridad para el usuario.",
-    solution: "Plataforma con IA integrada, visualizaciones inteligentes y flujos automatizados.",
-    results: ["-70% trabajo manual", "+5x insights", "99 Lighthouse"],
+    img: caseCard3,
+    category: "Ecosistema Digital 360° · Todo Incluido",
+    title: "Todo lo necesario para tu presencia digital",
+    problem: "Gestionar múltiples proveedores para imágenes, videos, pasarelas de pago y desarrollo entorpece el lanzamiento.",
+    solution: "Solución integral: diseño visual, mockups, producción multimedia, procesadores de pago e infraestructura lista para vender.",
+    results: ["Ecosistema 360°", "Pagos Integrados", "Assets Multimedia Premium"],
   },
 ];
 
+const servicesList = [
+  { name: "Sitio Web", icon: Globe, category: "Sitios Web" },
+  { name: "Landing Pages", icon: LayoutTemplate, category: "Landing Pages" },
+  { name: "Branding / Rebranding", icon: Palette, category: "Branding" },
+  { name: "Video", icon: Video, category: "Branding" },
+  { name: "Animación", icon: Clapperboard, category: "Branding" },
+  { name: "Email Marketing", icon: Mail, category: "Landing Pages" },
+  { name: "Publicidad Digital", icon: Megaphone, category: "Landing Pages" },
+  { name: "Redacción Publicitaria", icon: PenLine, category: "Landing Pages" },
+  { name: "Campañas", icon: Rocket, category: "Landing Pages" },
+  { name: "Formularios de Donación", icon: HandCoins, category: "Sitios Web" },
+  { name: "Correo Directo", icon: Send, category: "Branding" },
+  { name: "Renders de Productos", icon: Box, category: "Branding" },
+  { name: "Tiendas en Línea", icon: ShoppingCart, category: "E-Commerce" },
+  { name: "Pasarelas de Pago", icon: CreditCard, category: "E-Commerce" },
+  { name: "Blogs Web", icon: BookOpen, category: "Sitios Web" },
+  { name: "Gestión de Tiendas", icon: Store, category: "E-Commerce" },
+];
+
 export function CaseStudies() {
+  const [showMoreResults, setShowMoreResults] = useState(false);
+
   return (
     <section className="relative py-28">
       <div className="mx-auto max-w-6xl px-6">
@@ -91,6 +139,76 @@ export function CaseStudies() {
             </StaggerItem>
           ))}
         </Stagger>
+
+        {/* Botón para ver más resultados */}
+        <div className="mt-12 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setShowMoreResults(!showMoreResults)}
+            className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-primary text-primary-foreground font-semibold shadow-lg hover:shadow-primary/25 transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
+          >
+            <span>{showMoreResults ? "Ocultar resultados" : "Ver más resultados"}</span>
+            <ChevronDown
+              className={cn(
+                "h-5 w-5 transition-transform duration-300",
+                showMoreResults && "rotate-180"
+              )}
+            />
+          </button>
+        </div>
+
+        {/* Lista desplegable de Proyectos hechos por Sitelabs */}
+        <AnimatePresence>
+          {showMoreResults && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.4, ease: "easeInOut" }}
+              className="overflow-hidden mt-12 pt-8 border-t border-border/60"
+            >
+              <div className="text-center max-w-xl mx-auto mb-10">
+                <h3 className="text-2xl font-bold text-foreground sm:text-3xl">
+                  Proyectos hechos por Sitelabs
+                </h3>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Explora nuestros proyectos y soluciones especializadas por cada categoría de servicio.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {servicesList.map((service) => (
+                  <a
+                    key={service.name}
+                    href={`/proyectos?categoria=${encodeURIComponent(service.category)}`}
+                    className="group relative flex items-center justify-between p-5 rounded-2xl border border-border/80 bg-card/90 hover:bg-card hover:border-primary/50 transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-0.5 cursor-pointer"
+                  >
+                    <div className="flex items-center gap-3.5">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors duration-300">
+                        <service.icon className="h-5 w-5" />
+                      </div>
+                      <span className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">
+                        Ver proyectos de {service.name}
+                      </span>
+                    </div>
+                    <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all duration-300 shrink-0" />
+                  </a>
+                ))}
+              </div>
+
+              {/* Botón a la subpágina de proyectos */}
+              <div className="mt-10 flex justify-center">
+                <a
+                  href="/proyectos"
+                  className="inline-flex items-center gap-3 px-8 py-4 rounded-full border border-primary/40 bg-primary/10 hover:bg-primary text-primary hover:text-primary-foreground font-semibold shadow-lg hover:shadow-primary/20 transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
+                >
+                  <span>Ver página de proyectos</span>
+                  <ArrowRight className="h-5 w-5" />
+                </a>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </section>
   );

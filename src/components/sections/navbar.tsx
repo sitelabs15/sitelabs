@@ -8,11 +8,13 @@ import { cn } from "@/lib/utils";
 import { Bot, Sparkles } from "lucide-react";
 
 const links = [
-  { label: "Servicios", href: "#servicios" },
-  { label: "Proceso", href: "#proceso" },
-  { label: "Cotiza", href: "#cotiza" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Contacto", href: "#contacto" },
+  { label: "Proyectos", href: "/proyectos" },
+  { label: "Nosotros", href: "/nosotros" },
+  { label: "Servicios", href: "/#servicios" },
+  { label: "Proceso", href: "/#proceso" },
+  { label: "Cotiza", href: "/#cotiza" },
+  { label: "FAQ", href: "/#faq" },
+  { label: "Contacto", href: "/#contacto" },
 ];
 
 export function Navbar() {
@@ -43,7 +45,7 @@ export function Navbar() {
           scrolled ? "glass shadow-lg" : "border border-transparent bg-transparent",
         )}
       >
-        <a href="#top" className="flex items-center gap-2" data-cursor-hover aria-label="SiteLabs inicio">
+        <a href="/" className="flex items-center gap-2" data-cursor-hover aria-label="SiteLabs inicio">
           <LabMark className="h-8 w-8" hoverPlay />
           <span className="hidden text-lg font-bold tracking-tight sm:block">SiteLabs</span>
         </a>
