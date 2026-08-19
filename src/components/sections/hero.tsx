@@ -1,102 +1,216 @@
-import { motion } from "motion/react";
+import { useRef, useEffect } from "react";
 import { Code2, BarChart3, Sparkles, Palette, Globe, Zap } from "lucide-react";
 import { Btn } from "@/components/btn";
 import { LabMark } from "@/components/lab-mark";
+import { gsap, prefersReducedMotion } from "@/lib/motion-system";
 
 function FloatCard({
   children,
   className,
   delay = 0,
-  amp = 14,
+  amp = 12,
 }: {
   children: React.ReactNode;
   className?: string;
   delay?: number;
   amp?: number;
 }) {
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || prefersReducedMotion()) return;
+
+    const el = cardRef.current;
+    if (!el) return;
+
+    const anim = gsap.to(el, {
+      y: -amp,
+      duration: 3 + delay * 1.5,
+      repeat: -1,
+      yoyo: true,
+      ease: "sine.inOut",
+      delay: delay * 0.5,
+    });
+
+    return () => {
+      anim.kill();
+    };
+  }, [delay, amp]);
+
   return (
-    <motion.div
-      className={`glass absolute rounded-2xl p-4 ${className ?? ""}`}
-      initial={{ opacity: 0, scale: 0.9, y: 20 }}
-      animate={{ opacity: 1, scale: 1, y: [0, -amp, 0] }}
-      transition={{
-        opacity: { delay: 0.6 + delay, duration: 0.7 },
-        scale: { delay: 0.6 + delay, duration: 0.7 },
-        y: { duration: 6 + delay * 2, repeat: Infinity, ease: "easeInOut", delay },
-      }}
+    <div
+      ref={cardRef}
+      className={`hero-card glass absolute rounded-2xl p-4 shadow-xl border border-border/80 ${className ?? ""}`}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }
 
 export function Hero() {
-  return (
-    <section id="top" className="relative flex min-h-screen items-center overflow-hidden pt-28">
-      {/* Backgrounds */}
-      {/* Backgrounds handled globally */}
+  const heroRef = useRef<HTMLElement>(null);
+  const eyebrowRef = useRef<HTMLDivElement>(null);
+  const headlineRef = useRef<HTMLHeadingElement>(null);
+  const highlightRef = useRef<HTMLSpanElement>(null);
+  const descRef = useRef<HTMLParagraphElement>(null);
+  const btnsRef = useRef<HTMLDivElement>(null);
+  const labmarkRef = useRef<HTMLDivElement>(null);
 
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const ctx = gsap.context(() => {
+      const reduced = prefersReducedMotion();
+
+      if (reduced) {
+        gsap.set(
+          [
+            eyebrowRef.current,
+            headlineRef.current,
+            highlightRef.current,
+            descRef.current,
+            btnsRef.current,
+            labmarkRef.current,
+            ".hero-card",
+          ],
+          { opacity: 1, y: 0, scale: 1 }
+        );
+        return;
+      }
+
+      const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
+
+      // 1. Eyebrow
+      if (eyebrowRef.current) {
+        tl.fromTo(
+          eyebrowRef.current,
+          { opacity: 0, y: 14 },
+          { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" },
+          0.1
+        );
+      }
+
+      // 2. Headline
+      if (headlineRef.current) {
+        tl.fromTo(
+          headlineRef.current,
+          { opacity: 0, y: 24 },
+          { opacity: 1, y: 0, duration: 0.85, ease: "power4.out" },
+          0.2
+        );
+      }
+
+      // 4. Description
+      if (descRef.current) {
+        tl.fromTo(
+          descRef.current,
+          { opacity: 0, y: 18 },
+          { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" },
+          0.5
+        );
+      }
+
+      // 5. CTA Buttons
+      if (btnsRef.current) {
+        tl.fromTo(
+          btnsRef.current,
+          { opacity: 0, y: 16 },
+          { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" },
+          0.65
+        );
+      }
+
+      // 6. LabMark Center
+      if (labmarkRef.current) {
+        tl.fromTo(
+          labmarkRef.current,
+          { opacity: 0, scale: 0.8 },
+          { opacity: 1, scale: 1, duration: 0.9, ease: "power3.out" },
+          0.35
+        );
+      }
+
+      // 7. Tech cards
+      tl.fromTo(
+        ".hero-card",
+        { opacity: 0, scale: 0.9, y: 20 },
+        { opacity: 1, scale: 1, y: 0, duration: 0.8, stagger: 0.08, ease: "power3.out" },
+        0.45
+      );
+    }, heroRef);
+
+    return () => {
+      ctx.revert();
+    };
+  }, []);
+
+  return (
+    <section
+      ref={heroRef}
+      id="top"
+      className="relative flex min-h-screen items-center overflow-hidden pt-28"
+    >
       <div className="relative mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-2">
+        {/* Left Column */}
         <div>
-          <motion.div
-            initial={{ opacity: 0, y: 16, filter: "blur(8px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            transition={{ delay: 0.3, duration: 0.7 }}
+          <div
+            ref={eyebrowRef}
             className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/60 px-4 py-1.5 text-xs text-muted-foreground backdrop-blur"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-primary" />
             Laboratorio de productos digitales
-          </motion.div>
+          </div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 22, filter: "blur(12px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            transition={{ delay: 0.4, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          <h1
+            ref={headlineRef}
             className="mt-6 text-balance text-5xl font-semibold leading-[1.02] tracking-tight text-gradient sm:text-6xl lg:text-7xl"
           >
             Diseñamos experiencias digitales que hacen{" "}
-            <span className="relative inline-block highlight-orange font-bold uppercase">
+            <span
+              ref={highlightRef}
+              className="relative inline-block highlight-orange font-bold uppercase"
+            >
               CRECER
               <Sparkles className="absolute -top-3 -right-5 h-5 w-5 text-primary animate-pulse" />
             </span>{" "}
             negocios.
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 18, filter: "blur(8px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            transition={{ delay: 0.55, duration: 0.8 }}
+          <p
+            ref={descRef}
             className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground"
           >
             Desarrollamos sitios web premium, branding, inteligencia artificial y estrategias
             digitales para empresas que buscan destacar.
-          </motion.p>
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.7, duration: 0.7 }}
+          <div
+            ref={btnsRef}
             className="mt-9 flex flex-wrap items-center gap-4"
           >
-            <Btn as="a" href="#contacto" size="lg">
-              Agenda una llamada
+            <Btn
+              as="a"
+              href="https://wa.me/522212829599?text=Hola,%20me%20gustar%C3%ADa%20agendar%20una%20consulta"
+              target="_blank"
+              rel="noopener noreferrer"
+              size="lg"
+            >
+              Agenda una consulta
             </Btn>
             <Btn as="a" href="#servicios" size="lg" variant="secondary">
               Ver servicios
             </Btn>
-          </motion.div>
+          </div>
         </div>
 
-        {/* Tech composition */}
+        {/* Right Column: Tech composition */}
         <div className="relative hidden h-[500px] lg:block" aria-hidden>
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.5, duration: 0.9 }}
+          <div
+            ref={labmarkRef}
             className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
           >
             <LabMark className="h-40 w-40 opacity-90" hoverPlay />
-          </motion.div>
+          </div>
 
           <FloatCard className="left-0 top-6 w-56" delay={0}>
             <div className="mb-2 flex items-center gap-2 text-primary">
@@ -114,20 +228,18 @@ export function Hero() {
               <BarChart3 className="h-4 w-4 text-primary" />
               <span className="text-xs font-medium text-foreground">Analytics</span>
             </div>
-            <div className="flex items-end gap-1.5">
+            <div className="flex h-12 items-end gap-1.5">
               {[40, 65, 45, 80, 55, 95].map((h, i) => (
-                <motion.span
+                <span
                   key={i}
-                  className="w-3 rounded-sm bg-primary/70"
-                  initial={{ height: 4 }}
-                  animate={{ height: h }}
-                  transition={{ delay: 1 + i * 0.08, duration: 0.6 }}
+                  style={{ height: `${h}%` }}
+                  className="w-3 rounded-sm bg-primary/70 transition-all duration-300"
                 />
               ))}
             </div>
           </FloatCard>
 
-          <FloatCard className="bottom-16 right-4 w-56" delay={1} amp={18}>
+          <FloatCard className="bottom-16 right-4 w-56" delay={1} amp={16}>
             <div className="flex items-center gap-2">
               <Sparkles className="h-4 w-4" style={{ color: "#8A3FFC" }} />
               <span className="text-xs font-medium text-foreground">AI Assistant</span>
@@ -136,11 +248,12 @@ export function Hero() {
               Optimizando conversión en tiempo real…
             </p>
             <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-surface">
-              <motion.div
-                className="h-full rounded-full"
-                style={{ background: "#8A3FFC" }}
-                animate={{ width: ["10%", "90%", "10%"] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+              <div
+                className="h-full rounded-full animate-pulse"
+                style={{
+                  background: "linear-gradient(90deg, #8A3FFC, #ff7a00)",
+                  width: "75%",
+                }}
               />
             </div>
           </FloatCard>

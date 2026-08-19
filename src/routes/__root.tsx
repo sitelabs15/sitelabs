@@ -11,8 +11,6 @@ import { useEffect, type ReactNode } from "react";
 import { motion } from "motion/react";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
-import { CustomCursor } from "../components/custom-cursor";
 import { ScrollProgress } from "../components/scroll-progress";
 import { SmoothScroll } from "../components/smooth-scroll";
 import { SupportAgent } from "../components/support-agent";
@@ -140,18 +138,21 @@ function RootComponent() {
         <div className="absolute inset-0 grid-bg" />
         <Particles
           className="absolute inset-0 z-0"
-          quantity={130}
+          quantity={35}
           ease={70}
           color="#ff7a00"
           refresh
         />
         <div className="noise absolute inset-0 opacity-[0.04] mix-blend-overlay" />
         <motion.div
-          className="absolute left-1/2 top-1/2 h-[600px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[150px]"
-          style={{ background: "radial-gradient(circle, rgba(255,122,0,0.28), transparent 70%)" }}
+          className="absolute left-1/2 top-1/2 h-[600px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[150px] pointer-events-none"
+          style={{
+            background: "radial-gradient(circle, rgba(255,122,0,0.28), transparent 70%)",
+            willChange: "transform, opacity",
+          }}
           animate={{
-            opacity: [0.4, 1, 0.4],
-            scale: [0.94, 1.06, 0.94],
+            opacity: [0.45, 0.95, 0.45],
+            scale: [0.95, 1.05, 0.95],
           }}
           transition={{
             duration: 6,
@@ -163,7 +164,6 @@ function RootComponent() {
       <div className="relative z-10">
         <SmoothScroll />
         <ScrollProgress />
-        <CustomCursor />
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <Outlet />
         <SupportAgent />

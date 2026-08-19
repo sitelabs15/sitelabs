@@ -72,7 +72,9 @@ export function Pricing() {
                 <div className="mt-8">
                   <Btn
                     as="a"
-                    href="#contacto"
+                    href="https://wa.me/522212829599?text=Hola,%20me%20gustar%C3%ADa%20agendar%20una%20consulta"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     variant="primary"
                     className="w-full"
                     size="lg"

@@ -123,7 +123,7 @@ export function ServiceModal({
   const whatsappMessage = encodeURIComponent(
     `Hola, me interesa el servicio de ${service.title}. ¿Podrían darme más información?`,
   );
-  const defaultWhatsappUrl = `https://wa.me/5215512345678?text=${whatsappMessage}`;
+  const defaultWhatsappUrl = `https://wa.me/522212829599?text=${whatsappMessage}`;
   const finalCtaUrl = ctaUrl || (isPurple ? "https://automatika-nu.vercel.app/" : defaultWhatsappUrl);
 
   return (

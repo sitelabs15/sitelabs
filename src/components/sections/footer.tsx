@@ -1,6 +1,8 @@
-import { Mail, MessageCircle, MapPin, Linkedin, Instagram, Youtube } from "lucide-react";
+import { useRef, useEffect } from "react";
+import { Mail, MessageCircle, MapPin, Linkedin, Instagram, Youtube, ArrowRight } from "lucide-react";
 import { LabMark } from "@/components/lab-mark";
 import { MadeWithLoveBadge } from "@/components/made-with-love-badge";
+import { gsap, ScrollTrigger, prefersReducedMotion } from "@/lib/motion-system";
 
 function XIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -29,23 +31,73 @@ const socialLinks = [
 const cols = [
   {
     title: "Servicios",
-    links: ["Sitio Web", "Landing Pages", "Branding / Rebranding", "Tiendas en Línea", "Gestión de Tiendas"],
+    links: [
+      { label: "Sitio Web", href: "/#servicios" },
+      { label: "Branding / Rebranding", href: "/#servicios" },
+      { label: "Tiendas en Línea", href: "/#servicios" },
+      { label: "Renders de Productos", href: "/#servicios" },
+      { label: "Pasarelas de Pago", href: "/#servicios" },
+    ],
   },
   {
     title: "Empresa",
-    links: ["Proceso", "Casos de éxito", "Cotiza", "FAQ", "Contacto"],
+    links: [
+      { label: "Proceso", href: "/#proceso" },
+      { label: "Casos de éxito", href: "/proyectos" },
+      { label: "Cotiza", href: "/#cotizador" },
+      { label: "FAQ", href: "/#faq" },
+      { label: "Contacto", href: "mailto:contacto@sitelabs.com.mx" },
+    ],
   },
 ];
 
 export function Footer() {
+  const footerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const ctx = gsap.context(() => {
+      const reduced = prefersReducedMotion();
+
+      if (reduced) {
+        gsap.set(".footer-anim-item", { opacity: 1, y: 0 });
+        return;
+      }
+
+      ScrollTrigger.create({
+        trigger: footerRef.current,
+        start: "top 92%",
+        once: true,
+        animation: gsap.fromTo(
+          ".footer-anim-item",
+          { opacity: 0, y: 15 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.7,
+            stagger: 0.08,
+            ease: "power2.out",
+          }
+        ),
+      });
+    }, footerRef);
+
+    return () => {
+      ctx.revert();
+    };
+  }, []);
+
   return (
-    <footer className="relative z-10 bg-background border-t border-border py-16">
+    <footer ref={footerRef} className="relative z-10 bg-background border-t border-border py-16">
       <div className="mx-auto max-w-6xl px-6">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-4">
-          <div className="lg:col-span-2">
-            <a href="/" className="flex items-center gap-2" data-cursor-hover>
-              <LabMark className="h-9 w-9" hoverPlay />
-              <span className="text-xl font-bold tracking-tight">SiteLabs</span>
+          <div className="footer-anim-item lg:col-span-2 opacity-0 will-change-transform">
+            <a href="/" className="flex items-center gap-2 group w-fit" data-cursor-hover>
+              <LabMark className="h-9 w-9 transition-transform duration-300 group-hover:scale-105" hoverPlay />
+              <span className="text-xl font-bold tracking-tight text-foreground transition-colors group-hover:text-primary">
+                SiteLabs
+              </span>
             </a>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
               Un laboratorio de productos digitales. Diseñamos experiencias donde el rendimiento y la
@@ -58,7 +110,7 @@ export function Footer() {
                   href={item.href}
                   aria-label={item.label}
                   data-cursor-hover
-                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted-foreground transition-all duration-300 hover:border-primary/40 hover:text-primary hover:scale-105"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted-foreground transition-all duration-300 hover:border-primary/50 hover:bg-primary/10 hover:text-primary hover:scale-105"
                 >
                   <item.icon className="h-4 w-4" />
                 </a>
@@ -67,17 +119,21 @@ export function Footer() {
           </div>
 
           {cols.map((c) => (
-            <div key={c.title}>
-              <h4 className="text-sm font-semibold text-foreground">{c.title}</h4>
+            <div key={c.title} className="footer-anim-item opacity-0 will-change-transform">
+              <h4 className="text-sm font-semibold text-foreground tracking-wide uppercase">{c.title}</h4>
               <ul className="mt-4 space-y-3">
                 {c.links.map((l) => (
-                  <li key={l}>
+                  <li key={l.label}>
                     <a
-                      href="/#servicios"
+                      href={l.href}
                       data-cursor-hover
-                      className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                      className="group relative inline-flex items-center text-sm text-muted-foreground transition-colors duration-200 hover:text-foreground"
                     >
-                      {l}
+                      <span className="relative pb-0.5">
+                        {l.label}
+                        <span className="absolute bottom-0 left-0 h-[1.5px] w-0 bg-primary transition-all duration-300 ease-out group-hover:w-full" />
+                      </span>
+                      <ArrowRight className="h-3 w-3 opacity-0 -translate-x-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-1.5 text-primary ml-0.5" />
                     </a>
                   </li>
                 ))}
@@ -86,13 +142,25 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="mt-12 flex flex-col items-center gap-6 border-t border-border pt-8 text-sm text-muted-foreground md:flex-row md:items-center md:justify-between">
+        <div className="footer-anim-item mt-12 flex flex-col items-center gap-6 border-t border-border pt-8 text-sm text-muted-foreground md:flex-row md:items-center md:justify-between opacity-0 will-change-transform">
           <div className="flex flex-wrap items-center justify-center gap-6 md:justify-start">
-            <a href="mailto:hola@sitelabs.dev" className="flex items-center gap-2 hover:text-foreground" data-cursor-hover>
-              <Mail className="h-4 w-4 text-primary" /> hola@sitelabs.dev
+            <a
+              href="mailto:contacto@sitelabs.com.mx"
+              className="flex items-center gap-2 hover:text-foreground transition-colors group"
+              data-cursor-hover
+            >
+              <Mail className="h-4 w-4 text-primary transition-transform duration-300 group-hover:scale-110" />
+              <span>contacto@sitelabs.com.mx</span>
             </a>
-            <a href="#" className="flex items-center gap-2 hover:text-foreground" data-cursor-hover>
-              <MessageCircle className="h-4 w-4 text-primary" /> WhatsApp
+            <a
+              href="https://wa.me/522212829599"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 hover:text-foreground transition-colors group"
+              data-cursor-hover
+            >
+              <MessageCircle className="h-4 w-4 text-primary transition-transform duration-300 group-hover:scale-110" />
+              <span>WhatsApp</span>
             </a>
             <span className="flex items-center gap-2">
               <MapPin className="h-4 w-4 text-primary" /> Remoto · Global
@@ -101,7 +169,7 @@ export function Footer() {
 
           <MadeWithLoveBadge />
 
-          <p>© {new Date().getFullYear()} SiteLabs. Todos los derechos reservados.</p>
+          <p className="text-xs text-muted-foreground/80">© {new Date().getFullYear()} SiteLabs. Todos los derechos reservados.</p>
         </div>
       </div>
     </footer>

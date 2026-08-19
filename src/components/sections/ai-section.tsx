@@ -1,9 +1,8 @@
-import { useState } from "react";
-import { Reveal, Stagger, StaggerItem } from "@/components/motion-primitives";
-import { TiltCard } from "@/components/interactive";
+import { useState, useRef, useEffect } from "react";
 import { Bot, Workflow, FileText, Sparkles, Cpu, BarChart3, ExternalLink, ArrowRight } from "lucide-react";
 import automatikaLogo from "@/assets/automatikalogo.png";
 import { ServiceModal, type ServiceDetail } from "./service-modal";
+import { gsap, ScrollTrigger, prefersReducedMotion, isDesktopPointer } from "@/lib/motion-system";
 
 import imgWebsite from "@/assets/service-website.png";
 import imgLanding from "@/assets/service-landing.png";
@@ -117,107 +116,380 @@ const aiServices: ServiceDetail[] = [
   },
 ];
 
+function AICardItem({
+  service,
+  index,
+  onClick,
+}: {
+  service: ServiceDetail;
+  index: number;
+  onClick: () => void;
+}) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const imgRef = useRef<HTMLImageElement>(null);
+  const [mousePos, setMousePos] = useState({ x: 50, y: 50, active: false });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!isDesktopPointer() || prefersReducedMotion()) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    setMousePos({ x, y, active: true });
+
+    if (imgRef.current) {
+      const moveX = (e.clientX - rect.left - rect.width / 2) * 0.04;
+      const moveY = (e.clientY - rect.top - rect.height / 2) * 0.04;
+      imgRef.current.style.transform = `scale(1.04) translate3d(${moveX}px, ${moveY}px, 0)`;
+    }
+  };
+
+  const handleMouseLeave = () => {
+    setMousePos((prev) => ({ ...prev, active: false }));
+    if (imgRef.current) {
+      imgRef.current.style.transform = "scale(1) translate3d(0, 0, 0)";
+    }
+  };
+
+  return (
+    <div
+      ref={cardRef}
+      data-ai-card
+      data-index={index}
+      className="ai-card-reveal h-full opacity-0 will-change-transform"
+    >
+      <button
+        type="button"
+        className="w-full text-left h-full group"
+        onClick={onClick}
+        data-cursor-hover
+        aria-label={`Ver detalles de ${service.title}`}
+      >
+        <div
+          onMouseMove={handleMouseMove}
+          onMouseLeave={handleMouseLeave}
+          className="relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[rgba(138,63,252,0.22)] bg-card/80 p-6 backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-1.5 hover:scale-[1.015] hover:border-[rgba(138,63,252,0.55)] hover:shadow-[0_0_35px_-10px_rgba(138,63,252,0.35)]"
+        >
+          {/* Reactive Purple Spotlight Glow */}
+          {mousePos.active && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 z-0 transition-opacity duration-300"
+              style={{
+                background: `radial-gradient(220px circle at ${mousePos.x}% ${mousePos.y}%, rgba(138, 63, 252, 0.22), transparent 70%)`,
+              }}
+            />
+          )}
+
+          {/* Diagonal Masked Image Layer */}
+          {service.images && service.images[0] && (
+            <div
+              className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+              style={{
+                WebkitMaskImage:
+                  "linear-gradient(135deg, transparent 0%, transparent 38%, rgba(0,0,0,0.2) 47%, rgba(0,0,0,0.75) 58%, #000 68%, #000 100%)",
+                maskImage:
+                  "linear-gradient(135deg, transparent 0%, transparent 38%, rgba(0,0,0,0.2) 47%, rgba(0,0,0,0.75) 58%, #000 68%, #000 100%)",
+              }}
+            >
+              <img
+                ref={imgRef}
+                src={service.images[0]}
+                alt=""
+                aria-hidden="true"
+                className="h-full w-full object-cover object-right pointer-events-none brightness-[0.7] saturate-[0.85] opacity-80 transition-transform duration-500 ease-out group-hover:opacity-100 group-hover:brightness-[0.85]"
+              />
+            </div>
+          )}
+
+          {/* Card Content Layer */}
+          <div className="relative z-10 flex h-full flex-col justify-between">
+            <div>
+              <div
+                className="flex h-11 w-11 items-center justify-center rounded-xl border border-[rgba(138,63,252,0.35)] bg-surface/90 backdrop-blur-md transition-colors duration-300 group-hover:border-[rgba(138,63,252,0.65)] group-hover:bg-[#8A3FFC]/15"
+                style={{ color: "#8A3FFC" }}
+              >
+                <service.icon className="h-5 w-5" />
+              </div>
+              <div className="max-w-[62%] sm:max-w-[65%]">
+                <h3 className="mt-5 text-lg font-semibold text-foreground transition-colors duration-200">
+                  {service.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground transition-colors duration-200">
+                  {service.desc}
+                </p>
+              </div>
+            </div>
+            <div className="mt-6 flex items-center justify-between border-t border-border/40 pt-4">
+              <span className="text-xs font-semibold text-[#8A3FFC] transition-colors group-hover:text-[#9f5aff]">
+                Ver más detalles
+              </span>
+              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#8A3FFC]/10 text-[#8A3FFC] transition-all duration-300 group-hover:bg-[#8A3FFC] group-hover:text-white group-hover:translate-x-1 shadow-md">
+                <ArrowRight className="h-3.5 w-3.5" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </button>
+    </div>
+  );
+}
+
 export function AISection() {
   const [selectedService, setSelectedService] = useState<ServiceDetail | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
+
+  const sectionRef = useRef<HTMLElement>(null);
+  const ambientGlowRef = useRef<HTMLDivElement>(null);
+  const parallaxShapeRef = useRef<HTMLDivElement>(null);
+  const labelRef = useRef<HTMLDivElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const descRef = useRef<HTMLParagraphElement>(null);
+  const partnerRef = useRef<HTMLDivElement>(null);
 
   function handleServiceClick(service: ServiceDetail) {
     setSelectedService(service);
     setModalOpen(true);
   }
 
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const ctx = gsap.context(() => {
+      const reduced = prefersReducedMotion();
+      const isMobile = window.innerWidth < 1024 || reduced;
+
+      if (reduced) {
+        gsap.set(
+          [
+            labelRef.current,
+            titleRef.current,
+            descRef.current,
+            partnerRef.current,
+            ".ai-card-reveal",
+          ],
+          { opacity: 1, y: 0, scale: 1, filter: "none" }
+        );
+        return;
+      }
+
+      // 1. AMBIENT PURPLE GLOW TRANSITION (Fade in on enter, fade out on exit)
+      if (ambientGlowRef.current) {
+        ScrollTrigger.create({
+          trigger: sectionRef.current,
+          start: "top 90%",
+          end: "top 35%",
+          scrub: true,
+          animation: gsap.fromTo(
+            ambientGlowRef.current,
+            { opacity: 0, scale: 0.85 },
+            { opacity: 0.65, scale: 1, ease: "none" }
+          ),
+        });
+
+        ScrollTrigger.create({
+          trigger: sectionRef.current,
+          start: "bottom 60%",
+          end: "bottom 10%",
+          scrub: true,
+          animation: gsap.to(ambientGlowRef.current, {
+            opacity: 0,
+            scale: 0.9,
+            ease: "none",
+          }),
+        });
+      }
+
+      // Differential Background Parallax Shape (Desktop only)
+      if (!isMobile && parallaxShapeRef.current) {
+        ScrollTrigger.create({
+          trigger: sectionRef.current,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 0.6,
+          animation: gsap.fromTo(
+            parallaxShapeRef.current,
+            { y: -60, opacity: 0.2 },
+            { y: 60, opacity: 0.45, ease: "none" }
+          ),
+        });
+      }
+
+      // 2. TITLE & HEADER INTRO (ScrollTrigger)
+      const headerTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 82%",
+          once: true,
+        },
+      });
+
+      if (labelRef.current) {
+        headerTl.fromTo(
+          labelRef.current,
+          { opacity: 0, y: 14 },
+          { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }
+        );
+      }
+
+      if (titleRef.current) {
+        headerTl.fromTo(
+          titleRef.current,
+          { opacity: 0, y: 30, filter: "blur(8px)" },
+          { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.85, ease: "power4.out" },
+          "-=0.4"
+        );
+      }
+
+      if (descRef.current) {
+        headerTl.fromTo(
+          descRef.current,
+          { opacity: 0, y: 20 },
+          { opacity: 1, y: 0, duration: 0.75, ease: "power3.out" },
+          "-=0.5"
+        );
+      }
+
+      // 3. CASCADING CARDS SEQUENCE
+      // Row 1 (indices 0, 1, 2) staggers left-to-right
+      const row1Cards = gsap.utils.toArray<HTMLElement>(".ai-card-reveal[data-index='0'], .ai-card-reveal[data-index='1'], .ai-card-reveal[data-index='2']");
+      // Row 2 (indices 3, 4, 5) staggers with offset
+      const row2Cards = gsap.utils.toArray<HTMLElement>(".ai-card-reveal[data-index='3'], .ai-card-reveal[data-index='4'], .ai-card-reveal[data-index='5']");
+
+      ScrollTrigger.batch(row1Cards, {
+        start: "top 86%",
+        once: true,
+        onEnter: (batch) => {
+          gsap.fromTo(
+            batch,
+            { opacity: 0, y: 40, scale: 0.97, filter: isMobile ? "none" : "blur(6px)" },
+            {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              filter: "blur(0px)",
+              duration: 0.85,
+              stagger: 0.09,
+              ease: "power3.out",
+            }
+          );
+        },
+      });
+
+      ScrollTrigger.batch(row2Cards, {
+        start: "top 86%",
+        once: true,
+        onEnter: (batch) => {
+          gsap.fromTo(
+            batch,
+            { opacity: 0, y: 40, scale: 0.97, filter: isMobile ? "none" : "blur(6px)" },
+            {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              filter: "blur(0px)",
+              duration: 0.85,
+              stagger: {
+                each: 0.09,
+                from: "end", // Offset/reversed sequence for row 2
+              },
+              ease: "power3.out",
+            }
+          );
+        },
+      });
+
+      // 4. AUTOMATIKA PARTNER CARD
+      if (partnerRef.current) {
+        ScrollTrigger.create({
+          trigger: partnerRef.current,
+          start: "top 90%",
+          once: true,
+          animation: gsap.fromTo(
+            partnerRef.current,
+            { opacity: 0, y: 25, scale: 0.96 },
+            { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "power3.out" }
+          ),
+        });
+      }
+    }, sectionRef);
+
+    return () => {
+      ctx.revert();
+    };
+  }, []);
+
   return (
-    <section id="ia-automatizaciones" className="relative overflow-hidden py-28">
-      {/* Background Glow */}
+    <section
+      ref={sectionRef}
+      id="ia-automatizaciones"
+      className="relative overflow-hidden py-28"
+    >
+      {/* 1. Subtly Introduced Soft Purple Ambient Glow */}
       <div
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[500px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[140px]"
-        style={{ background: "radial-gradient(circle, rgba(138,63,252,0.18), transparent 70%)" }}
+        ref={ambientGlowRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[550px] w-[780px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[150px] opacity-0 mix-blend-screen"
+        style={{
+          background: "radial-gradient(circle, rgba(138,63,252,0.24) 0%, rgba(138,63,252,0.06) 55%, transparent 70%)",
+          willChange: "transform, opacity",
+        }}
+      />
+
+      {/* Background Floating Secondary Light Shape */}
+      <div
+        ref={parallaxShapeRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[10%] top-[25%] h-[350px] w-[450px] rounded-full blur-[130px] opacity-0 mix-blend-screen hidden lg:block"
+        style={{
+          background: "radial-gradient(circle, rgba(138,63,252,0.16) 0%, transparent 65%)",
+          willChange: "transform",
+        }}
       />
 
       <div className="relative mx-auto max-w-6xl px-6">
-        <Reveal className="mx-auto max-w-3xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#8A3FFC]/30 bg-[#8A3FFC]/10 px-4 py-1.5 text-xs font-semibold text-[#8A3FFC] backdrop-blur">
+        {/* Header Section */}
+        <div className="mx-auto max-w-3xl text-center">
+          <div
+            ref={labelRef}
+            className="inline-flex items-center gap-2 rounded-full border border-[#8A3FFC]/35 bg-[#8A3FFC]/10 px-4 py-1.5 text-xs font-semibold text-[#8A3FFC] backdrop-blur"
+          >
             <span>Inteligencia Artificial & Automatización</span>
           </div>
 
-          <h2 className="mt-4 text-4xl font-semibold tracking-tight text-gradient sm:text-5xl">
+          <h2
+            ref={titleRef}
+            className="mt-4 text-4xl font-semibold tracking-tight text-gradient sm:text-5xl"
+          >
             Soluciones de Automatización con{" "}
             <span className="relative inline-block highlight-purple font-bold">
               IA
               <Sparkles className="absolute -top-2.5 -right-4.5 h-4 w-4 text-[#8A3FFC] animate-pulse" />
             </span>
           </h2>
-          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+
+          <p
+            ref={descRef}
+            className="mt-4 text-lg leading-relaxed text-muted-foreground"
+          >
             Diseñamos e implementamos flujos y agentes inteligentes que optimizan procesos,
             reducen costos operativos y escalan la productividad de tu negocio.
           </p>
-        </Reveal>
+        </div>
 
-        <Stagger className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {aiServices.map((s) => (
-            <StaggerItem key={s.title}>
-              <button
-                type="button"
-                className="w-full text-left h-full"
-                onClick={() => handleServiceClick(s)}
-                data-cursor-hover
-                aria-label={`Ver detalles de ${s.title}`}
-              >
-                <TiltCard
-                  glowColor="138, 63, 252"
-                  className="relative flex h-full flex-col justify-between overflow-hidden p-6 hover:border-[rgba(138,63,252,0.4)] hover:shadow-[0_0_40px_-15px_rgba(138,63,252,0.3)]"
-                >
-                  {/* Diagonal Masked Image Layer */}
-                  {s.images && s.images[0] && (
-                    <div
-                      className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
-                      style={{
-                        WebkitMaskImage:
-                          "linear-gradient(135deg, transparent 0%, transparent 38%, rgba(0,0,0,0.2) 47%, rgba(0,0,0,0.75) 58%, #000 68%, #000 100%)",
-                        maskImage:
-                          "linear-gradient(135deg, transparent 0%, transparent 38%, rgba(0,0,0,0.2) 47%, rgba(0,0,0,0.75) 58%, #000 68%, #000 100%)",
-                      }}
-                    >
-                      <img
-                        src={s.images[0]}
-                        alt=""
-                        aria-hidden="true"
-                        className="h-full w-full object-cover object-right pointer-events-none brightness-[0.7] saturate-[0.85] opacity-80 transition-all duration-700 ease-out group-hover:scale-[1.03] group-hover:opacity-100 group-hover:brightness-[0.85]"
-                      />
-                    </div>
-                  )}
-
-                  {/* Card Content Layer */}
-                  <div className="relative z-10 flex h-full flex-col justify-between">
-                    <div>
-                      <div
-                        className="flex h-11 w-11 items-center justify-center rounded-xl border border-[rgba(138,63,252,0.3)] bg-surface/90 backdrop-blur-md"
-                        style={{ color: "#8A3FFC" }}
-                      >
-                        <s.icon className="h-5 w-5" />
-                      </div>
-                      <div className="max-w-[62%] sm:max-w-[65%]">
-                        <h3 className="mt-5 text-lg font-semibold text-foreground">{s.title}</h3>
-                        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
-                      </div>
-                    </div>
-                    <div className="mt-6 flex items-center justify-between border-t border-border/40 pt-4">
-                      <span className="text-xs font-semibold text-[#8A3FFC] transition-colors">
-                        Ver más detalles
-                      </span>
-                      <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#8A3FFC]/10 text-[#8A3FFC] transition-all duration-300 group-hover:bg-[#8A3FFC] group-hover:text-white group-hover:translate-x-0.5 shadow-md">
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </div>
-                    </div>
-                  </div>
-                </TiltCard>
-              </button>
-            </StaggerItem>
+        {/* AI Services Grid */}
+        <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {aiServices.map((s, idx) => (
+            <AICardItem
+              key={s.title}
+              service={s}
+              index={idx}
+              onClick={() => handleServiceClick(s)}
+            />
           ))}
-        </Stagger>
+        </div>
 
         {/* Automatika Collaboration Card */}
-        <Reveal className="mt-14 flex justify-center">
+        <div ref={partnerRef} className="mt-14 flex justify-center opacity-0 will-change-transform">
           <div className="group relative inline-flex flex-col sm:flex-row items-center gap-4 sm:gap-6 rounded-2xl border border-[rgba(138,63,252,0.35)] bg-surface/80 px-8 py-5 backdrop-blur-xl transition-all duration-500 hover:border-[#8A3FFC]/70 hover:shadow-[0_0_50px_-10px_rgba(138,63,252,0.4)]">
             <span className="text-xs uppercase tracking-widest font-semibold text-muted-foreground sm:text-sm">
               Servicios proporcionados por
@@ -244,7 +516,7 @@ export function AISection() {
               </a>
             </div>
           </div>
-        </Reveal>
+        </div>
       </div>
 
       <ServiceModal

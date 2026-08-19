@@ -1,8 +1,5 @@
 @import "tailwindcss" source(none);
 @source "../src";
-@import "tw-animate-css";
-
-@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
@@ -35,9 +32,6 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --font-sans: "Geist", "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, monospace;
-
   --shadow-glow: 0 0 80px -20px rgba(255, 122, 0, 0.35);
   --shadow-glow-ai: 0 0 80px -20px rgba(138, 63, 252, 0.25);
 }
@@ -45,96 +39,110 @@
 :root {
   --radius: 0.75rem;
 
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.96 0 0);
-  --surface: oklch(0.19 0 0);
-  --card: oklch(0.225 0 0 / 0.80);
-  --card-foreground: oklch(0.96 0 0);
-  --popover: oklch(0.19 0 0);
-  --popover-foreground: oklch(0.96 0 0);
+  --background: #09090b;
+  --foreground: #fafafa;
+  --surface: #141417;
+  --card: rgba(24, 24, 28, 0.85);
+  --card-foreground: #fafafa;
+  --popover: #141417;
+  --popover-foreground: #fafafa;
 
-  --primary: oklch(0.71 0.19 45);
-  --primary-foreground: oklch(0.14 0 0);
-  --primary-hover: oklch(0.75 0.18 52);
+  /* SiteLabs Signature Bright Orange */
+  --primary: #ff7a00;
+  --primary-foreground: #ffffff;
+  --primary-hover: #ff8c1a;
 
-  --secondary: oklch(0.225 0 0);
-  --secondary-foreground: oklch(0.96 0 0);
-  --muted: oklch(0.225 0 0);
-  --muted-foreground: oklch(0.96 0 0);
-  --accent: oklch(0.71 0.19 45);
-  --accent-foreground: oklch(0.14 0 0);
+  --secondary: #222226;
+  --secondary-foreground: #fafafa;
+  --muted: #222226;
+  --muted-foreground: #a1a1aa;
+  --accent: #ff7a00;
+  --accent-foreground: #ffffff;
 
-  --ai: oklch(0.58 0.22 300);
+  --ai: #8A3FFC;
 
-  --destructive: oklch(0.6 0.24 27);
-  --destructive-foreground: oklch(0.96 0 0);
+  --destructive: #ef4444;
+  --destructive-foreground: #fafafa;
 
-  --border: oklch(1 0 0 / 8%);
-  --input: oklch(1 0 0 / 12%);
-  --ring: oklch(0.71 0.19 45);
+  --border: rgba(255, 255, 255, 0.09);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: #ff7a00;
 }
 
 @layer base {
   * {
-    border-color: var(--color-border);
+    border-color: var(--border);
+  }
+
+  *:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--primary);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-feature-settings: "rlig" 1, "calt" 1;
+    overflow-x: hidden;
+    min-height: 100vh;
   }
 
   html {
     scroll-behavior: smooth;
-  }
-
-  body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
-    font-family: var(--font-sans);
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
   }
 
   ::selection {
     background: rgba(255, 122, 0, 0.3);
-    color: var(--color-foreground);
+    color: var(--foreground);
   }
 }
 
+.text-gradient {
+  background: linear-gradient(180deg, #ffffff 0%, #a1a1aa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-orange {
+  background: linear-gradient(135deg, #ff7a00 0%, #ff9e40 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.glass {
+  background: rgba(10, 10, 12, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-card {
+  background: rgba(18, 18, 22, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glow-orange {
+  box-shadow: 0 0 80px -20px rgba(255, 122, 0, 0.35);
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
 @layer utilities {
-  .noise {
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-
-  .grid-bg {
-    background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-    background-size: 64px 64px;
-  }
-
-  .text-gradient {
-    background: linear-gradient(180deg, #ffffff 0%, #ffffff 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .glow-orange {
-    box-shadow: 0 0 80px -20px rgba(255, 122, 0, 0.35);
-  }
-
-  .glass {
-    background: rgba(20, 20, 20, 0.55);
-    backdrop-filter: blur(16px) saturate(160%);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-  }
-
-  .bg-card {
-    background-color: oklch(0.225 0 0 / 0.80);
-    backdrop-filter: blur(12px) saturate(140%);
-    -webkit-backdrop-filter: blur(12px) saturate(140%);
-  }
-
   .highlight-orange {
-    color: var(--primary);
-    -webkit-text-fill-color: var(--primary);
+    color: #ff7a00;
+    -webkit-text-fill-color: #ff7a00;
     text-shadow: 0 0 25px rgba(255, 122, 0, 0.85), 0 0 50px rgba(255, 122, 0, 0.4);
     filter: drop-shadow(0 0 15px rgba(255, 122, 0, 0.7));
   }
@@ -144,30 +152,6 @@
     -webkit-text-fill-color: #8A3FFC;
     text-shadow: 0 0 25px rgba(138, 63, 252, 0.85), 0 0 50px rgba(138, 63, 252, 0.4);
     filter: drop-shadow(0 0 15px rgba(138, 63, 252, 0.7));
-  }
-}
-
-/* Custom cursor — hide default on pointer-capable devices */
-@media (hover: hover) and (pointer: fine) {
-  * {
-    cursor: none;
-  }
-
-  /* Restore native cursor inside Radix portals (modals, dialogs, etc.)
-     as fallback in case the custom cursor is obscured */
-  [data-radix-portal] *,
-  [role="dialog"] *,
-  [data-state="open"][role="dialog"] * {
-    cursor: auto;
-  }
-
-  [data-radix-portal] a,
-  [data-radix-portal] button,
-  [data-radix-portal] [data-cursor-hover],
-  [role="dialog"] a,
-  [role="dialog"] button,
-  [role="dialog"] [data-cursor-hover] {
-    cursor: pointer;
   }
 }
 
@@ -181,15 +165,21 @@
 }
 
 .animate-marquee {
-  animation: marquee 30s linear infinite;
+  display: flex;
+  width: max-content;
+  animation: marquee 35s linear infinite;
 }
 
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-12px);
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

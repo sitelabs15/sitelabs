@@ -1,7 +1,6 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import {
   Globe,
-  LayoutTemplate,
   Palette,
   Video,
   Clapperboard,
@@ -9,22 +8,17 @@ import {
   Megaphone,
   PenLine,
   Rocket,
-  HandCoins,
-  Send,
   Box,
   ShoppingCart,
   CreditCard,
   BookOpen,
-  Store,
   ArrowRight,
   Sparkles,
 } from "lucide-react";
-import { Reveal, Stagger, StaggerItem } from "@/components/motion-primitives";
-import { TiltCard } from "@/components/interactive";
+import { gsap, ScrollTrigger, prefersReducedMotion, isDesktopPointer } from "@/lib/motion-system";
 import { ServiceModal, type ServiceDetail } from "./service-modal";
 
 import imgWebsite from "@/assets/service-website.png";
-import imgLanding from "@/assets/service-landing.png";
 import imgBranding from "@/assets/service-branding.png";
 import imgVideo from "@/assets/service-video.png";
 import imgAnimation from "@/assets/service-animation.png";
@@ -32,13 +26,10 @@ import imgEmail from "@/assets/service-email.png";
 import imgPaidMedia from "@/assets/service-paidmedia.png";
 import imgCopywriting from "@/assets/service-copywriting.png";
 import imgCampaigns from "@/assets/service-campaigns.png";
-import imgDonations from "@/assets/service-donations.png";
-import imgDirectMail from "@/assets/service-directmail.png";
 import imgRenders from "@/assets/service-renders.png";
 import imgEcommerce from "@/assets/service-ecommerce.png";
 import imgPayments from "@/assets/service-payments.png";
 import imgBlog from "@/assets/service-blog.png";
-import imgStoreManagement from "@/assets/service-storemanagement.png";
 
 const services: ServiceDetail[] = [
   {
@@ -55,23 +46,7 @@ const services: ServiceDetail[] = [
       "Analítica y métricas",
       "Hosting y soporte continuo",
     ],
-    images: [imgWebsite, imgLanding],
-  },
-  {
-    icon: LayoutTemplate,
-    title: "Landing Pages",
-    desc: "Páginas de alto rendimiento diseñadas alrededor de una sola acción.",
-    fullDescription:
-      "Creamos landing pages que convierten visitantes en clientes. Cada elemento está estratégicamente diseñado para guiar al usuario hacia una acción específica, maximizando tu retorno de inversión publicitaria.",
-    features: [
-      "Diseño orientado a conversión",
-      "A/B testing integrado",
-      "Carga ultra-rápida",
-      "Formularios inteligentes",
-      "Integración con CRM",
-      "Métricas de conversión",
-    ],
-    images: [imgLanding, imgWebsite],
+    images: [imgWebsite],
   },
   {
     icon: Palette,
@@ -160,7 +135,7 @@ const services: ServiceDetail[] = [
     fullDescription:
       "Escribimos textos que venden. Desde headlines que capturan atención hasta copy de ventas que convierte, cada palabra está elegida estratégicamente para conectar con tu audiencia y moverla a la acción.",
     features: [
-      "Copy para landing pages",
+      "Copy para páginas web y ventas",
       "Contenido para redes sociales",
       "Secuencias de email",
       "Guiones para video",
@@ -184,38 +159,6 @@ const services: ServiceDetail[] = [
       "Optimización en tiempo real",
     ],
     images: [imgCampaigns],
-  },
-  {
-    icon: HandCoins,
-    title: "Formularios de Donación",
-    desc: "Formularios de donación diseñados para maximizar el aporte.",
-    fullDescription:
-      "Creamos formularios de donación optimizados que simplifican el proceso de dar. Diseñados con psicología de conversión, cada elemento está pensado para maximizar el aporte y facilitar donaciones recurrentes.",
-    features: [
-      "Formularios responsive",
-      "Donaciones recurrentes",
-      "Múltiples métodos de pago",
-      "Niveles de donación",
-      "Agradecimiento automatizado",
-      "Reportes de recaudación",
-    ],
-    images: [imgDonations],
-  },
-  {
-    icon: Send,
-    title: "Correo Directo",
-    desc: "Comunicación directa que integra lo físico con lo digital.",
-    fullDescription:
-      "Diseñamos piezas de correo directo que destacan en el buzón y conectan con tu estrategia digital. Combinamos lo mejor del marketing físico con tracking digital para crear campañas omnicanal medibles.",
-    features: [
-      "Diseño de piezas impresas",
-      "QR codes con tracking",
-      "Segmentación geográfica",
-      "Personalización variable",
-      "Integración digital",
-      "Métricas de respuesta",
-    ],
-    images: [imgDirectMail],
   },
   {
     icon: Box,
@@ -281,39 +224,245 @@ const services: ServiceDetail[] = [
     ],
     images: [imgBlog],
   },
-  {
-    icon: Store,
-    title: "Gestión de Tiendas",
-    desc: "Administración multicanal: tiendas web, Mercado Libre, TikTok Shop y Amazon.",
-    fullDescription:
-      "Gestionamos y optimizamos tu presencia en múltiples plataformas de venta. Desde tu tienda web propia hasta marketplaces como Mercado Libre, TikTok Shop y Amazon, nos encargamos de mantener tu inventario sincronizado, tus listings optimizados y tus ventas en crecimiento constante.",
-    features: [
-      "Gestión de tienda web propia",
-      "Optimización en Mercado Libre",
-      "Configuración de TikTok Shop",
-      "Gestión de cuenta Amazon",
-      "Sincronización de inventario",
-      "Reportes multicanal",
-    ],
-    images: [imgStoreManagement],
-  },
 ];
+
+function ServiceCardItem({
+  service,
+  index,
+  onClick,
+}: {
+  service: ServiceDetail;
+  index: number;
+  onClick: () => void;
+}) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const imgRef = useRef<HTMLImageElement>(null);
+  const [mousePos, setMousePos] = useState({ x: 50, y: 50, active: false });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!isDesktopPointer() || prefersReducedMotion()) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    setMousePos({ x, y, active: true });
+
+    if (imgRef.current) {
+      const moveX = (e.clientX - rect.left - rect.width / 2) * 0.04;
+      const moveY = (e.clientY - rect.top - rect.height / 2) * 0.04;
+      imgRef.current.style.transform = `scale(1.04) translate3d(${moveX}px, ${moveY}px, 0)`;
+    }
+  };
+
+  const handleMouseLeave = () => {
+    setMousePos((prev) => ({ ...prev, active: false }));
+    if (imgRef.current) {
+      imgRef.current.style.transform = "scale(1) translate3d(0, 0, 0)";
+    }
+  };
+
+  return (
+    <div
+      ref={cardRef}
+      data-index={index}
+      className="service-card-reveal h-full opacity-0 will-change-transform"
+    >
+      <button
+        type="button"
+        className="w-full text-left h-full group"
+        onClick={onClick}
+        data-cursor-hover
+        aria-label={`Ver detalles de ${service.title}`}
+      >
+        <div
+          onMouseMove={handleMouseMove}
+          onMouseLeave={handleMouseLeave}
+          className="relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card/80 p-6 backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-1.5 hover:scale-[1.015] hover:border-primary/50 hover:shadow-xl hover:shadow-primary/5"
+        >
+          {/* Reactive Spotlight Glow behind card */}
+          {mousePos.active && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 z-0 transition-opacity duration-300"
+              style={{
+                background: `radial-gradient(220px circle at ${mousePos.x}% ${mousePos.y}%, rgba(255, 122, 0, 0.18), transparent 70%)`,
+              }}
+            />
+          )}
+
+          {/* Diagonal Masked Image Layer */}
+          {service.images && service.images[0] && (
+            <div
+              className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+              style={{
+                WebkitMaskImage:
+                  "linear-gradient(135deg, transparent 0%, transparent 38%, rgba(0,0,0,0.2) 47%, rgba(0,0,0,0.75) 58%, #000 68%, #000 100%)",
+                maskImage:
+                  "linear-gradient(135deg, transparent 0%, transparent 38%, rgba(0,0,0,0.2) 47%, rgba(0,0,0,0.75) 58%, #000 68%, #000 100%)",
+              }}
+            >
+              <img
+                ref={imgRef}
+                src={service.images[0]}
+                alt=""
+                aria-hidden="true"
+                className="h-full w-full object-cover object-right pointer-events-none brightness-[0.7] saturate-[0.85] opacity-80 transition-transform duration-500 ease-out group-hover:opacity-100 group-hover:brightness-[0.85]"
+              />
+            </div>
+          )}
+
+          {/* Card Content Layer */}
+          <div className="relative z-10 flex h-full flex-col justify-between">
+            <div>
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-surface/90 text-primary backdrop-blur-md transition-colors duration-300 group-hover:border-primary/50 group-hover:bg-primary/10">
+                <service.icon className="h-5 w-5" />
+              </div>
+              <div className="max-w-[62%] sm:max-w-[65%]">
+                <h3 className="mt-5 text-lg font-semibold text-foreground transition-colors duration-200 group-hover:text-foreground">
+                  {service.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground transition-colors duration-200 group-hover:text-muted-foreground/90">
+                  {service.desc}
+                </p>
+              </div>
+            </div>
+            <div className="mt-6 flex items-center justify-between border-t border-border/40 pt-4">
+              <span className="text-xs font-semibold text-primary transition-colors group-hover:text-primary-hover">
+                Ver más detalles
+              </span>
+              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-primary/10 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground group-hover:translate-x-1 shadow-md">
+                <ArrowRight className="h-3.5 w-3.5" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </button>
+    </div>
+  );
+}
 
 export function Services() {
   const [selectedService, setSelectedService] = useState<ServiceDetail | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  const introLabelRef = useRef<HTMLParagraphElement>(null);
+  const introTitleRef = useRef<HTMLHeadingElement>(null);
+  const introDescRef = useRef<HTMLParagraphElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
 
   function handleServiceClick(service: ServiceDetail) {
     setSelectedService(service);
     setModalOpen(true);
   }
 
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const ctx = gsap.context(() => {
+      const reduced = prefersReducedMotion();
+
+      if (reduced) {
+        gsap.set(
+          [
+            introLabelRef.current,
+            introTitleRef.current,
+            introDescRef.current,
+            ".service-card-reveal",
+          ],
+          { opacity: 1, y: 0, x: 0, scale: 1, filter: "none" }
+        );
+        return;
+      }
+
+      // 1. SECTION INTRO TIMELINE
+      const introTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 82%",
+          once: true,
+        },
+      });
+
+      if (introLabelRef.current) {
+        introTl.fromTo(
+          introLabelRef.current,
+          { opacity: 0, y: 12 },
+          { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }
+        );
+      }
+
+      if (introTitleRef.current) {
+        introTl.fromTo(
+          introTitleRef.current,
+          { opacity: 0, y: 35, filter: "blur(10px)" },
+          { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.85, ease: "power4.out" },
+          "-=0.4"
+        );
+      }
+
+      if (introDescRef.current) {
+        introTl.fromTo(
+          introDescRef.current,
+          { opacity: 0, y: 20 },
+          { opacity: 1, y: 0, duration: 0.75, ease: "power3.out" },
+          "-=0.5"
+        );
+      }
+
+      // 2. GRID CARDS COORDINATED ENTRANCE
+      const cards = gsap.utils.toArray<HTMLElement>(".service-card-reveal");
+
+      ScrollTrigger.batch(cards, {
+        start: "top 86%",
+        once: true,
+        onEnter: (batch) => {
+          batch.forEach((card, i) => {
+            const index = Number(card.getAttribute("data-index") || i);
+            const mode = index % 3;
+
+            let fromVars: gsap.TweenVars = { opacity: 0 };
+
+            if (mode === 0) {
+              fromVars = { opacity: 0, y: 45 };
+            } else if (mode === 1) {
+              fromVars = { opacity: 0, y: 30, scale: 0.96 };
+            } else {
+              fromVars = { opacity: 0, y: 40, x: 20 };
+            }
+
+            gsap.fromTo(
+              card,
+              fromVars,
+              {
+                opacity: 1,
+                y: 0,
+                x: 0,
+                scale: 1,
+                duration: 0.9,
+                delay: i * 0.08,
+                ease: "power3.out",
+              }
+            );
+          });
+        },
+      });
+    }, sectionRef);
+
+    return () => {
+      ctx.revert();
+    };
+  }, []);
+
   return (
-    <section id="servicios" className="relative py-28">
+    <section ref={sectionRef} id="servicios" className="relative py-28">
       <div className="mx-auto max-w-6xl px-6">
-        <Reveal className="max-w-2xl">
-          <p className="text-sm font-medium text-primary">Servicios</p>
-          <h2 className="mt-3 text-4xl font-semibold tracking-tight text-gradient sm:text-5xl">
+        <div className="max-w-2xl">
+          <p ref={introLabelRef} className="text-sm font-medium text-primary">
+            Servicios
+          </p>
+          <h2
+            ref={introTitleRef}
+            className="mt-3 text-4xl font-semibold tracking-tight text-gradient sm:text-5xl"
+          >
             Un laboratorio completo para tu{" "}
             <span className="relative inline-block highlight-orange font-bold">
               presencia
@@ -321,68 +470,25 @@ export function Services() {
             </span>{" "}
             digital
           </h2>
-          <p className="mt-4 text-lg text-muted-foreground">
+          <p ref={introDescRef} className="mt-4 text-lg text-muted-foreground">
             Cada disciplina trabaja conectada. Diseñamos interfaces donde el rendimiento y la
             estética trabajan juntos.
           </p>
-        </Reveal>
+        </div>
 
-        <Stagger className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((s) => (
-            <StaggerItem key={s.title}>
-              <button
-                type="button"
-                className="w-full text-left h-full"
-                onClick={() => handleServiceClick(s)}
-                data-cursor-hover
-                aria-label={`Ver detalles de ${s.title}`}
-              >
-                <TiltCard className="relative flex h-full flex-col justify-between overflow-hidden p-6">
-                  {/* Diagonal Masked Image Layer */}
-                  {s.images && s.images[0] && (
-                    <div
-                      className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
-                      style={{
-                        WebkitMaskImage:
-                          "linear-gradient(135deg, transparent 0%, transparent 38%, rgba(0,0,0,0.2) 47%, rgba(0,0,0,0.75) 58%, #000 68%, #000 100%)",
-                        maskImage:
-                          "linear-gradient(135deg, transparent 0%, transparent 38%, rgba(0,0,0,0.2) 47%, rgba(0,0,0,0.75) 58%, #000 68%, #000 100%)",
-                      }}
-                    >
-                      <img
-                        src={s.images[0]}
-                        alt=""
-                        aria-hidden="true"
-                        className="h-full w-full object-cover object-right pointer-events-none brightness-[0.7] saturate-[0.85] opacity-80 transition-all duration-700 ease-out group-hover:scale-[1.03] group-hover:opacity-100 group-hover:brightness-[0.85]"
-                      />
-                    </div>
-                  )}
-
-                  {/* Card Content Layer */}
-                  <div className="relative z-10 flex h-full flex-col justify-between">
-                    <div>
-                      <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-surface/90 text-primary backdrop-blur-md transition-colors duration-300 group-hover:border-primary/40">
-                        <s.icon className="h-5 w-5" />
-                      </div>
-                      <div className="max-w-[62%] sm:max-w-[65%]">
-                        <h3 className="mt-5 text-lg font-semibold text-foreground">{s.title}</h3>
-                        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
-                      </div>
-                    </div>
-                    <div className="mt-6 flex items-center justify-between border-t border-border/40 pt-4">
-                      <span className="text-xs font-semibold text-primary transition-colors group-hover:text-primary-hover">
-                        Ver más detalles
-                      </span>
-                      <div className="flex h-7 w-7 items-center justify-center rounded-full bg-primary/10 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground group-hover:translate-x-0.5 shadow-md">
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </div>
-                    </div>
-                  </div>
-                </TiltCard>
-              </button>
-            </StaggerItem>
+        <div
+          ref={gridRef}
+          className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+        >
+          {services.map((s, idx) => (
+            <ServiceCardItem
+              key={s.title}
+              service={s}
+              index={idx}
+              onClick={() => handleServiceClick(s)}
+            />
           ))}
-        </Stagger>
+        </div>
       </div>
 
       <ServiceModal

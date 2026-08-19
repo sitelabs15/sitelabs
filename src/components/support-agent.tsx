@@ -36,7 +36,7 @@ const QUICK_QUESTIONS = [
   { label: "⚡ ¿Qué servicios ofrecen?", action: "servicios" },
   { label: "🤖 ¿Cómo funciona un Agente de IA?", action: "agente_ia" },
   { label: "💰 ¿Cuánto cuesta un proyecto?", action: "precios" },
-  { label: "📅 Agendar una llamada", action: "agendar" },
+  { label: "📅 Agendar una consulta", action: "agendar" },
 ];
 
 function playNotificationSound() {
@@ -555,7 +555,7 @@ function generateAIResponse(userText: string, actionKey?: string): Message {
       options: [
         { label: "🤖 Agentes de IA", action: "agente_ia" },
         { label: "💰 Ver precios", action: "precios" },
-        { label: "📅 Agendar llamada", action: "agendar" },
+        { label: "📅 Agendar consulta", action: "agendar" },
       ],
     };
   }
@@ -577,24 +577,24 @@ function generateAIResponse(userText: string, actionKey?: string): Message {
     return {
       id: `bot-${Date.now()}`,
       sender: "bot",
-      text: "Nuestros proyectos son personalizados según el alcance:\n\n• **Landing Pages Premium**: desde $490 USD.\n• **Sitios Web Empresariales**: desde $1,200 USD.\n• **Agentes de IA & Automatización**: a medida según complejidad.\n\n¿Te gustaría recibir una cotización exacta para tu proyecto?",
+      text: "Nuestros proyectos son personalizados según el alcance:\n\n• **Sitios Web Profesionales**: desde $490 USD.\n• **E-Commerce & Sitios Empresariales**: desde $1,200 USD.\n• **Agentes de IA & Automatización**: a medida según complejidad.\n\n¿Te gustaría recibir una cotización exacta para tu proyecto?",
       timestamp: formatTime(new Date()),
       options: [
         { label: "📋 Dejar mis datos para cotizar", action: "formulario" },
-        { label: "📅 Agendar llamada de diagnóstico", action: "agendar" },
+        { label: "📅 Agendar consulta de diagnóstico", action: "agendar" },
       ],
     };
   }
 
-  if (actionKey === "agendar" || query.includes("agendar") || query.includes("cita") || query.includes("llamada") || query.includes("demo")) {
+  if (actionKey === "agendar" || query.includes("agendar") || query.includes("cita") || query.includes("consulta") || query.includes("llamada") || query.includes("demo")) {
     return {
       id: `bot-${Date.now()}`,
       sender: "bot",
-      text: "¡Excelente decisión! 🚀 Podemos agendar una llamada de 15 minutos para entender tus objetivos y proponer la mejor estrategia digital.",
+      text: "¡Excelente decisión! 🚀 Podemos agendar una consulta de 15 minutos para entender tus objetivos y proponer la mejor estrategia digital.",
       timestamp: formatTime(new Date()),
       action: {
-        label: "Ir a Agendar Llamada",
-        href: "#contacto",
+        label: "💬 Agendar por WhatsApp",
+        href: "https://wa.me/522212829599?text=Hola,%20me%20gustar%C3%ADa%20agendar%20una%20consulta",
       },
       options: [
         { label: "Dejar mis datos en el chat", action: "formulario" },
@@ -621,7 +621,7 @@ function generateAIResponse(userText: string, actionKey?: string): Message {
     options: [
       { label: "⚡ Ver servicios", action: "servicios" },
       { label: "📋 Solicitar cotización", action: "formulario" },
-      { label: "📅 Agendar llamada", action: "agendar" },
+      { label: "📅 Agendar consulta", action: "agendar" },
     ],
   };
 }

@@ -1,19 +1,36 @@
 import { useEffect } from "react";
 import Lenis from "lenis";
+import { ScrollTrigger, gsap, prefersReducedMotion } from "@/lib/motion-system";
 
 export function SmoothScroll() {
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (typeof window === "undefined") return;
+    if (prefersReducedMotion()) return;
+
     const lenis = new Lenis({
       duration: 1.15,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     });
-    let raf = 0;
-    function loop(time: number) {
-      lenis.raf(time);
-      raf = requestAnimationFrame(loop);
+
+    lenis.on("scroll", ScrollTrigger.update);
+
+    const tickerFunction = (time: number) => {
+      lenis.raf(time * 1000);
+    };
+    gsap.ticker.add(tickerFunction);
+    gsap.ticker.lagSmoothing(0);
+
+    // Refresh ScrollTrigger when fonts and layout settle
+    if (document.fonts) {
+      document.fonts.ready.then(() => {
+        ScrollTrigger.refresh();
+      });
     }
-    raf = requestAnimationFrame(loop);
+
+    const onWindowLoad = () => {
+      ScrollTrigger.refresh();
+    };
+    window.addEventListener("load", onWindowLoad);
 
     function onClick(e: MouseEvent) {
       const a = (e.target as HTMLElement).closest('a[href^="#"]');
@@ -29,7 +46,8 @@ export function SmoothScroll() {
     document.addEventListener("click", onClick);
 
     return () => {
-      cancelAnimationFrame(raf);
+      window.removeEventListener("load", onWindowLoad);
+      gsap.ticker.remove(tickerFunction);
       document.removeEventListener("click", onClick);
       lenis.destroy();
     };
