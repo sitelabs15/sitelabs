@@ -19,6 +19,7 @@ import {
   HelpCircle,
   Clock,
   CheckCircle2,
+  ChevronDown,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -35,7 +36,7 @@ interface Message {
 const QUICK_QUESTIONS = [
   { label: "⚡ ¿Qué servicios ofrecen?", action: "servicios" },
   { label: "🤖 ¿Cómo funciona un Agente de IA?", action: "agente_ia" },
-  { label: "💰 ¿Cuánto cuesta un proyecto?", action: "precios" },
+  { label: "📊 ¿Cómo cotizan un proyecto?", action: "precios" },
   { label: "📅 Agendar una consulta", action: "agendar" },
 ];
 
@@ -73,6 +74,8 @@ export function SupportAgent() {
   const [leadSubmitted, setLeadSubmitted] = useState(false);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const chatContainerRef = useRef<HTMLDivElement>(null);
+  const [showScrollBottom, setShowScrollBottom] = useState(false);
 
   const [messages, setMessages] = useState<Message[]>([
     {
@@ -90,6 +93,13 @@ export function SupportAgent() {
     }, 100);
   }
 
+  const handleChatScroll = () => {
+    const el = chatContainerRef.current;
+    if (!el) return;
+    const isUp = el.scrollHeight - el.scrollTop - el.clientHeight > 140;
+    setShowScrollBottom(isUp);
+  };
+
   useEffect(() => {
     if (isOpen) {
       setUnreadCount(0);
@@ -97,6 +107,24 @@ export function SupportAgent() {
       scrollToBottom();
     }
   }, [isOpen, messages]);
+
+  // Direct native wheel scroll handler for 100% reliable wheel scrolling
+  useEffect(() => {
+    const el = chatContainerRef.current;
+    if (!el || !isOpen || isMinimized) return;
+
+    const onNativeWheel = (e: WheelEvent) => {
+      e.stopPropagation();
+      e.preventDefault();
+      el.scrollTop += e.deltaY;
+      handleChatScroll();
+    };
+
+    el.addEventListener("wheel", onNativeWheel, { passive: false });
+    return () => {
+      el.removeEventListener("wheel", onNativeWheel);
+    };
+  }, [isOpen, isMinimized]);
 
   // Global event listener to allow triggering the AI Agent from anywhere in the app
   useEffect(() => {
@@ -252,6 +280,7 @@ export function SupportAgent() {
       <AnimatePresence>
         {isOpen && (
           <motion.div
+            data-lenis-prevent="true"
             initial={{ opacity: 0, y: 30, scale: 0.95 }}
             animate={{
               opacity: 1,
@@ -324,7 +353,14 @@ export function SupportAgent() {
             {/* Chat Body (Hidden when minimized) */}
             {!isMinimized && (
               <>
-                <div className="flex-1 overflow-y-auto p-4 space-y-4 scrollbar-thin scrollbar-thumb-border">
+                <div
+                  ref={chatContainerRef}
+                  tabIndex={0}
+                  data-lenis-prevent="true"
+                  onScroll={handleChatScroll}
+                  onWheel={(e) => e.stopPropagation()}
+                  className="flex-1 overflow-y-auto p-4 space-y-4 chat-scroll relative focus:outline-none"
+                >
                   {messages.map((msg) => (
                     <motion.div
                       key={msg.id}
@@ -376,7 +412,7 @@ export function SupportAgent() {
                               key={opt.action}
                               onClick={() => handleOptionClick(opt)}
                               data-cursor-hover
-                              className="inline-flex items-center gap-1 rounded-xl border border-primary/30 bg-primary/10 px-3 py-1.5 text-[11px] font-medium text-primary transition-all duration-200 hover:border-primary hover:bg-primary/20 hover:text-foreground text-left"
+                              className="inline-flex items-center gap-1 rounded-xl border border-primary/30 bg-primary/10 px-3 py-1.5 text-[11px] font-medium text-primary transition-all duration-200 hover:border-primary hover:bg-primary/20 hover:text-foreground text-left cursor-pointer"
                             >
                               {opt.label}
                             </button>
@@ -427,7 +463,7 @@ export function SupportAgent() {
                           </div>
                           <button
                             type="submit"
-                            className="w-full rounded-xl bg-primary py-2 text-xs font-bold text-primary-foreground transition-all hover:bg-primary-hover shadow-md flex items-center justify-center gap-1.5"
+                            className="w-full rounded-xl bg-primary py-2 text-xs font-bold text-primary-foreground transition-all hover:bg-primary-hover shadow-md flex items-center justify-center gap-1.5 cursor-pointer"
                           >
                             <span>Enviar solicitud</span>
                             <CheckCircle2 className="h-3.5 w-3.5" />
@@ -457,6 +493,20 @@ export function SupportAgent() {
                   <div ref={messagesEndRef} />
                 </div>
 
+                {/* Floating Jump to Bottom Button */}
+                {showScrollBottom && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+                    }}
+                    className="absolute bottom-20 right-6 z-20 flex items-center gap-1.5 rounded-full border border-primary/40 bg-card/95 px-3 py-1.5 text-[11px] font-semibold text-primary shadow-lg backdrop-blur-md transition-all hover:bg-primary hover:text-primary-foreground hover:scale-105 active:scale-95 cursor-pointer"
+                  >
+                    <span>Último mensaje</span>
+                    <ChevronDown className="h-3.5 w-3.5" />
+                  </button>
+                )}
+
                 {/* Footer Input Bar */}
                 <div className="border-t border-border/60 bg-surface/90 p-3 backdrop-blur-md">
                   <form
@@ -485,9 +535,10 @@ export function SupportAgent() {
                   <div className="mt-2 flex items-center justify-between text-[10px] text-muted-foreground px-1">
                     <span>Agente Impulsado por SiteLabs AI</span>
                     <a
-                      href="#contacto"
-                      onClick={() => setIsOpen(false)}
-                      className="hover:text-primary transition-colors underline"
+                      href="https://wa.me/522212829599?text=Hola,%20estaba%20chateando%20con%20Siti%20y%20me%20gustar%C3%ADa%20hablar%20con%20un%20humano"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-primary transition-colors underline cursor-pointer"
                     >
                       Hablar con un humano
                     </a>
@@ -542,25 +593,288 @@ function formatTime(date: Date): string {
   return date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 }
 
-// Logic engine for contextual responses about SiteLabs
+// Logic engine for contextual and specific responses about SiteLabs
 function generateAIResponse(userText: string, actionKey?: string): Message {
-  const query = userText.toLowerCase();
+  const query = userText.toLowerCase().trim();
 
-  if (actionKey === "servicios" || query.includes("servicio") || query.includes("ofrecen") || query.includes("hacen")) {
+  // 1. GREETINGS & CASUAL
+  if (
+    query === "hola" ||
+    query === "buenas" ||
+    query.startsWith("hola") ||
+    query.startsWith("buenos dias") ||
+    query.startsWith("buenas tardes") ||
+    query.startsWith("buenas noches") ||
+    query === "que tal" ||
+    query === "hey"
+  ) {
     return {
       id: `bot-${Date.now()}`,
       sender: "bot",
-      text: "En **SiteLabs** creamos productos digitales de alto impacto:\n\n1. 🌐 **Sitios Web & Apps Premium**: Aplicaciones veloces con Vite, Next.js y diseño de clase mundial.\n2. 🤖 **Agentes de IA 24/7**: Asistentes inteligentes para Ventas y Soporte por WhatsApp, Web y Correo.\n3. 🔄 **Automatización & CRM**: Conexión de flujos de trabajo con Make, Zapier y HubSpot.\n4. 📄 **Procesamiento de Documentos**: Extracción inteligente de datos con modelos de visión/OCR.\n5. 🎨 **Branding & Estrategia**: Identidad visual completa para escalar marcas.",
+      text: "¡Hola! Un gusto saludarte. 😊 Soy **Siti**, el agente virtual de **SiteLabs**.\n\n¿En qué te puedo ayudar hoy? Puedes preguntarme sobre tiempos de entrega, nuestros servicios, agentes de IA o agendar una llamada con el equipo.",
       timestamp: formatTime(new Date()),
       options: [
+        { label: "⚡ ¿Qué servicios ofrecen?", action: "servicios" },
+        { label: "⏱️ ¿Cuánto tardan?", action: "tiempos" },
         { label: "🤖 Agentes de IA", action: "agente_ia" },
-        { label: "💰 Ver precios", action: "precios" },
         { label: "📅 Agendar consulta", action: "agendar" },
       ],
     };
   }
 
-  if (actionKey === "agente_ia" || query.includes("agente") || query.includes("bot") || query.includes("whatsapp") || query.includes("ia")) {
+  if (query.includes("gracias") || query.includes("muchas gracias") || query === "ok" || query === "vale" || query === "perfecto") {
+    return {
+      id: `bot-${Date.now()}`,
+      sender: "bot",
+      text: "¡Con mucho gusto! Estoy aquí para ayudarte en lo que necesites. Si quieres que revisemos tu proyecto en detalle, podemos agendar una videollamada rápida.",
+      timestamp: formatTime(new Date()),
+      action: {
+        label: "📅 Agendar videollamada",
+        href: "https://wa.me/522212829599?text=Hola,%20me%20gustar%C3%ADa%20agendar%20una%20videollamada",
+      },
+      options: [
+        { label: "⚡ Ver servicios", action: "servicios" },
+        { label: "📋 Dejar mis datos", action: "formulario" },
+      ],
+    };
+  }
+
+  // 2. DELIVERY TIMES / DURATION
+  if (
+    actionKey === "tiempos" ||
+    query.includes("tiempo") ||
+    query.includes("tardan") ||
+    query.includes("cuanto tarda") ||
+    query.includes("cuánto tarda") ||
+    query.includes("plazo") ||
+    query.includes("días") ||
+    query.includes("dias") ||
+    query.includes("entrega") ||
+    query.includes("duracion") ||
+    query.includes("duración")
+  ) {
+    return {
+      id: `bot-${Date.now()}`,
+      sender: "bot",
+      text: "En **SiteLabs** nos destacamos por entregas ultrarrápidas sin comprometer la calidad:\n\n• 🌐 **Desarrollo Web desde cero**: máximo **5 días** hábiles.\n• 🎨 **Diseño Gráfico & Branding**: entre **1 a 2 días** hábiles.\n• 🤖 **Agentes de IA & Automatizaciones**: de **3 a 7 días** según integraciones.\n\nTodo comienza inmediatamente tras la sesión de descubrimiento.",
+      timestamp: formatTime(new Date()),
+      options: [
+        { label: "📅 Agendar consulta", action: "agendar" },
+        { label: "⚡ Ver servicios", action: "servicios" },
+        { label: "📋 Solicitar cotización", action: "formulario" },
+      ],
+    };
+  }
+
+  // 3. E-COMMERCE & PAYMENT GATEWAYS
+  if (
+    query.includes("tienda") ||
+    query.includes("ecommerce") ||
+    query.includes("e-commerce") ||
+    query.includes("pasarela") ||
+    query.includes("pago") ||
+    query.includes("stripe") ||
+    query.includes("paypal") ||
+    query.includes("vender en linea") ||
+    query.includes("vender en línea") ||
+    query.includes("carrito")
+  ) {
+    return {
+      id: `bot-${Date.now()}`,
+      sender: "bot",
+      text: "Desarrollamos **Tiendas en Línea y Pasarelas de Pago** optimizadas para convertir:\n\n• Integración segura con **Stripe, PayPal y Mercado Pago**.\n• Catálogo autoadministrable fácil de actualizar.\n• Checkout fluido sin fricciones.\n• 100% adaptable a móviles y ultraveloz.\n• Notificaciones automáticas de pedidos por WhatsApp o Email.",
+      timestamp: formatTime(new Date()),
+      options: [
+        { label: "📅 Cotizar mi tienda online", action: "formulario" },
+        { label: "💬 Hablar por WhatsApp", action: "agendar" },
+      ],
+    };
+  }
+
+  // 4. REMOTE WORK / GLOBAL CLIENTS / LOCATION
+  if (
+    query.includes("donde estan") ||
+    query.includes("dónde están") ||
+    query.includes("ubicacion") ||
+    query.includes("ubicación") ||
+    query.includes("mexico") ||
+    query.includes("méxico") ||
+    query.includes("fuera") ||
+    query.includes("pais") ||
+    query.includes("país") ||
+    query.includes("remoto") ||
+    query.includes("internacional") ||
+    query.includes("estados unidos") ||
+    query.includes("españa")
+  ) {
+    return {
+      id: `bot-${Date.now()}`,
+      sender: "bot",
+      text: "Operamos de forma **100% remota a nivel global** 🌍.\n\nNuestra base principal está en México, pero trabajamos con clientes y marcas de Estados Unidos, Latinoamérica y España con videollamadas, entregas en tiempo real y comunicación directa por WhatsApp o Slack.",
+      timestamp: formatTime(new Date()),
+      options: [
+        { label: "📅 Agendar videollamada", action: "agendar" },
+        { label: "⚡ Ver casos de éxito", action: "casos" },
+      ],
+    };
+  }
+
+  // 5. SUPPORT & WARRANTY POST-LAUNCH
+  if (
+    query.includes("soporte") ||
+    query.includes("garantia") ||
+    query.includes("garantía") ||
+    query.includes("mantenimiento") ||
+    query.includes("despues") ||
+    query.includes("después") ||
+    query.includes("actualizar") ||
+    query.includes("cambios")
+  ) {
+    return {
+      id: `bot-${Date.now()}`,
+      sender: "bot",
+      text: "¡Por supuesto! 🛡️ **Todos nuestros proyectos incluyen garantía y soporte técnico post-lanzamiento**.\n\nAdemás, entregamos un tutorial personalizado para que tu equipo aprenda a operar la web, y ofrecemos planes opcionales de mantenimiento mensual, optimización y nuevas funcionalidades.",
+      timestamp: formatTime(new Date()),
+      options: [
+        { label: "📅 Agendar consulta", action: "agendar" },
+        { label: "⚡ Ver servicios", action: "servicios" },
+      ],
+    };
+  }
+
+  // 6. PROCESS / HOW WE WORK
+  if (
+    query.includes("proceso") ||
+    query.includes("como trabajan") ||
+    query.includes("cómo trabajan") ||
+    query.includes("como es el proceso") ||
+    query.includes("cómo es el proceso") ||
+    query.includes("pasos") ||
+    query.includes("fases")
+  ) {
+    return {
+      id: `bot-${Date.now()}`,
+      sender: "bot",
+      text: "Nuestro método de trabajo consta de **4 fases claras**:\n\n1. 🔍 **Fase 01 - Consultoría & Descubrimiento**: Entendemos tus objetivos y definimos el alcance.\n2. 🎨 **Fase 02 - Estrategia & UI/UX**: Wireframes interactivos y diseño visual de alto nivel.\n3. ⚡ **Fase 03 - Desarrollo & IA**: Código limpio, responsive y agentes inteligentes.\n4. 🚀 **Fase 04 - Lanzamiento & Soporte**: Publicación, configuración de dominio y capacitación.",
+      timestamp: formatTime(new Date()),
+      options: [
+        { label: "📅 Iniciar con una consulta", action: "agendar" },
+        { label: "📋 Solicitar cotización", action: "formulario" },
+      ],
+    };
+  }
+
+  // 7. BRANDING / LOGOS / DESIGN
+  if (
+    query.includes("branding") ||
+    query.includes("logo") ||
+    query.includes("diseño") ||
+    query.includes("diseno") ||
+    query.includes("identidad") ||
+    query.includes("rebranding") ||
+    query.includes("colores") ||
+    query.includes("marca")
+  ) {
+    return {
+      id: `bot-${Date.now()}`,
+      sender: "bot",
+      text: "En **Branding e Identidad Visual** creamos marcas memorables:\n\n• Diseño o rediseño de Logotipo e Isotipo.\n• Manual de Identidad de Marca (Brand Book).\n• Tipografías, paleta de colores y guías de uso.\n• Aplicaciones digitales y assets listos para producción.\n• Entrega express en 1 a 2 días tras el descubrimiento.",
+      timestamp: formatTime(new Date()),
+      options: [
+        { label: "🎨 Cotizar mi identidad visual", action: "formulario" },
+        { label: "📅 Agendar llamada", action: "agendar" },
+      ],
+    };
+  }
+
+  // 8. 3D RENDERS & MOTION / ANIMATION
+  if (
+    query.includes("render") ||
+    query.includes("3d") ||
+    query.includes("animacion") ||
+    query.includes("animación") ||
+    query.includes("motion") ||
+    query.includes("video")
+  ) {
+    return {
+      id: `bot-${Date.now()}`,
+      sender: "bot",
+      text: "Creamos **Renders 3D de Productos y Animaciones Digitales**:\n\n• Renders fotorrealistas de producto para e-commerce o marketing.\n• Motion graphics interactivos para sitios web.\n• Animaciones cinemáticas para lanzamientos de productos.\n• Modelado y texturizado de alta fidelidad.",
+      timestamp: formatTime(new Date()),
+      options: [
+        { label: "📋 Cotizar renders / animación", action: "formulario" },
+        { label: "📅 Agendar consulta", action: "agendar" },
+      ],
+    };
+  }
+
+  // 9. AUTOMATION & CRM (Make, Zapier, WhatsApp API)
+  if (
+    query.includes("automatiz") ||
+    query.includes("flujo") ||
+    query.includes("make") ||
+    query.includes("zapier") ||
+    query.includes("crm") ||
+    query.includes("hubspot") ||
+    query.includes("sheets") ||
+    query.includes("notion")
+  ) {
+    return {
+      id: `bot-${Date.now()}`,
+      sender: "bot",
+      text: "Conectamos tu ecosistema de herramientas para operar en piloto automático:\n\n• Integración de WhatsApp API con CRM (HubSpot, Salesforce).\n• Disparadores automáticos por comportamiento de compra.\n• Sincronización en tiempo real con Google Sheets o Notion.\n• Reducción de tareas repetitivas hasta un 90%.\n• Monitoreo 24/7 de tus integraciones.",
+      timestamp: formatTime(new Date()),
+      options: [
+        { label: "🤖 Agentes de IA", action: "agente_ia" },
+        { label: "📋 Cotizar automatización", action: "formulario" },
+        { label: "📅 Agendar consulta", action: "agendar" },
+      ],
+    };
+  }
+
+  // 10. TECH STACK / SEO / SPEED
+  if (
+    query.includes("tecnolog") ||
+    query.includes("stack") ||
+    query.includes("react") ||
+    query.includes("typescript") ||
+    query.includes("vite") ||
+    query.includes("next") ||
+    query.includes("seo") ||
+    query.includes("velocidad") ||
+    query.includes("rendimiento") ||
+    query.includes("lighthouse")
+  ) {
+    return {
+      id: `bot-${Date.now()}`,
+      sender: "bot",
+      text: "Construimos con arquitectura moderna para máxima velocidad:\n\n• **Frontend**: React, TypeScript, Vite, TanStack, Tailwind CSS, GSAP.\n• **Rendimiento**: Puntaje Lighthouse promedio de 98/100 y carga sub-segundo.\n• **SEO Técnico**: Indexación inmediata, OpenGraph y accesibilidad WCAG.\n• **Infraestructura**: Cloudflare Edge / Vercel con disponibilidad global 99.99%.",
+      timestamp: formatTime(new Date()),
+      options: [
+        { label: "⚡ Ver servicios", action: "servicios" },
+        { label: "📅 Agendar consulta técnica", action: "agendar" },
+      ],
+    };
+  }
+
+  // 11. GENERAL SERVICES
+  if (actionKey === "servicios" || query.includes("servicio") || query.includes("ofrecen") || query.includes("hacen")) {
+    return {
+      id: `bot-${Date.now()}`,
+      sender: "bot",
+      text: "En **SiteLabs** creamos productos digitales de alto impacto:\n\n1. 🌐 **Sitios Web & Apps**: Desarrollo a medida en React/TypeScript (máx. 5 días).\n2. 🤖 **Agentes de IA 24/7**: Asistentes entrenados para WhatsApp, Web y CRM.\n3. 🔄 **Automatización de Flujos**: Conexiones inteligentes con Make, Zapier y HubSpot.\n4. 🛒 **E-Commerce & Pagos**: Tiendas con Stripe y checkout ultraveloz.\n5. 🎨 **Branding & 3D**: Identidad de marca, diseño UI/UX y renders fotorrealistas.",
+      timestamp: formatTime(new Date()),
+      options: [
+        { label: "🤖 Agentes de IA", action: "agente_ia" },
+        { label: "📊 ¿Cómo cotizan?", action: "precios" },
+        { label: "⏱️ Tiempos de entrega", action: "tiempos" },
+        { label: "📅 Agendar consulta", action: "agendar" },
+      ],
+    };
+  }
+
+  // 12. AI AGENTS SPECIFIC
+  if (actionKey === "agente_ia" || query.includes("agente") || query.includes("bot") || query.includes("whatsapp") || query.includes("ia") || query.includes("inteligencia artificial")) {
     return {
       id: `bot-${Date.now()}`,
       sender: "bot",
@@ -573,20 +887,41 @@ function generateAIResponse(userText: string, actionKey?: string): Message {
     };
   }
 
-  if (actionKey === "precios" || query.includes("precio") || query.includes("cuesta") || query.includes("cotiz")) {
+  // 13. PRICING & QUOTES (NEVER FIXED NUMBERS - CUSTOM EVALUATION)
+  if (
+    actionKey === "precios" ||
+    query.includes("precio") ||
+    query.includes("precios") ||
+    query.includes("cuesta") ||
+    query.includes("cuanto") ||
+    query.includes("cuánto") ||
+    query.includes("costo") ||
+    query.includes("costos") ||
+    query.includes("cotiz") ||
+    query.includes("presupuesto") ||
+    query.includes("tarifa") ||
+    query.includes("paquete") ||
+    query.includes("cobran") ||
+    query.includes("valor")
+  ) {
     return {
       id: `bot-${Date.now()}`,
       sender: "bot",
-      text: "Nuestros proyectos son personalizados según el alcance:\n\n• **Sitios Web Profesionales**: desde $490 USD.\n• **E-Commerce & Sitios Empresariales**: desde $1,200 USD.\n• **Agentes de IA & Automatización**: a medida según complejidad.\n\n¿Te gustaría recibir una cotización exacta para tu proyecto?",
+      text: "En **SiteLabs** no manejamos precios fijos ni paquetes genéricos. 🎯\n\nEl costo de cada proyecto se define a través de una **evaluación previa y personalizada de tu negocio**, cotizando únicamente los servicios específicos que requieres (desarrollo web, agentes de IA, automatización o branding).\n\n¿Te gustaría que evaluemos tu proyecto para preparar una cotización a tu medida?",
       timestamp: formatTime(new Date()),
+      action: {
+        label: "📅 Agendar consulta de evaluación",
+        href: "https://wa.me/522212829599?text=Hola,%20me%20gustar%C3%ADa%20una%20evaluaci%C3%B3n%20para%20cotizar%20mi%20proyecto",
+      },
       options: [
-        { label: "📋 Dejar mis datos para cotizar", action: "formulario" },
-        { label: "📅 Agendar consulta de diagnóstico", action: "agendar" },
+        { label: "📋 Dejar mis datos en el chat", action: "formulario" },
+        { label: "⚡ Ver servicios disponibles", action: "servicios" },
       ],
     };
   }
 
-  if (actionKey === "agendar" || query.includes("agendar") || query.includes("cita") || query.includes("consulta") || query.includes("llamada") || query.includes("demo")) {
+  // 14. APPOINTMENT / CALENDAR / WHATSAPP
+  if (actionKey === "agendar" || query.includes("agendar") || query.includes("cita") || query.includes("consulta") || query.includes("llamada") || query.includes("demo") || query.includes("hablar") || query.includes("reunion") || query.includes("reunión")) {
     return {
       id: `bot-${Date.now()}`,
       sender: "bot",
@@ -597,12 +932,13 @@ function generateAIResponse(userText: string, actionKey?: string): Message {
         href: "https://wa.me/522212829599?text=Hola,%20me%20gustar%C3%ADa%20agendar%20una%20consulta",
       },
       options: [
-        { label: "Dejar mis datos en el chat", action: "formulario" },
+        { label: "📋 Dejar mis datos en el chat", action: "formulario" },
       ],
     };
   }
 
-  if (actionKey === "formulario" || query.includes("contacto") || query.includes("datos") || query.includes("humano")) {
+  // 15. CONTACT FORM TRIGGER
+  if (actionKey === "formulario" || query.includes("contacto") || query.includes("datos") || query.includes("correo") || query.includes("email") || query.includes("telefono") || query.includes("teléfono")) {
     return {
       id: `bot-${Date.now()}`,
       sender: "bot",
@@ -612,14 +948,33 @@ function generateAIResponse(userText: string, actionKey?: string): Message {
     };
   }
 
-  // Fallback response with contextual guidance
+  // 16. CASE STUDIES / PORTFOLIO
+  if (actionKey === "casos" || query.includes("casos") || query.includes("portafolio") || query.includes("proyectos") || query.includes("ejemplos") || query.includes("clientes")) {
+    return {
+      id: `bot-${Date.now()}`,
+      sender: "bot",
+      text: "Hemos desarrollado soluciones para marcas como **M3M6 Ambiental**, **Taquería El Pipirín**, **Meraki Studio** y más.\n\nPuedes explorar nuestros casos de éxito completos y métricas de rendimiento en la sección de proyectos.",
+      timestamp: formatTime(new Date()),
+      action: {
+        label: "🚀 Ver casos de éxito",
+        href: "/proyectos",
+      },
+      options: [
+        { label: "📅 Agendar consulta", action: "agendar" },
+        { label: "⚡ Ver servicios", action: "servicios" },
+      ],
+    };
+  }
+
+  // 17. FALLBACK / INTELLIGENT ROUTING
   return {
     id: `bot-${Date.now()}`,
     sender: "bot",
-    text: `Entiendo tu consulta sobre "${userText}".\n\nEn **SiteLabs** podemos ayudarte con desarrollo web, agentes de IA personalizados y automatización de procesos para hacer crecer tu negocio.`,
+    text: `Entiendo tu consulta sobre "${userText}".\n\nEn **SiteLabs** desarrollamos productos digitales a medida: sitios web de alto rendimiento, agentes de IA personalizados y automatización de procesos.\n\n¿Te gustaría agendar una consulta o dejar tus datos para que un especialista te asesore?`,
     timestamp: formatTime(new Date()),
     options: [
       { label: "⚡ Ver servicios", action: "servicios" },
+      { label: "⏱️ Tiempos de entrega", action: "tiempos" },
       { label: "📋 Solicitar cotización", action: "formulario" },
       { label: "📅 Agendar consulta", action: "agendar" },
     ],

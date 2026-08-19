@@ -98,6 +98,35 @@
   }
 }
 
+/* Custom Scrollbar for Chat & Windows */
+.chat-scroll {
+  overflow-y: scroll !important;
+  overscroll-behavior: contain !important;
+  touch-action: pan-y !important;
+  scrollbar-width: thin;
+  scrollbar-color: #ff7a00 rgba(255, 255, 255, 0.08);
+}
+
+.chat-scroll::-webkit-scrollbar {
+  width: 7px;
+}
+
+.chat-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 9999px;
+  margin: 6px 0;
+}
+
+.chat-scroll::-webkit-scrollbar-thumb {
+  background: #ff7a00;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 122, 0, 0.3);
+}
+
+.chat-scroll::-webkit-scrollbar-thumb:hover {
+  background: #ff9433;
+}
+
 .text-gradient {
   background: linear-gradient(180deg, #ffffff 0%, #a1a1aa 100%);
   -webkit-background-clip: text;
