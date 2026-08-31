@@ -12,11 +12,15 @@ import logoM3M6 from "@/assets/marcas/M3M6Ambiental-logo-1.png";
 import logoPipirin from "@/assets/marcas/pipirin-logo-1.png";
 import logoViken from "@/assets/marcas/viken.png";
 import logoReylim from "@/assets/marcas/Reylim-logo-2-Photoroom.png";
+import logoSkybrothers from "@/assets/marcas/skybrothers.png";
+import logoProvise from "@/assets/marcas/provise.png";
 
 const marcas = [
   { name: "Blopi", src: logoBlopi, scale: "max-h-10 sm:max-h-12" },
   { name: "Logo Alpha", src: logoAlpha, scale: "max-h-9 sm:max-h-11" },
   { name: "Sliders", src: logoSliders, scale: "max-h-10 sm:max-h-12" },
+  { name: "Provise", src: logoProvise, scale: "max-h-9 sm:max-h-11" },
+  { name: "Skybrothers", src: logoSkybrothers, scale: "max-h-9 sm:max-h-11" },
   { name: "Space Wings", src: logoSpaceWings, scale: "max-h-8 sm:max-h-10" },
   { name: "Belahome", src: logoBelahome, scale: "max-h-9 sm:max-h-11" },
   { name: "Fernanda Ainz Style", src: logoFernanda, scale: "max-h-9 sm:max-h-11" },

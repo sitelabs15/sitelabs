@@ -59,7 +59,7 @@ function CuestionarioPage() {
   };
 
   return (
-    <div className="relative min-h-screen bg-background text-foreground">
+    <div className="relative min-h-screen text-foreground">
       <Navbar />
 
       <main className="pt-24 sm:pt-28 pb-16">
