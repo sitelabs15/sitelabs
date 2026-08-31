@@ -34,15 +34,12 @@ export function CTA() {
       const reduced = prefersReducedMotion();
 
       if (reduced) {
-        gsap.set(
-          [
-            labmarkRef.current,
-            titleRef.current,
-            descRef.current,
-            btnsRef.current,
-          ],
-          { opacity: 1, y: 0, scale: 1, filter: "none" }
-        );
+        gsap.set([labmarkRef.current, titleRef.current, descRef.current, btnsRef.current], {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          filter: "none",
+        });
         if (glowRef.current) {
           glowRef.current.style.opacity = "0.35";
         }
@@ -59,7 +56,7 @@ export function CTA() {
           animation: gsap.fromTo(
             glowRef.current,
             { opacity: 0, scale: 0.8 },
-            { opacity: 0.5, scale: 1.05, ease: "none" }
+            { opacity: 0.5, scale: 1.05, ease: "none" },
           ),
         });
       }
@@ -77,7 +74,7 @@ export function CTA() {
         tl.fromTo(
           labmarkRef.current,
           { opacity: 0, scale: 0.82, y: 15 },
-          { opacity: 1, scale: 1, y: 0, duration: 0.8, ease: "power3.out" }
+          { opacity: 1, scale: 1, y: 0, duration: 0.8, ease: "power3.out" },
         );
       }
 
@@ -86,7 +83,7 @@ export function CTA() {
           titleRef.current,
           { opacity: 0, y: 35, filter: "blur(8px)" },
           { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.9, ease: "power4.out" },
-          "-=0.4"
+          "-=0.4",
         );
       }
 
@@ -95,7 +92,7 @@ export function CTA() {
           descRef.current,
           { opacity: 0, y: 20 },
           { opacity: 1, y: 0, duration: 0.75, ease: "power3.out" },
-          "-=0.5"
+          "-=0.5",
         );
       }
 
@@ -104,7 +101,7 @@ export function CTA() {
           btnsRef.current,
           { opacity: 0, y: 18, scale: 0.92 },
           { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "power3.out" },
-          "-=0.4"
+          "-=0.4",
         );
       }
 
@@ -134,18 +131,15 @@ export function CTA() {
   }, []);
 
   return (
-    <section
-      ref={sectionRef}
-      id="contacto"
-      className="relative overflow-hidden py-32"
-    >
+    <section ref={sectionRef} id="contacto" className="relative overflow-hidden py-32">
       {/* Background Soft Orange Radial Glow */}
       <div
         ref={glowRef}
         aria-hidden="true"
         className="pointer-events-none absolute left-1/2 top-1/2 h-[600px] w-[850px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[150px] opacity-0 mix-blend-screen"
         style={{
-          background: "radial-gradient(circle, rgba(255,122,0,0.26) 0%, rgba(255,122,0,0.06) 55%, transparent 70%)",
+          background:
+            "radial-gradient(circle, rgba(255,122,0,0.26) 0%, rgba(255,122,0,0.06) 55%, transparent 70%)",
           willChange: "opacity, transform",
         }}
       />
@@ -167,9 +161,9 @@ export function CTA() {
           ref={titleRef}
           className="mt-8 text-balance text-4xl font-semibold tracking-tight text-gradient sm:text-6xl opacity-0 will-change-transform"
         >
-          ¿Listo para construir algo{" "}
+          ¿Listo para tener tu propio{" "}
           <span className="relative inline-block highlight-orange font-bold">
-            extraordinario
+            Departamento Digital
             <Sparkles className="absolute -top-3 -right-5 h-5 w-5 text-primary animate-pulse" />
           </span>
           ?
@@ -178,9 +172,10 @@ export function CTA() {
         {/* Supporting description */}
         <p
           ref={descRef}
-          className="mx-auto mt-5 max-w-xl text-lg text-muted-foreground opacity-0 will-change-transform"
+          className="mx-auto mt-5 max-w-xl text-lg text-muted-foreground opacity-0 will-change-transform leading-relaxed"
         >
-          Transformemos tu idea en una experiencia digital diseñada para crecer.
+          Construye una base sólida con nuestros proyectos Setup y acelera tu crecimiento con un
+          equipo multidisciplinario experto y 100% flexible.
         </p>
 
         {/* Action Buttons */}
@@ -196,26 +191,26 @@ export function CTA() {
           >
             <Btn
               as="a"
-              href="https://wa.me/522212829599?text=Hola,%20me%20gustar%C3%ADa%20agendar%20una%20consulta"
+              href="https://wa.me/522212829599?text=Hola,%20me%20gustar%C3%ADa%20agendar%20un%20diagn%C3%B3stico%20comercial%20gratuito%20para%20mi%20empresa"
               target="_blank"
               rel="noopener noreferrer"
               size="lg"
               className="group shadow-xl hover:shadow-[0_0_35px_rgba(255,122,0,0.6)] transition-all duration-300"
             >
-              <span>Agenda una consulta</span>
+              <span>Agendar Diagnóstico Comercial</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </Btn>
           </div>
 
           <Btn
             as="a"
-            href="mailto:contacto@sitelabs.com.mx"
+            href="mailto:contacto@sitelabs.com.mx?subject=Solicitud%20de%20Diagn%C3%B3stico%20Comercial"
             variant="secondary"
             size="lg"
             className="inline-flex items-center gap-2 hover:border-primary/50 transition-all duration-300 hover:scale-[1.02]"
           >
             <Mail className="h-4 w-4" />
-            <span>Enviar correo</span>
+            <span>Evaluar por Correo</span>
           </Btn>
         </div>
       </div>

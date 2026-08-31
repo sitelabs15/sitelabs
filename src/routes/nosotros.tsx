@@ -74,19 +74,24 @@ function NosotrosPage() {
           <Reveal className="max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-xs font-semibold text-primary mb-4">
               <Sparkles className="w-3.5 h-3.5 animate-pulse" />
-              <span>Sobre SiteLabs · Laboratorio Digital</span>
+              <span>Tu Departamento Digital Externo · SiteLabs</span>
             </div>
 
             <h1 className="text-4xl font-extrabold tracking-tight text-gradient sm:text-6xl">
-              Construimos la nueva generación de{" "}
+              El Laboratorio de sitios en internet que actúa como tu{" "}
               <span className="relative inline-block highlight-orange font-extrabold">
-                experiencias digitales
+                Departamento Digital
               </span>
             </h1>
 
             <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
-              En SiteLabs combinamos diseño de nivel internacional, ingeniería web de alto rendimiento
-              e inteligencia artificial aplicada para ayudar a empresas a destacar y escalar en el mercado digital.
+              El nombre <strong className="text-foreground">SiteLabs</strong> no proviene de "sitios
+              web" convencionales, sino de ser un{" "}
+              <strong className="text-foreground">Laboratorio de sitios en internet</strong>: el
+              espacio propio y único de cada empresa en el mundo digital. Operamos bajo un{" "}
+              <span className="text-foreground">modelo híbrido</span> (Proyectos Setup de
+              infraestructura + Paquetes Mensuales de crecimiento continuo), brindando el poder de
+              un equipo multidisciplinario experto con máxima flexibilidad y rentabilidad.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -101,7 +106,7 @@ function NosotrosPage() {
                 href="/proyectos"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary/10 hover:bg-primary text-primary hover:text-primary-foreground border border-primary/30 text-xs sm:text-sm font-semibold transition-all duration-300 hover:scale-105 shadow-sm cursor-pointer"
               >
-                <span>Ver nuestros proyectos</span>
+                <span>Ver casos de éxito</span>
                 <ArrowUpRight className="w-4 h-4" />
               </a>
             </div>
@@ -114,9 +119,7 @@ function NosotrosPage() {
                 key={st.label}
                 className="rounded-3xl border border-border/80 bg-card/80 backdrop-blur-md p-6 text-center shadow-lg"
               >
-                <span className="text-3xl sm:text-4xl font-extrabold text-primary">
-                  {st.value}
-                </span>
+                <span className="text-3xl sm:text-4xl font-extrabold text-primary">{st.value}</span>
                 <p className="mt-2 text-xs sm:text-sm font-medium text-muted-foreground">
                   {st.label}
                 </p>
@@ -131,7 +134,7 @@ function NosotrosPage() {
                 Nuestra Esencia
               </p>
               <h2 className="mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-                Misión, Visión y Filosofía
+                Misión, Visión y ADN de Marca
               </h2>
             </Reveal>
 
@@ -144,7 +147,9 @@ function NosotrosPage() {
                   </div>
                   <h3 className="text-xl font-bold text-foreground mb-3">Misión</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">
-                    Desarrollar y transformar activos digitales para empresas y marcas globales a través de tecnología de punta, velocidad extrema, diseño de alto impacto e inteligencia artificial, maximizando su presencia y retorno de inversión.
+                    Ser el departamento digital externo de alto rendimiento para las empresas,
+                    construyendo su infraestructura digital y escalando sus ventas continuas con un
+                    modelo ágil y accesible.
                   </p>
                 </div>
               </div>
@@ -157,7 +162,9 @@ function NosotrosPage() {
                   </div>
                   <h3 className="text-xl font-bold text-foreground mb-3">Visión</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">
-                    Ser el laboratorio de desarrollo e inteligencia digital de referencia en Latinoamérica y el mundo, liderando la transición hacia experiencias web inteligentes, ultra-rápidas e inolvidables.
+                    Consolidarnos como el laboratorio de espacios en internet y desarrollo
+                    estratégico líder en México y Latinoamérica, redefiniendo la forma en que las
+                    empresas operan su crecimiento digital.
                   </p>
                 </div>
               </div>
@@ -168,9 +175,11 @@ function NosotrosPage() {
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary border border-primary/20 mb-6">
                     <Lightbulb className="h-6 w-6" />
                   </div>
-                  <h3 className="text-xl font-bold text-foreground mb-3">Filosofía</h3>
+                  <h3 className="text-xl font-bold text-foreground mb-3">ADN & Filosofía</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">
-                    Ingeniería de precisión + Estética impecable + Enfoque en conversión. Creemos en el trabajo bien hecho, sin atajos ni plantillas genéricas, potenciado por la fusión de la mente humana y la IA.
+                    Diagnóstico Comercial + Modelo Híbrido (Setup + Acompañamiento Flexible) +
+                    Máxima Rentabilidad. No vendemos herramientas innecesarias; construimos
+                    soluciones que multiplican los resultados de cada cliente.
                   </p>
                 </div>
               </div>
@@ -219,13 +228,19 @@ function NosotrosPage() {
                   </div>
 
                   <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
-                    Arturo Urbina fundó SiteLabs con la convicción de que la presencia web de una empresa no debe ser una tarjeta de presentación estática, sino una máquina de crecimiento de alto rendimiento. Apasionado por la arquitectura de software, la optimización extrema y la integración de Inteligencia Artificial, lidera la visión técnica y creativa de cada proyecto para asegurar resultados excepcionales.
+                    Arturo Urbina fundó SiteLabs con la convicción de que la presencia web de una
+                    empresa no debe ser una tarjeta de presentación estática, sino una máquina de
+                    crecimiento de alto rendimiento. Apasionado por la arquitectura de software, la
+                    optimización extrema y la integración de Inteligencia Artificial, lidera la
+                    visión técnica y creativa de cada proyecto para asegurar resultados
+                    excepcionales.
                   </p>
 
                   <div className="p-6 rounded-2xl border border-primary/20 bg-primary/5 relative">
                     <Quote className="absolute top-4 right-4 h-8 w-8 text-primary/15" />
                     <p className="text-sm font-medium italic text-foreground/90">
-                      “Nuestra meta es simple: que tu marca destaque con elegancia, cargue a velocidad luz y convierta con máxima precisión.”
+                      “Nuestra meta es simple: que tu marca destaque con elegancia, cargue a
+                      velocidad luz y convierta con máxima precisión.”
                     </p>
                   </div>
                 </div>
@@ -243,7 +258,8 @@ function NosotrosPage() {
                 El Equipo de SiteLabs
               </h2>
               <p className="mt-3 text-sm text-muted-foreground">
-                Un laboratorio en constante evolución. Conoce las áreas y especialistas que hacen posible cada proyecto.
+                Un laboratorio en constante evolución. Conoce las áreas y especialistas que hacen
+                posible cada proyecto.
               </p>
             </Reveal>
 
@@ -255,14 +271,13 @@ function NosotrosPage() {
                   <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary border border-primary/20 mb-4 group-hover:scale-110 transition-transform">
                     <UserPlus className="h-7 w-7" />
                   </div>
-                  <h3 className="text-lg font-bold text-foreground">
-                    Próximo Integrante
-                  </h3>
+                  <h3 className="text-lg font-bold text-foreground">Próximo Integrante</h3>
                   <p className="text-xs text-primary font-semibold mt-1">
                     Desarrollo & Creatividad
                   </p>
                   <p className="mt-3 text-xs text-muted-foreground leading-relaxed">
-                    Estamos en búsqueda constante de talento excepcional para sumarse al laboratorio.
+                    Estamos en búsqueda constante de talento excepcional para sumarse al
+                    laboratorio.
                   </p>
                 </div>
                 <div className="mt-6 pt-4 border-t border-border/40">
@@ -282,14 +297,13 @@ function NosotrosPage() {
                   <div className="flex h-16 w-16 items-center justify-center rounded-full bg-surface text-muted-foreground border border-border/80 mb-4 group-hover:scale-110 transition-transform">
                     <Bot className="h-7 w-7 text-primary" />
                   </div>
-                  <h3 className="text-lg font-bold text-foreground">
-                    Ingeniería de IA
-                  </h3>
+                  <h3 className="text-lg font-bold text-foreground">Ingeniería de IA</h3>
                   <p className="text-xs text-muted-foreground font-medium mt-1">
                     Agentes & Automatizaciones
                   </p>
                   <p className="mt-3 text-xs text-muted-foreground leading-relaxed">
-                    Integración constante de nuevos modelos y herramientas de inteligencia artificial.
+                    Integración constante de nuevos modelos y herramientas de inteligencia
+                    artificial.
                   </p>
                 </div>
                 <div className="mt-6 pt-4 border-t border-border/40">
@@ -305,14 +319,13 @@ function NosotrosPage() {
                   <div className="flex h-16 w-16 items-center justify-center rounded-full bg-surface text-muted-foreground border border-border/80 mb-4 group-hover:scale-110 transition-transform">
                     <Palette className="h-7 w-7 text-primary" />
                   </div>
-                  <h3 className="text-lg font-bold text-foreground">
-                    Diseño UI/UX & Motion
-                  </h3>
+                  <h3 className="text-lg font-bold text-foreground">Diseño UI/UX & Motion</h3>
                   <p className="text-xs text-muted-foreground font-medium mt-1">
                     Experiencia & Marca
                   </p>
                   <p className="mt-3 text-xs text-muted-foreground leading-relaxed">
-                    Creación de interfaces fluidas, animaciones micro-interactivas y sistemas de diseño.
+                    Creación de interfaces fluidas, animaciones micro-interactivas y sistemas de
+                    diseño.
                   </p>
                 </div>
                 <div className="mt-6 pt-4 border-t border-border/40">
@@ -343,9 +356,7 @@ function NosotrosPage() {
                       <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary border border-primary/20 transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                         <pil.icon className="h-6 w-6" />
                       </div>
-                      <h3 className="mt-6 text-lg font-semibold text-foreground">
-                        {pil.title}
-                      </h3>
+                      <h3 className="mt-6 text-lg font-semibold text-foreground">{pil.title}</h3>
                       <p className="mt-3 text-xs sm:text-sm text-muted-foreground leading-relaxed">
                         {pil.description}
                       </p>
@@ -368,9 +379,9 @@ function NosotrosPage() {
                 No hacemos sitios estáticos. Creamos activos digitales de alto rendimiento.
               </h2>
               <p className="mt-4 text-base text-muted-foreground leading-relaxed">
-                Creemos que la web de tu empresa debe ser su activo más valioso: un canal en vivo que atrae,
-                convence y convierte de manera automática. Integramos las mejores tecnologías modernas
-                con diseño centrado en conversión.
+                Creemos que la web de tu empresa debe ser su activo más valioso: un canal en vivo
+                que atrae, convence y convierte de manera automática. Integramos las mejores
+                tecnologías modernas con diseño centrado en conversión.
               </p>
               <div className="mt-8 flex flex-wrap gap-6 text-sm text-foreground/90 font-medium">
                 <div className="flex items-center gap-2">

@@ -34,15 +34,19 @@ interface Message {
 }
 
 const QUICK_QUESTIONS = [
-  { label: "⚡ ¿Qué servicios ofrecen?", action: "servicios" },
-  { label: "🤖 ¿Cómo funciona un Agente de IA?", action: "agente_ia" },
-  { label: "📊 ¿Cómo cotizan un proyecto?", action: "precios" },
-  { label: "📅 Agendar una consulta", action: "agendar" },
+  { label: "⚡ ¿Qué servicios ofrecen? (3 Pilares)", action: "servicios" },
+  { label: "🤖 Agentes de IA & Automatización", action: "agente_ia" },
+  { label: "💳 Tarjetas NFC para Google Maps", action: "nfc_maps" },
+  { label: "🎯 ¿Cómo es el modelo de trabajo?", action: "modelo" },
+  { label: "📅 Agendar Consulta Gratuita", action: "agendar" },
 ];
 
 function playNotificationSound() {
   try {
-    const ctx = new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
+    const ctx = new (
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
+    )();
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = "sine";
@@ -263,7 +267,9 @@ export function SupportAgent() {
                 <span className="text-xs font-bold tracking-tight text-foreground flex items-center gap-1">
                   Soporte IA <Sparkles className="h-3 w-3 text-primary" />
                 </span>
-                <span className="text-[10px] text-muted-foreground">Siti • Respuesta instantánea</span>
+                <span className="text-[10px] text-muted-foreground">
+                  Siti • Respuesta instantánea
+                </span>
               </div>
 
               {unreadCount > 0 && (
@@ -292,7 +298,7 @@ export function SupportAgent() {
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             className={cn(
               "fixed bottom-6 right-4 sm:right-6 z-[9995] flex w-[calc(100vw-2rem)] sm:w-[410px] flex-col overflow-hidden rounded-3xl border border-primary/30 bg-card/95 shadow-[0_0_60px_-10px_rgba(255,122,0,0.3)] backdrop-blur-2xl transition-all duration-300",
-              isMinimized && "h-[72px]"
+              isMinimized && "h-[72px]",
             )}
           >
             {/* Header */}
@@ -369,7 +375,7 @@ export function SupportAgent() {
                       transition={{ duration: 0.25 }}
                       className={cn(
                         "flex flex-col max-w-[88%]",
-                        msg.sender === "user" ? "ml-auto items-end" : "mr-auto items-start"
+                        msg.sender === "user" ? "ml-auto items-end" : "mr-auto items-start",
                       )}
                     >
                       {/* Message Bubble */}
@@ -378,7 +384,7 @@ export function SupportAgent() {
                           "rounded-2xl px-4 py-3 text-xs leading-relaxed shadow-sm",
                           msg.sender === "user"
                             ? "bg-gradient-to-r from-primary to-orange-500 text-primary-foreground rounded-br-xs font-medium"
-                            : "bg-surface/90 text-foreground border border-border/80 rounded-bl-xs backdrop-blur-md"
+                            : "bg-surface/90 text-foreground border border-border/80 rounded-bl-xs backdrop-blur-md",
                         )}
                       >
                         <FormattedText text={msg.text} />
@@ -486,7 +492,9 @@ export function SupportAgent() {
                         <span className="h-1.5 w-1.5 rounded-full bg-primary animate-bounce [animation-delay:-0.15s]" />
                         <span className="h-1.5 w-1.5 rounded-full bg-primary animate-bounce" />
                       </div>
-                      <span className="text-[10px] text-muted-foreground ml-1">Siti está escribiendo...</span>
+                      <span className="text-[10px] text-muted-foreground ml-1">
+                        Siti está escribiendo...
+                      </span>
                     </motion.div>
                   )}
 
@@ -575,7 +583,10 @@ function FormattedText({ text }: { text: string }) {
               }
               if (part.startsWith("`") && part.endsWith("`")) {
                 return (
-                  <code key={pIdx} className="rounded bg-primary/20 px-1 py-0.5 font-mono text-[11px] text-primary">
+                  <code
+                    key={pIdx}
+                    className="rounded bg-primary/20 px-1 py-0.5 font-mono text-[11px] text-primary"
+                  >
                     {part.slice(1, -1)}
                   </code>
                 );
@@ -611,283 +622,210 @@ function generateAIResponse(userText: string, actionKey?: string): Message {
     return {
       id: `bot-${Date.now()}`,
       sender: "bot",
-      text: "¡Hola! Un gusto saludarte. 😊 Soy **Siti**, el agente virtual de **SiteLabs**.\n\n¿En qué te puedo ayudar hoy? Puedes preguntarme sobre tiempos de entrega, nuestros servicios, agentes de IA o agendar una llamada con el equipo.",
+      text: "¡Hola! Un gusto saludarte. 😊 Soy **Siti**, el agente virtual de **SiteLabs**.\n\n¿En qué te puedo ayudar hoy? Puedes preguntarme sobre nuestro catálogo de soluciones en **3 Pilares**, agentes de IA, tarjetas NFC para Google Maps, cotizaciones o agendar una consulta gratuita con nuestro equipo.",
       timestamp: formatTime(new Date()),
       options: [
-        { label: "⚡ ¿Qué servicios ofrecen?", action: "servicios" },
-        { label: "⏱️ ¿Cuánto tardan?", action: "tiempos" },
-        { label: "🤖 Agentes de IA", action: "agente_ia" },
-        { label: "📅 Agendar consulta", action: "agendar" },
+        { label: "⚡ Catálogo de Soluciones (3 Pilares)", action: "servicios" },
+        { label: "🤖 Agentes de IA & Automatización", action: "agente_ia" },
+        { label: "💳 Tarjetas NFC / Google Maps", action: "nfc_maps" },
+        { label: "📅 Agendar Consulta Gratuita", action: "agendar" },
       ],
     };
   }
 
-  if (query.includes("gracias") || query.includes("muchas gracias") || query === "ok" || query === "vale" || query === "perfecto") {
+  if (
+    query.includes("gracias") ||
+    query.includes("muchas gracias") ||
+    query === "ok" ||
+    query === "vale" ||
+    query === "perfecto" ||
+    query === "entendido"
+  ) {
     return {
       id: `bot-${Date.now()}`,
       sender: "bot",
-      text: "¡Con mucho gusto! Estoy aquí para ayudarte en lo que necesites. Si quieres que revisemos tu proyecto en detalle, podemos agendar una videollamada rápida.",
+      text: "¡Con mucho gusto! Estoy aquí para resolver cualquier duda. Si quieres que evaluemos tu caso particular, podemos coordinar una llamada de diagnóstico de 15 a 20 minutos sin costo.",
       timestamp: formatTime(new Date()),
       action: {
-        label: "📅 Agendar videollamada",
-        href: "https://wa.me/522212829599?text=Hola,%20me%20gustar%C3%ADa%20agendar%20una%20videollamada",
+        label: "📅 Agendar Consulta Gratuita",
+        href: "https://wa.me/522212829599?text=Hola,%20me%20gustar%C3%ADa%20agendar%20una%20consulta%20gratuita",
       },
       options: [
-        { label: "⚡ Ver servicios", action: "servicios" },
+        { label: "⚡ Ver los 3 Pilares", action: "servicios" },
         { label: "📋 Dejar mis datos", action: "formulario" },
       ],
     };
   }
 
-  // 2. DELIVERY TIMES / DURATION
+  // 2. NFC & GOOGLE MAPS CARDS
   if (
-    actionKey === "tiempos" ||
-    query.includes("tiempo") ||
-    query.includes("tardan") ||
-    query.includes("cuanto tarda") ||
-    query.includes("cuánto tarda") ||
-    query.includes("plazo") ||
-    query.includes("días") ||
-    query.includes("dias") ||
-    query.includes("entrega") ||
-    query.includes("duracion") ||
-    query.includes("duración")
+    actionKey === "nfc_maps" ||
+    query.includes("nfc") ||
+    query.includes("tarjeta") ||
+    query.includes("tarjetas") ||
+    query.includes("google maps") ||
+    query.includes("maps") ||
+    query.includes("reseña") ||
+    query.includes("reseñas") ||
+    query.includes("review") ||
+    query.includes("reviews")
   ) {
     return {
       id: `bot-${Date.now()}`,
       sender: "bot",
-      text: "En **SiteLabs** nos destacamos por entregas ultrarrápidas sin comprometer la calidad:\n\n• 🌐 **Desarrollo Web desde cero**: máximo **5 días** hábiles.\n• 🎨 **Diseño Gráfico & Branding**: entre **1 a 2 días** hábiles.\n• 🤖 **Agentes de IA & Automatizaciones**: de **3 a 7 días** según integraciones.\n\nTodo comienza inmediatamente tras la sesión de descubrimiento.",
+      text: "Nuestras **Tarjetas Físicas NFC & Códigos QR para Google Maps** ayudan a tu negocio a captar reseñas de 5 estrellas al instante:\n\n• 📱 **Tecnología de proximidad NFC**: El cliente solo acerca su teléfono a la tarjeta física y se abre inmediatamente tu perfil de Google Maps.\n• 🌐 **Código QR dinámico integrado** para dispositivos que no cuenten con NFC activado.\n• 🚀 **Aumenta tu ranking local**: Más reseñas positivas mejoran tu visibilidad cuando los clientes buscan tus productos o servicios en tu ciudad.\n• 🛡️ **Pago único**: Tarjetas físicas listas para tu mostrador sin mensualidades forzosas.",
       timestamp: formatTime(new Date()),
+      action: {
+        label: "💳 Solicitar Tarjetas NFC/QR",
+        href: "https://wa.me/522212829599?text=Hola,%20me%20interesa%20informaci%C3%B3n%20sobre%20las%20Tarjetas%20NFC%20para%20Google%20Maps",
+      },
       options: [
         { label: "📅 Agendar consulta", action: "agendar" },
-        { label: "⚡ Ver servicios", action: "servicios" },
-        { label: "📋 Solicitar cotización", action: "formulario" },
+        { label: "⚡ Ver otros servicios", action: "servicios" },
       ],
     };
   }
 
-  // 3. E-COMMERCE & PAYMENT GATEWAYS
+  // 3. 3 STRATEGIC PILLARS & SERVICES OVERVIEW
   if (
-    query.includes("tienda") ||
-    query.includes("ecommerce") ||
-    query.includes("e-commerce") ||
-    query.includes("pasarela") ||
-    query.includes("pago") ||
-    query.includes("stripe") ||
-    query.includes("paypal") ||
-    query.includes("vender en linea") ||
-    query.includes("vender en línea") ||
-    query.includes("carrito")
+    actionKey === "servicios" ||
+    actionKey === "pilares" ||
+    query.includes("servicio") ||
+    query.includes("ofrecen") ||
+    query.includes("hacen") ||
+    query.includes("pilar") ||
+    query.includes("pilares") ||
+    query.includes("catalogo") ||
+    query.includes("catálogo")
   ) {
     return {
       id: `bot-${Date.now()}`,
       sender: "bot",
-      text: "Desarrollamos **Tiendas en Línea y Pasarelas de Pago** optimizadas para convertir:\n\n• Integración segura con **Stripe, PayPal y Mercado Pago**.\n• Catálogo autoadministrable fácil de actualizar.\n• Checkout fluido sin fricciones.\n• 100% adaptable a móviles y ultraveloz.\n• Notificaciones automáticas de pedidos por WhatsApp o Email.",
+      text: "En **SiteLabs** organizamos nuestras soluciones en **3 Pilares Estratégicos** para hacer crecer tu empresa:\n\n1. 🌐 **Pilar 1: Presencia e Identidad**\n• Desarrollo Web & E-Commerce a medida (React / TS, sub-segundo, máx. 5 días).\n• Identidad Visual, Branding y Brandbook.\n• Diseño Gráfico Publicitario (Lonas, folletos y packaging listos para imprenta).\n• Menús Físicos & Digitales QR interactivos para restaurantes.\n\n2. 🔍 **Pilar 2: Atracción y Posicionamiento**\n• Posicionamiento SEO Técnico y en buscadores.\n• Google Maps & Tarjetas Inteligentes NFC/QR.\n• Pauta Digital (Meta Ads, Google Ads, TikTok Ads).\n• Producción Audiovisual (Spots, reels y fotografía corporativa).\n\n3. ⚡ **Pilar 3: Conversión y Automatización**\n• Pasarelas de Pago (Stripe, PayPal, Mercado Pago) y cobros recurrentes.\n• Email Marketing, automatizaciones y embudos de retención.\n• Copywriting comercial y campañas publicitarias 360°.\n• **Agentes de IA y Flujos inteligentes** (en alianza con Automatika).",
       timestamp: formatTime(new Date()),
       options: [
-        { label: "📅 Cotizar mi tienda online", action: "formulario" },
-        { label: "💬 Hablar por WhatsApp", action: "agendar" },
-      ],
-    };
-  }
-
-  // 4. REMOTE WORK / GLOBAL CLIENTS / LOCATION
-  if (
-    query.includes("donde estan") ||
-    query.includes("dónde están") ||
-    query.includes("ubicacion") ||
-    query.includes("ubicación") ||
-    query.includes("mexico") ||
-    query.includes("méxico") ||
-    query.includes("fuera") ||
-    query.includes("pais") ||
-    query.includes("país") ||
-    query.includes("remoto") ||
-    query.includes("internacional") ||
-    query.includes("estados unidos") ||
-    query.includes("españa")
-  ) {
-    return {
-      id: `bot-${Date.now()}`,
-      sender: "bot",
-      text: "Operamos de forma **100% remota a nivel global** 🌍.\n\nNuestra base principal está en México, pero trabajamos con clientes y marcas de Estados Unidos, Latinoamérica y España con videollamadas, entregas en tiempo real y comunicación directa por WhatsApp o Slack.",
-      timestamp: formatTime(new Date()),
-      options: [
-        { label: "📅 Agendar videollamada", action: "agendar" },
-        { label: "⚡ Ver casos de éxito", action: "casos" },
-      ],
-    };
-  }
-
-  // 5. SUPPORT & WARRANTY POST-LAUNCH
-  if (
-    query.includes("soporte") ||
-    query.includes("garantia") ||
-    query.includes("garantía") ||
-    query.includes("mantenimiento") ||
-    query.includes("despues") ||
-    query.includes("después") ||
-    query.includes("actualizar") ||
-    query.includes("cambios")
-  ) {
-    return {
-      id: `bot-${Date.now()}`,
-      sender: "bot",
-      text: "¡Por supuesto! 🛡️ **Todos nuestros proyectos incluyen garantía y soporte técnico post-lanzamiento**.\n\nAdemás, entregamos un tutorial personalizado para que tu equipo aprenda a operar la web, y ofrecemos planes opcionales de mantenimiento mensual, optimización y nuevas funcionalidades.",
-      timestamp: formatTime(new Date()),
-      options: [
-        { label: "📅 Agendar consulta", action: "agendar" },
-        { label: "⚡ Ver servicios", action: "servicios" },
-      ],
-    };
-  }
-
-  // 6. PROCESS / HOW WE WORK
-  if (
-    query.includes("proceso") ||
-    query.includes("como trabajan") ||
-    query.includes("cómo trabajan") ||
-    query.includes("como es el proceso") ||
-    query.includes("cómo es el proceso") ||
-    query.includes("pasos") ||
-    query.includes("fases")
-  ) {
-    return {
-      id: `bot-${Date.now()}`,
-      sender: "bot",
-      text: "Nuestro método de trabajo consta de **4 fases claras**:\n\n1. 🔍 **Fase 01 - Consultoría & Descubrimiento**: Entendemos tus objetivos y definimos el alcance.\n2. 🎨 **Fase 02 - Estrategia & UI/UX**: Wireframes interactivos y diseño visual de alto nivel.\n3. ⚡ **Fase 03 - Desarrollo & IA**: Código limpio, responsive y agentes inteligentes.\n4. 🚀 **Fase 04 - Lanzamiento & Soporte**: Publicación, configuración de dominio y capacitación.",
-      timestamp: formatTime(new Date()),
-      options: [
-        { label: "📅 Iniciar con una consulta", action: "agendar" },
-        { label: "📋 Solicitar cotización", action: "formulario" },
-      ],
-    };
-  }
-
-  // 7. BRANDING / LOGOS / DESIGN
-  if (
-    query.includes("branding") ||
-    query.includes("logo") ||
-    query.includes("diseño") ||
-    query.includes("diseno") ||
-    query.includes("identidad") ||
-    query.includes("rebranding") ||
-    query.includes("colores") ||
-    query.includes("marca")
-  ) {
-    return {
-      id: `bot-${Date.now()}`,
-      sender: "bot",
-      text: "En **Branding e Identidad Visual** creamos marcas memorables:\n\n• Diseño o rediseño de Logotipo e Isotipo.\n• Manual de Identidad de Marca (Brand Book).\n• Tipografías, paleta de colores y guías de uso.\n• Aplicaciones digitales y assets listos para producción.\n• Entrega express en 1 a 2 días tras el descubrimiento.",
-      timestamp: formatTime(new Date()),
-      options: [
-        { label: "🎨 Cotizar mi identidad visual", action: "formulario" },
-        { label: "📅 Agendar llamada", action: "agendar" },
-      ],
-    };
-  }
-
-  // 8. 3D RENDERS & MOTION / ANIMATION
-  if (
-    query.includes("render") ||
-    query.includes("3d") ||
-    query.includes("animacion") ||
-    query.includes("animación") ||
-    query.includes("motion") ||
-    query.includes("video")
-  ) {
-    return {
-      id: `bot-${Date.now()}`,
-      sender: "bot",
-      text: "Creamos **Renders 3D de Productos y Animaciones Digitales**:\n\n• Renders fotorrealistas de producto para e-commerce o marketing.\n• Motion graphics interactivos para sitios web.\n• Animaciones cinemáticas para lanzamientos de productos.\n• Modelado y texturizado de alta fidelidad.",
-      timestamp: formatTime(new Date()),
-      options: [
-        { label: "📋 Cotizar renders / animación", action: "formulario" },
-        { label: "📅 Agendar consulta", action: "agendar" },
-      ],
-    };
-  }
-
-  // 9. AUTOMATION & CRM (Make, Zapier, WhatsApp API)
-  if (
-    query.includes("automatiz") ||
-    query.includes("flujo") ||
-    query.includes("make") ||
-    query.includes("zapier") ||
-    query.includes("crm") ||
-    query.includes("hubspot") ||
-    query.includes("sheets") ||
-    query.includes("notion")
-  ) {
-    return {
-      id: `bot-${Date.now()}`,
-      sender: "bot",
-      text: "Conectamos tu ecosistema de herramientas para operar en piloto automático:\n\n• Integración de WhatsApp API con CRM (HubSpot, Salesforce).\n• Disparadores automáticos por comportamiento de compra.\n• Sincronización en tiempo real con Google Sheets o Notion.\n• Reducción de tareas repetitivas hasta un 90%.\n• Monitoreo 24/7 de tus integraciones.",
-      timestamp: formatTime(new Date()),
-      options: [
-        { label: "🤖 Agentes de IA", action: "agente_ia" },
-        { label: "📋 Cotizar automatización", action: "formulario" },
-        { label: "📅 Agendar consulta", action: "agendar" },
-      ],
-    };
-  }
-
-  // 10. TECH STACK / SEO / SPEED
-  if (
-    query.includes("tecnolog") ||
-    query.includes("stack") ||
-    query.includes("react") ||
-    query.includes("typescript") ||
-    query.includes("vite") ||
-    query.includes("next") ||
-    query.includes("seo") ||
-    query.includes("velocidad") ||
-    query.includes("rendimiento") ||
-    query.includes("lighthouse")
-  ) {
-    return {
-      id: `bot-${Date.now()}`,
-      sender: "bot",
-      text: "Construimos con arquitectura moderna para máxima velocidad:\n\n• **Frontend**: React, TypeScript, Vite, TanStack, Tailwind CSS, GSAP.\n• **Rendimiento**: Puntaje Lighthouse promedio de 98/100 y carga sub-segundo.\n• **SEO Técnico**: Indexación inmediata, OpenGraph y accesibilidad WCAG.\n• **Infraestructura**: Cloudflare Edge / Vercel con disponibilidad global 99.99%.",
-      timestamp: formatTime(new Date()),
-      options: [
-        { label: "⚡ Ver servicios", action: "servicios" },
-        { label: "📅 Agendar consulta técnica", action: "agendar" },
-      ],
-    };
-  }
-
-  // 11. GENERAL SERVICES
-  if (actionKey === "servicios" || query.includes("servicio") || query.includes("ofrecen") || query.includes("hacen")) {
-    return {
-      id: `bot-${Date.now()}`,
-      sender: "bot",
-      text: "En **SiteLabs** creamos productos digitales de alto impacto:\n\n1. 🌐 **Sitios Web & Apps**: Desarrollo a medida en React/TypeScript (máx. 5 días).\n2. 🤖 **Agentes de IA 24/7**: Asistentes entrenados para WhatsApp, Web y CRM.\n3. 🔄 **Automatización de Flujos**: Conexiones inteligentes con Make, Zapier y HubSpot.\n4. 🛒 **E-Commerce & Pagos**: Tiendas con Stripe y checkout ultraveloz.\n5. 🎨 **Branding & 3D**: Identidad de marca, diseño UI/UX y renders fotorrealistas.",
-      timestamp: formatTime(new Date()),
-      options: [
-        { label: "🤖 Agentes de IA", action: "agente_ia" },
-        { label: "📊 ¿Cómo cotizan?", action: "precios" },
+        { label: "🤖 Agentes de IA & Automatización", action: "agente_ia" },
+        { label: "💳 Tarjetas NFC para Maps", action: "nfc_maps" },
         { label: "⏱️ Tiempos de entrega", action: "tiempos" },
-        { label: "📅 Agendar consulta", action: "agendar" },
+        { label: "📅 Agendar Consulta Gratuita", action: "agendar" },
       ],
     };
   }
 
-  // 12. AI AGENTS SPECIFIC
-  if (actionKey === "agente_ia" || query.includes("agente") || query.includes("bot") || query.includes("whatsapp") || query.includes("ia") || query.includes("inteligencia artificial")) {
+  // 4. RESTAURANT MENUS & QR
+  if (
+    query.includes("menu") ||
+    query.includes("menú") ||
+    query.includes("carta") ||
+    query.includes("restaurante") ||
+    query.includes("comida") ||
+    query.includes("cafeteria") ||
+    query.includes("cafetería") ||
+    query.includes("bar") ||
+    query.includes("platillo")
+  ) {
     return {
       id: `bot-${Date.now()}`,
       sender: "bot",
-      text: "Nuestros **Agentes de IA para Ventas y Soporte** se entrenan directamente con la información de tu empresa:\n\n• Responden dudas complejas de clientes 24/7.\n• Califican prospectos (Leads) de forma automática.\n• Agendan citas directo en tu calendario.\n• Se integran a WhatsApp, Webchat y CRM.\n• Pasan a un agente humano cuando es necesario.",
+      text: "Ofrecemos la solución completa de **Menús Físicos y Digitales QR para Gastronomía**:\n\n• 📱 **Menú Digital QR interactivo**: Carga al instante en cualquier teléfono sin descargar apps, con fotos apetitosas, filtros de categorías y botón de pedidos a WhatsApp.\n• 📄 **Diseño de Carta Física**: Archivos maestros en alta resolución (PDF / CMYK) preparados con medidas exactas para llevar a imprenta.\n• ⚡ Actualización de precios y platillos en tiempo real sin tener que reimprimir.",
       timestamp: formatTime(new Date()),
+      action: {
+        label: "🍽️ Ver caso Taquería El Pipirín",
+        href: "/proyectos",
+      },
       options: [
-        { label: "📝 Solicitar cotización de IA", action: "formulario" },
-        { label: "📅 Agendar demostración", action: "agendar" },
+        { label: "📋 Cotizar Menú QR", action: "formulario" },
+        { label: "📅 Agendar Consulta", action: "agendar" },
       ],
     };
   }
 
-  // 13. PRICING & QUOTES (NEVER FIXED NUMBERS - CUSTOM EVALUATION)
+  // 5. GRAPHIC DESIGN / PRINTING / BANNERS / PACKAGING
+  if (
+    query.includes("lona") ||
+    query.includes("lonas") ||
+    query.includes("impresion") ||
+    query.includes("impresión") ||
+    query.includes("folleto") ||
+    query.includes("folletos") ||
+    query.includes("flyer") ||
+    query.includes("flyers") ||
+    query.includes("packaging") ||
+    query.includes("empaque") ||
+    query.includes("etiqueta") ||
+    query.includes("etiquetas") ||
+    query.includes("cmyk") ||
+    query.includes("pendon") ||
+    query.includes("pendones")
+  ) {
+    return {
+      id: `bot-${Date.now()}`,
+      sender: "bot",
+      text: "En **Diseño Gráfico Publicitario & Corporativo** te entregamos todo listo para producción:\n\n• Diseño digital de lonas de gran formato, pendones y espectaculares.\n• Folletos comerciales, dípticos, trípticos y tarjetas de presentación.\n• Diseño de empaques y etiquetas de producto (Packaging).\n• **Archivos finales de imprenta**: Formato vectorial (PDF / AI / CMYK) con perfiles de color y sangrías profesionales para llevar a tu imprenta de confianza.",
+      timestamp: formatTime(new Date()),
+      options: [
+        { label: "🎨 Cotizar Diseño", action: "formulario" },
+        { label: "📅 Agendar Consulta", action: "agendar" },
+      ],
+    };
+  }
+
+  // 6. AI AGENTS & AUTOMATION (AUTOMATIKA PARTNERSHIP)
+  if (
+    actionKey === "agente_ia" ||
+    query.includes("agente") ||
+    query.includes("bot") ||
+    query.includes("automatika") ||
+    query.includes("automatiz") ||
+    query.includes("ia") ||
+    query.includes("inteligencia artificial") ||
+    query.includes("chatgpt") ||
+    query.includes("gpt") ||
+    query.includes("claude") ||
+    query.includes("llama") ||
+    query.includes("rag")
+  ) {
+    return {
+      id: `bot-${Date.now()}`,
+      sender: "bot",
+      text: "En alianza estratégica con **Automatika**, desarrollamos e implementamos soluciones de IA avanzadas:\n\n• 🤖 **Agentes de IA 24/7**: Asistentes entrenados con la base de conocimientos y catálogo de tu empresa para atender por WhatsApp, Webchat y Email, calificar prospectos y agendar citas.\n• 🔄 **Automatización de Flujos & CRM**: Conexiones inteligentes con Make, Zapier, HubSpot, Salesforce, Google Sheets y Notion.\n• 📄 **Procesamiento de Documentos**: Extracción inteligente de datos (OCR + LLM) en facturas, contratos y PDFs directo a tu ERP.\n• 🧠 **Integración de Modelos & RAG**: Conexión segura con OpenAI GPT-4o, Claude 3.5 y Llama 3 con aislamiento de datos corporativos.\n• 📊 **Análisis Predictivo & BI**: Modelos para anticipar demanda, retención y churn.",
+      timestamp: formatTime(new Date()),
+      action: {
+        label: "🤖 Conocer más sobre Automatika",
+        href: "https://automatika-nu.vercel.app/",
+      },
+      options: [
+        { label: "📅 Agendar Demo de IA", action: "agendar" },
+        { label: "📋 Cotizar Agente de IA", action: "formulario" },
+      ],
+    };
+  }
+
+  // 7. BUSINESS MODEL & EXTERNAL DIGITAL DEPARTMENT
+  if (
+    actionKey === "modelo" ||
+    query.includes("modelo") ||
+    query.includes("departamento") ||
+    query.includes("mensual") ||
+    query.includes("setup") ||
+    query.includes("mantenimiento") ||
+    query.includes("acompañamiento") ||
+    query.includes("plazo") ||
+    query.includes("forzoso")
+  ) {
+    return {
+      id: `bot-${Date.now()}`,
+      sender: "bot",
+      text: "Operamos bajo el modelo de **Departamento Digital Externo** (Setup + Acompañamiento Flexible):\n\n1. 🏗️ **Setup Inicial**: Construimos tu infraestructura digital a medida (web, e-commerce, branding, pasarelas, IA).\n2. 🚀 **Acompañamiento Mensual Flexible**: Hosting premium, soporte técnico continuo, ajustes mensuales y optimización SEO/pauta para que tu negocio nunca quede desactualizado.\n3. 🛡️ **Sin plazos forzosos**: Pagas por valor real y puedes escalar o ajustar tu plan cuando lo requieras.\n4. 💼 **100% deducible** sin las cargas patronales ni costos fijos de un equipo interno.",
+      timestamp: formatTime(new Date()),
+      options: [
+        { label: "📊 ¿Cómo cotizan?", action: "precios" },
+        { label: "📅 Agendar Consulta Gratuita", action: "agendar" },
+      ],
+    };
+  }
+
+  // 8. PRICING & QUOTES (NEVER FIXED NUMBERS - CUSTOM DIAGNOSIS)
   if (
     actionKey === "precios" ||
     query.includes("precio") ||
@@ -907,76 +845,264 @@ function generateAIResponse(userText: string, actionKey?: string): Message {
     return {
       id: `bot-${Date.now()}`,
       sender: "bot",
-      text: "En **SiteLabs** no manejamos precios fijos ni paquetes genéricos. 🎯\n\nEl costo de cada proyecto se define a través de una **evaluación previa y personalizada de tu negocio**, cotizando únicamente los servicios específicos que requieres (desarrollo web, agentes de IA, automatización o branding).\n\n¿Te gustaría que evaluemos tu proyecto para preparar una cotización a tu medida?",
+      text: "En **SiteLabs** no vendemos paquetes rígidos ni cobramos por herramientas que no necesitas. 🎯\n\nCada presupuesto se arma a medida tras una **Consulta / Diagnóstico Comercial Gratuito de 20 minutos**, donde analizamos tus cuellos de botella y definimos exactamente la infraestructura que generará mayor retorno de inversión.\n\n¿Te gustaría agendar una llamada breve con uno de nuestros especialistas?",
       timestamp: formatTime(new Date()),
       action: {
-        label: "📅 Agendar consulta de evaluación",
-        href: "https://wa.me/522212829599?text=Hola,%20me%20gustar%C3%ADa%20una%20evaluaci%C3%B3n%20para%20cotizar%20mi%20proyecto",
+        label: "📅 Agendar Consulta de Diagnóstico",
+        href: "https://wa.me/522212829599?text=Hola,%20me%20gustar%C3%ADa%20agendar%20una%20consulta%20de%20diagn%C3%B3stico%20gratuita",
       },
       options: [
         { label: "📋 Dejar mis datos en el chat", action: "formulario" },
-        { label: "⚡ Ver servicios disponibles", action: "servicios" },
+        { label: "⚡ Ver los 3 Pilares", action: "servicios" },
       ],
     };
   }
 
-  // 14. APPOINTMENT / CALENDAR / WHATSAPP
-  if (actionKey === "agendar" || query.includes("agendar") || query.includes("cita") || query.includes("consulta") || query.includes("llamada") || query.includes("demo") || query.includes("hablar") || query.includes("reunion") || query.includes("reunión")) {
+  // 9. DELIVERY TIMES / DURATION
+  if (
+    actionKey === "tiempos" ||
+    query.includes("tiempo") ||
+    query.includes("tardan") ||
+    query.includes("cuanto tarda") ||
+    query.includes("cuánto tarda") ||
+    query.includes("plazo") ||
+    query.includes("días") ||
+    query.includes("dias") ||
+    query.includes("entrega") ||
+    query.includes("duracion") ||
+    query.includes("duración")
+  ) {
     return {
       id: `bot-${Date.now()}`,
       sender: "bot",
-      text: "¡Excelente decisión! 🚀 Podemos agendar una consulta de 15 minutos para entender tus objetivos y proponer la mejor estrategia digital.",
+      text: "En **SiteLabs** nos caracterizamos por una ejecución ágil y sin rodeos:\n\n• 🌐 **Desarrollo Web & Landing Pages**: entrega en un plazo máximo de **5 días** hábiles.\n• 🎨 **Branding & Diseño Gráfico**: de **1 a 2 días** hábiles.\n• 🤖 **Agentes de IA & Automatizaciones**: de **3 a 7 días** hábiles según la complejidad de integraciones.\n\nIniciamos inmediatamente tras la sesión de descubrimiento.",
       timestamp: formatTime(new Date()),
-      action: {
-        label: "💬 Agendar por WhatsApp",
-        href: "https://wa.me/522212829599?text=Hola,%20me%20gustar%C3%ADa%20agendar%20una%20consulta",
-      },
       options: [
-        { label: "📋 Dejar mis datos en el chat", action: "formulario" },
+        { label: "📅 Agendar Consulta", action: "agendar" },
+        { label: "⚡ Ver servicios", action: "servicios" },
+        { label: "📋 Solicitar cotización", action: "formulario" },
       ],
     };
   }
 
-  // 15. CONTACT FORM TRIGGER
-  if (actionKey === "formulario" || query.includes("contacto") || query.includes("datos") || query.includes("correo") || query.includes("email") || query.includes("telefono") || query.includes("teléfono")) {
+  // 10. E-COMMERCE & PAYMENT GATEWAYS
+  if (
+    query.includes("tienda") ||
+    query.includes("ecommerce") ||
+    query.includes("e-commerce") ||
+    query.includes("pasarela") ||
+    query.includes("pago") ||
+    query.includes("stripe") ||
+    query.includes("paypal") ||
+    query.includes("mercado pago") ||
+    query.includes("vender en linea") ||
+    query.includes("vender en línea") ||
+    query.includes("carrito")
+  ) {
     return {
       id: `bot-${Date.now()}`,
       sender: "bot",
-      text: "Por favor, completa este breve formulario para que un especialista de SiteLabs te contacte directamente:",
+      text: "Desarrollamos **Tiendas en Línea y Pasarelas de Cobro** de alto rendimiento:\n\n• Integración directa y segura con **Stripe, PayPal y Mercado Pago**.\n• Catálogo autoadministrable intuitivo.\n• Checkout en un clic con mínima fricción para maximizar conversiones.\n• Carga ultraveloz optimizada para teléfonos móviles.\n• Notificaciones automáticas de pedidos por WhatsApp y correo electrónico.",
       timestamp: formatTime(new Date()),
-      isLeadForm: true,
+      options: [
+        { label: "🛍️ Cotizar Tienda Online", action: "formulario" },
+        { label: "💬 Agendar Consulta", action: "agendar" },
+      ],
     };
   }
 
-  // 16. CASE STUDIES / PORTFOLIO
-  if (actionKey === "casos" || query.includes("casos") || query.includes("portafolio") || query.includes("proyectos") || query.includes("ejemplos") || query.includes("clientes")) {
+  // 11. REMOTE WORK / GLOBAL CLIENTS / LOCATION
+  if (
+    query.includes("donde estan") ||
+    query.includes("dónde están") ||
+    query.includes("ubicacion") ||
+    query.includes("ubicación") ||
+    query.includes("mexico") ||
+    query.includes("méxico") ||
+    query.includes("fuera") ||
+    query.includes("pais") ||
+    query.includes("país") ||
+    query.includes("remoto") ||
+    query.includes("internacional") ||
+    query.includes("estados unidos") ||
+    query.includes("españa")
+  ) {
     return {
       id: `bot-${Date.now()}`,
       sender: "bot",
-      text: "Hemos desarrollado soluciones para marcas como **M3M6 Ambiental**, **Taquería El Pipirín**, **Meraki Studio** y más.\n\nPuedes explorar nuestros casos de éxito completos y métricas de rendimiento en la sección de proyectos.",
+      text: "Operamos de forma **100% remota a nivel global** 🌍.\n\nNuestra sede está en México, pero trabajamos fluidamente con clientes y empresas de todo México, Estados Unidos, Latinoamérica y España, con entregas en tiempo real y comunicación directa por WhatsApp, Slack y videollamadas.",
+      timestamp: formatTime(new Date()),
+      options: [
+        { label: "📅 Agendar videollamada", action: "agendar" },
+        { label: "⚡ Ver casos de éxito", action: "casos" },
+      ],
+    };
+  }
+
+  // 12. BRANDING / LOGOS / VISUAL IDENTITY
+  if (
+    query.includes("branding") ||
+    query.includes("logo") ||
+    query.includes("diseño") ||
+    query.includes("diseno") ||
+    query.includes("identidad") ||
+    query.includes("rebranding") ||
+    query.includes("colores") ||
+    query.includes("marca")
+  ) {
+    return {
+      id: `bot-${Date.now()}`,
+      sender: "bot",
+      text: "En **Identidad Visual & Branding** construimos marcas con autoridad:\n\n• Diseño o rediseño estratégico de Logotipo e Isotipo.\n• Manual de Identidad de Marca (Brandbook completo).\n• Paleta de colores, tipografías corporativas y reglas de aplicación.\n• Mockups y papelería corporativa listos para medios digitales y físicos.\n• Entrega en 1 a 2 días hábiles.",
+      timestamp: formatTime(new Date()),
+      options: [
+        { label: "🎨 Cotizar mi marca", action: "formulario" },
+        { label: "📅 Agendar llamada", action: "agendar" },
+      ],
+    };
+  }
+
+  // 13. TECH STACK / SEO / SPEED / CODE QUALITY
+  if (
+    query.includes("tecnolog") ||
+    query.includes("stack") ||
+    query.includes("react") ||
+    query.includes("typescript") ||
+    query.includes("vite") ||
+    query.includes("next") ||
+    query.includes("seo") ||
+    query.includes("velocidad") ||
+    query.includes("rendimiento") ||
+    query.includes("lighthouse")
+  ) {
+    return {
+      id: `bot-${Date.now()}`,
+      sender: "bot",
+      text: "Desarrollamos con arquitectura moderna para asegurar velocidad sub-segundo:\n\n• **Frontend**: React, TypeScript, TanStack Router, Tailwind CSS, GSAP.\n• **Rendimiento**: Puntuación Lighthouse de 98-100/100 (Core Web Vitals excelentes).\n• **SEO Técnico**: Indexación inmediata en Google, metadatos enriquecidos y Schema Markup.\n• **Infraestructura**: Despliegue en Cloudflare Edge / Vercel con disponibilidad del 99.99%.",
+      timestamp: formatTime(new Date()),
+      options: [
+        { label: "⚡ Ver servicios", action: "servicios" },
+        { label: "📅 Agendar consulta técnica", action: "agendar" },
+      ],
+    };
+  }
+
+  // 14. CASE STUDIES / PORTFOLIO
+  if (
+    actionKey === "casos" ||
+    query.includes("casos") ||
+    query.includes("portafolio") ||
+    query.includes("proyectos") ||
+    query.includes("ejemplos") ||
+    query.includes("clientes") ||
+    query.includes("m3m6") ||
+    query.includes("pipirin") ||
+    query.includes("blopi") ||
+    query.includes("elizabeth") ||
+    query.includes("sky") ||
+    query.includes("brothers")
+  ) {
+    return {
+      id: `bot-${Date.now()}`,
+      sender: "bot",
+      text: "Algunos de nuestros casos de éxito y clientes destacados:\n\n• 🛋️ **Sky Brothers**: Plataforma web para servicio de lavado de salas y tapicería (+65% cotizaciones y citas a domicilio).\n• 🌿 **M3M6 Ambiental**: Plataforma corporativa B2B (+340% leads calificados, Lighthouse 99).\n• 🌮 **Taquería El Pipirín**: Menú QR interactivo + Google Maps NFC (4.9★ con +450 reseñas).\n• 📸 **Elizabeth García Fotografía**: Portafolio editorial para bodas de lujo (+180% reservas directas).\n• 🐾 **Blopi Guardería Canina**: Sistema web de reservas de hospedaje (+220% conversiones directas).\n• 🤖 **M3M6 CRM + IA**: Gestión automatizada de manifiestos y reportes.",
       timestamp: formatTime(new Date()),
       action: {
-        label: "🚀 Ver casos de éxito",
+        label: "🚀 Explorar Casos de Éxito",
         href: "/proyectos",
       },
       options: [
-        { label: "📅 Agendar consulta", action: "agendar" },
+        { label: "📅 Agendar Consulta", action: "agendar" },
+        { label: "⚡ Ver Servicios", action: "servicios" },
+      ],
+    };
+  }
+
+  // 15. ABOUT US / PHILOSOPHY / TEAM
+  if (
+    query.includes("quienes son") ||
+    query.includes("quiénes son") ||
+    query.includes("nosotros") ||
+    query.includes("equipo") ||
+    query.includes("filosofia") ||
+    query.includes("filosofía") ||
+    query.includes("sitelabs")
+  ) {
+    return {
+      id: `bot-${Date.now()}`,
+      sender: "bot",
+      text: "**SiteLabs** es un estudio de desarrollo web moderno, diseño estratégico y automatización con Inteligencia Artificial.\n\nNo somos una agencia tradicional llena de burocracia ni freelancers improvisados. Combinamos tecnología punta (React, TS, GSAP, IA), diseño premium y enfoque comercial para que las empresas vendan más y operen en piloto automático.",
+      timestamp: formatTime(new Date()),
+      action: {
+        label: "🏢 Conoce más sobre nosotros",
+        href: "/nosotros",
+      },
+      options: [
+        { label: "⚡ Ver los 3 Pilares", action: "servicios" },
+        { label: "📅 Agendar Consulta", action: "agendar" },
+      ],
+    };
+  }
+
+  // 16. APPOINTMENTS & CONTACT
+  if (
+    actionKey === "agendar" ||
+    query.includes("agendar") ||
+    query.includes("cita") ||
+    query.includes("consulta") ||
+    query.includes("llamada") ||
+    query.includes("demo") ||
+    query.includes("hablar") ||
+    query.includes("reunion") ||
+    query.includes("reunión") ||
+    query.includes("whatsapp")
+  ) {
+    return {
+      id: `bot-${Date.now()}`,
+      sender: "bot",
+      text: "¡Excelente! 🚀 Podemos agendar una **Consulta Gratuita de 15 a 20 minutos** para entender tus objetivos, revisar tus cuellos de botella y presentarte una ruta estratégica a medida.",
+      timestamp: formatTime(new Date()),
+      action: {
+        label: "💬 Agendar Consulta por WhatsApp",
+        href: "https://wa.me/522212829599?text=Hola,%20me%20gustar%C3%ADa%20agendar%20una%20consulta%20para%20mi%20empresa",
+      },
+      options: [
+        { label: "📋 Dejar mis datos en el chat", action: "formulario" },
         { label: "⚡ Ver servicios", action: "servicios" },
       ],
     };
   }
 
-  // 17. FALLBACK / INTELLIGENT ROUTING
+  // 17. CONTACT FORM TRIGGER
+  if (
+    actionKey === "formulario" ||
+    query.includes("contacto") ||
+    query.includes("datos") ||
+    query.includes("correo") ||
+    query.includes("email") ||
+    query.includes("telefono") ||
+    query.includes("teléfono")
+  ) {
+    return {
+      id: `bot-${Date.now()}`,
+      sender: "bot",
+      text: "Por favor, completa este breve formulario para que un especialista de SiteLabs se ponga en contacto contigo:",
+      timestamp: formatTime(new Date()),
+      isLeadForm: true,
+    };
+  }
+
+  // 18. FALLBACK INTELLIGENT ROUTER
   return {
     id: `bot-${Date.now()}`,
     sender: "bot",
-    text: `Entiendo tu consulta sobre "${userText}".\n\nEn **SiteLabs** desarrollamos productos digitales a medida: sitios web de alto rendimiento, agentes de IA personalizados y automatización de procesos.\n\n¿Te gustaría agendar una consulta o dejar tus datos para que un especialista te asesore?`,
+    text: `Entiendo tu consulta sobre "${userText}".\n\nEn **SiteLabs** cubrimos todo el ciclo digital de tu empresa a través de nuestros **3 Pilares**: Presencia e Identidad (Webs, Branding, Menús QR), Atracción (SEO, Google Maps NFC, Ads) y Conversión (Cobros, Automatizaciones y Agentes de IA).\n\n¿Te gustaría agendar una consulta gratuita o dejar tus datos para que un especialista te asesore?`,
     timestamp: formatTime(new Date()),
     options: [
-      { label: "⚡ Ver servicios", action: "servicios" },
+      { label: "⚡ Ver los 3 Pilares", action: "servicios" },
+      { label: "🤖 Agentes de IA", action: "agente_ia" },
       { label: "⏱️ Tiempos de entrega", action: "tiempos" },
-      { label: "📋 Solicitar cotización", action: "formulario" },
-      { label: "📅 Agendar consulta", action: "agendar" },
+      { label: "📅 Agendar Consulta Gratuita", action: "agendar" },
     ],
   };
 }

@@ -49,7 +49,7 @@ export interface ScrollAnimationOptions {
  */
 export function createFadeIn(
   target: gsap.TweenTarget,
-  options: ScrollAnimationOptions & { y?: number } = {}
+  options: ScrollAnimationOptions & { y?: number } = {},
 ) {
   if (prefersReducedMotion()) return null;
 
@@ -77,7 +77,7 @@ export function createFadeIn(
         start,
         toggleActions: once ? "play none none none" : "play none none reverse",
       },
-    }
+    },
   );
 }
 
@@ -86,7 +86,7 @@ export function createFadeIn(
  */
 export function createBlurReveal(
   target: gsap.TweenTarget,
-  options: ScrollAnimationOptions & { y?: number; blur?: number } = {}
+  options: ScrollAnimationOptions & { y?: number; blur?: number } = {},
 ) {
   if (prefersReducedMotion()) return null;
 
@@ -116,7 +116,7 @@ export function createBlurReveal(
         start,
         toggleActions: once ? "play none none none" : "play none none reverse",
       },
-    }
+    },
   );
 }
 
@@ -125,7 +125,7 @@ export function createBlurReveal(
  */
 export function createStaggerReveal(
   targets: gsap.TweenTarget,
-  options: ScrollAnimationOptions & { y?: number; stagger?: number; blur?: boolean } = {}
+  options: ScrollAnimationOptions & { y?: number; stagger?: number; blur?: boolean } = {},
 ) {
   if (prefersReducedMotion()) return null;
 
@@ -176,7 +176,7 @@ export function createStaggerReveal(
  */
 export function createClipReveal(
   target: gsap.TweenTarget,
-  options: ScrollAnimationOptions & { direction?: "bottom" | "top" | "left" | "right" } = {}
+  options: ScrollAnimationOptions & { direction?: "bottom" | "top" | "left" | "right" } = {},
 ) {
   if (prefersReducedMotion()) return null;
 
@@ -223,7 +223,7 @@ export function createClipReveal(
         start,
         toggleActions: once ? "play none none none" : "play none none reverse",
       },
-    }
+    },
   );
 }
 
@@ -237,16 +237,11 @@ export function createParallax(
     speed?: number;
     start?: string;
     end?: string;
-  } = {}
+  } = {},
 ) {
   if (prefersReducedMotion() || !isDesktopPointer()) return null;
 
-  const {
-    trigger = target,
-    speed = 40,
-    start = "top bottom",
-    end = "bottom top",
-  } = options;
+  const { trigger = target, speed = 40, start = "top bottom", end = "bottom top" } = options;
 
   return gsap.fromTo(
     target,
@@ -260,7 +255,7 @@ export function createParallax(
         end,
         scrub: 0.6,
       },
-    }
+    },
   );
 }
 
@@ -276,7 +271,7 @@ export function createNumberCounter(
     suffix?: string;
     duration?: number;
     trigger?: Element | string;
-  } = {}
+  } = {},
 ) {
   const {
     startValue = 0,

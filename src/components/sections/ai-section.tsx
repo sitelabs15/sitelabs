@@ -1,5 +1,14 @@
 import { useState, useRef, useEffect } from "react";
-import { Bot, Workflow, FileText, Sparkles, Cpu, BarChart3, ExternalLink, ArrowRight } from "lucide-react";
+import {
+  Bot,
+  Workflow,
+  FileText,
+  Sparkles,
+  Cpu,
+  BarChart3,
+  ExternalLink,
+  ArrowRight,
+} from "lucide-react";
 import automatikaLogo from "@/assets/automatikalogo.png";
 import { ServiceModal, type ServiceDetail } from "./service-modal";
 import { gsap, ScrollTrigger, prefersReducedMotion, isDesktopPointer } from "@/lib/motion-system";
@@ -267,7 +276,7 @@ export function AISection() {
             partnerRef.current,
             ".ai-card-reveal",
           ],
-          { opacity: 1, y: 0, scale: 1, filter: "none" }
+          { opacity: 1, y: 0, scale: 1, filter: "none" },
         );
         return;
       }
@@ -282,7 +291,7 @@ export function AISection() {
           animation: gsap.fromTo(
             ambientGlowRef.current,
             { opacity: 0, scale: 0.85 },
-            { opacity: 0.65, scale: 1, ease: "none" }
+            { opacity: 0.65, scale: 1, ease: "none" },
           ),
         });
 
@@ -309,7 +318,7 @@ export function AISection() {
           animation: gsap.fromTo(
             parallaxShapeRef.current,
             { y: -60, opacity: 0.2 },
-            { y: 60, opacity: 0.45, ease: "none" }
+            { y: 60, opacity: 0.45, ease: "none" },
           ),
         });
       }
@@ -327,7 +336,7 @@ export function AISection() {
         headerTl.fromTo(
           labelRef.current,
           { opacity: 0, y: 14 },
-          { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }
+          { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" },
         );
       }
 
@@ -336,7 +345,7 @@ export function AISection() {
           titleRef.current,
           { opacity: 0, y: 30, filter: "blur(8px)" },
           { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.85, ease: "power4.out" },
-          "-=0.4"
+          "-=0.4",
         );
       }
 
@@ -345,56 +354,41 @@ export function AISection() {
           descRef.current,
           { opacity: 0, y: 20 },
           { opacity: 1, y: 0, duration: 0.75, ease: "power3.out" },
-          "-=0.5"
+          "-=0.5",
         );
       }
 
-      // 3. CASCADING CARDS SEQUENCE
-      // Row 1 (indices 0, 1, 2) staggers left-to-right
-      const row1Cards = gsap.utils.toArray<HTMLElement>(".ai-card-reveal[data-index='0'], .ai-card-reveal[data-index='1'], .ai-card-reveal[data-index='2']");
-      // Row 2 (indices 3, 4, 5) staggers with offset
-      const row2Cards = gsap.utils.toArray<HTMLElement>(".ai-card-reveal[data-index='3'], .ai-card-reveal[data-index='4'], .ai-card-reveal[data-index='5']");
+      // 3. GRID CARDS COORDINATED ENTRANCE (Identical to Services section)
+      const cards = gsap.utils.toArray<HTMLElement>(".ai-card-reveal");
 
-      ScrollTrigger.batch(row1Cards, {
+      ScrollTrigger.batch(cards, {
         start: "top 86%",
         once: true,
         onEnter: (batch) => {
-          gsap.fromTo(
-            batch,
-            { opacity: 0, y: 40, scale: 0.97, filter: isMobile ? "none" : "blur(6px)" },
-            {
-              opacity: 1,
-              y: 0,
-              scale: 1,
-              filter: "blur(0px)",
-              duration: 0.85,
-              stagger: 0.09,
-              ease: "power3.out",
-            }
-          );
-        },
-      });
+          batch.forEach((card, i) => {
+            const index = Number(card.getAttribute("data-index") || i);
+            const mode = index % 3;
 
-      ScrollTrigger.batch(row2Cards, {
-        start: "top 86%",
-        once: true,
-        onEnter: (batch) => {
-          gsap.fromTo(
-            batch,
-            { opacity: 0, y: 40, scale: 0.97, filter: isMobile ? "none" : "blur(6px)" },
-            {
+            let fromVars: gsap.TweenVars = { opacity: 0 };
+
+            if (mode === 0) {
+              fromVars = { opacity: 0, y: 45 };
+            } else if (mode === 1) {
+              fromVars = { opacity: 0, y: 30, scale: 0.96 };
+            } else {
+              fromVars = { opacity: 0, y: 40, x: 20 };
+            }
+
+            gsap.fromTo(card, fromVars, {
               opacity: 1,
               y: 0,
+              x: 0,
               scale: 1,
-              filter: "blur(0px)",
-              duration: 0.85,
-              stagger: {
-                each: 0.09,
-                from: "end", // Offset/reversed sequence for row 2
-              },
+              duration: 0.9,
+              delay: i * 0.08,
               ease: "power3.out",
-            }
-          );
+            });
+          });
         },
       });
 
@@ -407,7 +401,7 @@ export function AISection() {
           animation: gsap.fromTo(
             partnerRef.current,
             { opacity: 0, y: 25, scale: 0.96 },
-            { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "power3.out" }
+            { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "power3.out" },
           ),
         });
       }
@@ -419,18 +413,15 @@ export function AISection() {
   }, []);
 
   return (
-    <section
-      ref={sectionRef}
-      id="ia-automatizaciones"
-      className="relative overflow-hidden py-28"
-    >
+    <section ref={sectionRef} id="ia-automatizaciones" className="relative overflow-hidden py-28">
       {/* 1. Subtly Introduced Soft Purple Ambient Glow */}
       <div
         ref={ambientGlowRef}
         aria-hidden="true"
         className="pointer-events-none absolute left-1/2 top-1/2 h-[550px] w-[780px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[150px] opacity-0 mix-blend-screen"
         style={{
-          background: "radial-gradient(circle, rgba(138,63,252,0.24) 0%, rgba(138,63,252,0.06) 55%, transparent 70%)",
+          background:
+            "radial-gradient(circle, rgba(138,63,252,0.24) 0%, rgba(138,63,252,0.06) 55%, transparent 70%)",
           willChange: "transform, opacity",
         }}
       />
@@ -467,12 +458,9 @@ export function AISection() {
             </span>
           </h2>
 
-          <p
-            ref={descRef}
-            className="mt-4 text-lg leading-relaxed text-muted-foreground"
-          >
-            Diseñamos e implementamos flujos y agentes inteligentes que optimizan procesos,
-            reducen costos operativos y escalan la productividad de tu negocio.
+          <p ref={descRef} className="mt-4 text-lg leading-relaxed text-muted-foreground">
+            Diseñamos e implementamos flujos y agentes inteligentes que optimizan procesos, reducen
+            costos operativos y escalan la productividad de tu negocio.
           </p>
         </div>
 

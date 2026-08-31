@@ -10,12 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CuestionarioRouteImport } from './routes/cuestionario'
 import { Route as NosotrosRouteImport } from './routes/nosotros'
 import { Route as ProyectosRouteImport } from './routes/proyectos'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CuestionarioRoute = CuestionarioRouteImport.update({
+  id: '/cuestionario',
+  path: '/cuestionario',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NosotrosRoute = NosotrosRouteImport.update({
@@ -31,30 +37,34 @@ const ProyectosRoute = ProyectosRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/cuestionario': typeof CuestionarioRoute
   '/nosotros': typeof NosotrosRoute
   '/proyectos': typeof ProyectosRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/cuestionario': typeof CuestionarioRoute
   '/nosotros': typeof NosotrosRoute
   '/proyectos': typeof ProyectosRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/cuestionario': typeof CuestionarioRoute
   '/nosotros': typeof NosotrosRoute
   '/proyectos': typeof ProyectosRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/nosotros' | '/proyectos'
+  fullPaths: '/' | '/cuestionario' | '/nosotros' | '/proyectos'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/nosotros' | '/proyectos'
-  id: '__root__' | '/' | '/nosotros' | '/proyectos'
+  to: '/' | '/cuestionario' | '/nosotros' | '/proyectos'
+  id: '__root__' | '/' | '/cuestionario' | '/nosotros' | '/proyectos'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CuestionarioRoute: typeof CuestionarioRoute
   NosotrosRoute: typeof NosotrosRoute
   ProyectosRoute: typeof ProyectosRoute
 }
@@ -66,6 +76,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cuestionario': {
+      id: '/cuestionario'
+      path: '/cuestionario'
+      fullPath: '/cuestionario'
+      preLoaderRoute: typeof CuestionarioRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/nosotros': {
@@ -87,6 +104,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CuestionarioRoute: CuestionarioRoute,
   NosotrosRoute: NosotrosRoute,
   ProyectosRoute: ProyectosRoute,
 }

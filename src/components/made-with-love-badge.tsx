@@ -62,15 +62,13 @@ export function MadeWithLoveBadge({
         data-cursor-hover
         className={cn(
           "made-with-badge-wrapper made-with-glass-pill px-6 py-3 rounded-full flex items-center gap-2 border-border/50 no-underline transition-transform duration-300 hover:scale-105",
-          className
+          className,
         )}
       >
         <span className="text-muted-foreground text-[10px] md:text-xs font-bold uppercase tracking-widest">
           Hecho con
         </span>
-        <span className="animate-badge-heartbeat text-sm md:text-base text-destructive">
-          ❤️
-        </span>
+        <span className="animate-badge-heartbeat text-sm md:text-base text-destructive">❤️</span>
         <span className="text-muted-foreground text-[10px] md:text-xs font-bold uppercase tracking-widest">
           por
         </span>

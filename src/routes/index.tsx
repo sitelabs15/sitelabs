@@ -33,9 +33,9 @@ function Index() {
         <main>
           <Hero />
           <Logos />
+          <Process />
           <Services />
           <AISection />
-          <Process />
           <Benefits />
           <CaseStudies />
           <Pricing />

@@ -152,17 +152,17 @@ function ProyectosPage() {
           <Reveal className="max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-xs font-semibold text-primary mb-4">
               <Sparkles className="w-3.5 h-3.5 animate-pulse" />
-              <span>Galería de Trabajos · SiteLabs</span>
+              <span>Casos de Estudio & Soluciones · SiteLabs</span>
             </div>
             <h1 className="text-4xl font-extrabold tracking-tight text-gradient sm:text-6xl">
-              Proyectos que transforman{" "}
+              Soluciones que resuelven problemas y{" "}
               <span className="relative inline-block highlight-orange font-extrabold">
-                marcas
+                multiplican resultados
               </span>
             </h1>
             <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
-              Explora nuestro portafolio de productos digitales, plataformas e-commerce, identidades
-              visuales y herramientas impulsadas por inteligencia artificial.
+              Explora cómo aplicamos nuestro método de diagnóstico estratégico y desarrollo a medida
+              para superar cuellos de botella reales en conversión, captación y ventas.
             </p>
           </Reveal>
 

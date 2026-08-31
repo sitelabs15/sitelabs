@@ -17,74 +17,75 @@ export interface FAQProps {
 }
 
 const defaultCategories: Record<string, string> = {
-  general: "General",
-  desarrollo: "Desarrollo Web",
-  branding: "Diseño & Branding",
-  ia: "Inteligencia Artificial",
+  modelo: "Ventajas & Modelo Flexible",
+  pilares: "3 Pilares de Soluciones",
+  embudo: "Diagnóstico & Embudo",
+  ia: "Automatización & IA",
 };
 
 const defaultFaqData: Record<string, FAQItemData[]> = {
-  general: [
+  modelo: [
     {
-      question: "¿Cuánto tarda un proyecto?",
+      question:
+        "¿Cómo funciona el modelo de 'Departamento Digital Externo' y por qué es más conveniente?",
       answer:
-        "Depende del alcance del proyecto. Un desarrollo web desde cero toma un máximo de 5 días, mientras que un proyecto de diseño gráfico está listo en 1 a 2 días, todo a partir de la fase de descubrimiento.",
+        "Actuamos como tu equipo digital completo (desarrolladores, diseñadores UI/UX, especialistas en SEO, media buyers y expertos en IA). En lugar de asumir los altos costos fijos y la rigidez de contratar personal permanente, en SiteLabs pagas solo por lo que necesitas y exactamente el tiempo que lo necesitas, con un servicio 100% deducible y resultados desde el primer día.",
     },
     {
-      question: "¿Trabajan con empresas fuera de México?",
+      question: "¿Cómo opera el modelo: Setup Inicial + Hosting y Mantenimiento Mensual?",
       answer:
-        "Sí. Trabajamos en remoto con clientes de distintos países, con reuniones, seguimiento en tiempo real y entregas totalmente digitales.",
+        "Funciona de forma muy clara: 1) Inversión inicial de Setup (diseño y desarrollo a medida) para construir tu sitio web, tienda online o infraestructura de marca. 2) Plan mensual accesible que incluye tu hosting de alta velocidad, soporte técnico, modificaciones y ajustes mensuales continuos, y/o estrategias de marketing y SEO para que tu sitio nunca quede desactualizado.",
     },
     {
-      question: "¿Cómo es el proceso de trabajo y pagos?",
+      question: "¿Existe algún plazo forzoso en los paquetes mensuales?",
       answer:
-        "Comenzamos con una consulta de diagnóstico para definir objetivos. Definimos alcance y presupuesto transparente, se realiza un anticipo y comenzamos el desarrollo con entregas ágiles y total visibilidad.",
-    },
-    {
-      question: "¿Ofrecen soporte después del lanzamiento?",
-      answer:
-        "Sí. Todos los proyectos incluyen garantía y soporte técnico post-lanzamiento, además de planes opcionales de mantenimiento y optimización continua para seguir mejorando tus resultados.",
+        "No exigimos plazos forzosos innecesarios. Trabajamos bajo un esquema de valor y resultados mensuales. Puedes pausar, escalar o ajustar el alcance de tu plan mensual de acuerdo al momento comercial de tu empresa.",
     },
   ],
-  desarrollo: [
+  pilares: [
     {
-      question: "¿El sitio será rápido y optimizado para SEO?",
+      question: "¿Qué son los 3 Pilares de Soluciones de SiteLabs?",
       answer:
-        "Absolutamente. Desarrollamos con arquitectura moderna, cuidando los Core Web Vitals, tiempos de carga sub-segundo, accesibilidad y estructura técnica para posicionar y convertir.",
+        "Organizamos nuestros servicios en: 1) Presencia e Identidad (Desarrollo web, branding, lonas, folletos y menús QR para restaurantes). 2) Atracción y Posicionamiento (SEO web, posicionamiento en Google Maps, Facebook Ads, Marketplaces y producción audiovisual). 3) Conversión y Automatización (Pasarelas de pago, WhatsApp Business estratégico e inteligencia artificial).",
     },
     {
-      question: "¿Puedo administrar el contenido de mi sitio?",
+      question: "¿Cómo funcionan las Tarjetas NFC/QR para posicionamiento en Google Maps?",
       answer:
-        "Sí. Entregamos plataformas autoadministrables con paneles intuitivos para que tu equipo pueda actualizar textos, imágenes, productos y blogs sin depender de un programador.",
+        "Te entregamos tarjetas inteligentes físicas con chip NFC y código QR. Cuando un cliente visita tu negocio físico, solo acerca su smartphone a la tarjeta y se abre directamente la pantalla para dejar una reseña de 5 estrellas en tu perfil de Google Maps, disparando tu visibilidad local y atrayendo más clientes.",
     },
     {
-      question: "¿Integran pasarelas de pago y tiendas en línea?",
+      question: "¿Realizan diseño para lonas, folletos y empaques? ¿Incluye la impresión física?",
       answer:
-        "Integramos pasarelas de pago seguras como Stripe, PayPal y procesadores locales con flujos de checkout optimizados para pagos únicos o suscripciones recurrentes.",
+        "Nosotros nos encargamos del diseño creativo y técnico en formato digital. Te entregamos todos los archivos finales en alta resolución (vectores, curvas, PDFs de imprenta y perfiles de color CMYK) preparados con las medidas exactas para que puedas llevarlos a imprimir a la imprenta o proveedor de tu preferencia.",
     },
   ],
-  branding: [
+  embudo: [
     {
-      question: "¿Qué incluye el servicio de Branding / Rebranding?",
+      question: "¿En qué consiste el Diagnóstico Comercial Inicial y por qué es gratuito?",
       answer:
-        "Incluye diseño o rediseño de logotipo, manual de identidad de marca completo, paleta de colores, tipografías, aplicaciones digitales y activos listos para producción.",
+        "Es una llamada de 20 a 30 minutos donde evaluamos los canales comerciales y la presencia digital de tu negocio. No vendemos herramientas por vender: primero diagnosticamos tus cuellos de botella reales y determinamos con honestidad qué infraestructura necesitas (y cuál no debes pagar).",
     },
     {
-      question: "¿Realizan animaciones y renders 3D de productos?",
+      question: "¿Qué recibo después de la llamada de diagnóstico?",
       answer:
-        "Sí. Diseñamos renders 3D fotorrealistas de productos, motion graphics y microinteracciones para elevar la percepción visual de tu marca a nivel premium.",
+        "Recibes un plan de acción estratégico claro con los cuellos de botella detectados, la infraestructura Setup requerida y, si aplica, el paquete mensual recomendado con cotización transparente y sin letras chiquitas.",
+    },
+    {
+      question: "¿Trabajan con empresas de cualquier estado de México y el extranjero?",
+      answer:
+        "Sí. Colaboramos con empresas en todo México, Estados Unidos, Latinoamérica y España de forma remota y transparente con comunicación directa vía WhatsApp, llamadas estratégicas y entregas puntuales.",
     },
   ],
   ia: [
     {
-      question: "¿Cómo funcionan los Agentes de IA para empresas?",
+      question: "¿Cómo implementan Inteligencia Artificial para aumentar ventas?",
       answer:
-        "Entrenamos asistentes de IA con la información y catálogo de tu empresa para responder dudas complejas, calificar prospectos y agendar citas 24/7 por WhatsApp o tu sitio web.",
+        "Entrenamos asistentes de IA con la información y catálogo de tu empresa para calificar prospectos y agendar citas 24/7 de forma inmediata, evitando que pierdas ventas por demoras en la respuesta comercial.",
     },
     {
-      question: "¿Cómo aplican la inteligencia artificial en SiteLabs?",
+      question: "¿Cómo automatizan flujos operativos y conexión de datos?",
       answer:
-        "La usamos para acelerar procesos de desarrollo, análisis de datos y automatización, siempre supervisada y afinada por nuestro equipo de expertos para asegurar máxima calidad.",
+        "Conectamos tu web, WhatsApp Business, pasarelas de cobro y CRM para que el registro de prospectos, cobros y notificaciones suceda en automático, ahorrando decenas de horas operativas a la semana.",
     },
   ],
 };
@@ -128,7 +129,7 @@ export function FAQ({
         tl.fromTo(
           headerRef.current,
           { opacity: 0, y: 24, filter: "blur(6px)" },
-          { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.8, ease: "power3.out" }
+          { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.8, ease: "power3.out" },
         );
       }
 
@@ -143,7 +144,7 @@ export function FAQ({
           stagger: 0.05,
           ease: "power2.out",
         },
-        "-=0.4"
+        "-=0.4",
       );
     }, sectionRef);
 
@@ -153,14 +154,12 @@ export function FAQ({
   }, [selectedCategory]);
 
   return (
-    <section
-      ref={sectionRef}
-      id="faq"
-      className={cn("relative py-28", className)}
-      {...props}
-    >
+    <section ref={sectionRef} id="faq" className={cn("relative py-28", className)} {...props}>
       <div className="mx-auto max-w-4xl px-6">
-        <div ref={headerRef} className="flex flex-col items-center justify-center text-center will-change-transform">
+        <div
+          ref={headerRef}
+          className="flex flex-col items-center justify-center text-center will-change-transform"
+        >
           <span className="inline-block text-sm font-semibold tracking-wider uppercase text-primary">
             {subtitle}
           </span>
@@ -213,7 +212,7 @@ function FAQTabs({
               "rounded-full border px-4 py-2 text-sm font-medium transition-all duration-200 cursor-pointer",
               isSelected
                 ? "border-primary bg-primary text-primary-foreground shadow-md shadow-primary/25 scale-[1.02]"
-                : "border-border bg-card/40 text-muted-foreground hover:border-primary/40 hover:text-foreground"
+                : "border-border bg-card/40 text-muted-foreground hover:border-primary/40 hover:text-foreground",
             )}
           >
             {label}
@@ -224,11 +223,7 @@ function FAQTabs({
   );
 }
 
-function FAQItem({
-  id,
-  question,
-  answer,
-}: FAQItemData & { id: string }) {
+function FAQItem({ id, question, answer }: FAQItemData & { id: string }) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -237,7 +232,7 @@ function FAQItem({
         "faq-row-item rounded-2xl border transition-all duration-300 overflow-hidden will-change-transform",
         isOpen
           ? "border-primary/45 bg-card/95 shadow-lg shadow-primary/5"
-          : "border-border bg-card/35 hover:border-border/80 hover:bg-card/50"
+          : "border-border bg-card/35 hover:border-border/80 hover:bg-card/50",
       )}
     >
       <button
@@ -252,7 +247,9 @@ function FAQItem({
         <span
           className={cn(
             "text-base font-medium transition-colors sm:text-lg",
-            isOpen ? "text-foreground font-semibold" : "text-muted-foreground hover:text-foreground"
+            isOpen
+              ? "text-foreground font-semibold"
+              : "text-muted-foreground hover:text-foreground",
           )}
         >
           {question}
@@ -260,7 +257,9 @@ function FAQItem({
         <span
           className={cn(
             "flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all duration-300",
-            isOpen ? "bg-primary/20 text-primary rotate-45 scale-105" : "bg-muted/40 text-muted-foreground rotate-0"
+            isOpen
+              ? "bg-primary/20 text-primary rotate-45 scale-105"
+              : "bg-muted/40 text-muted-foreground rotate-0",
           )}
         >
           <Plus className="h-4 w-4" />
@@ -274,14 +273,16 @@ function FAQItem({
         aria-labelledby={`${id}-btn`}
         className={cn(
           "grid transition-[grid-template-rows,opacity] duration-350 ease-out",
-          isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+          isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
         )}
       >
         <div className="overflow-hidden">
-          <div className={cn(
-            "px-5 pb-5 pt-0 transition-transform duration-350 ease-out",
-            isOpen ? "translate-y-0" : "-translate-y-1.5"
-          )}>
+          <div
+            className={cn(
+              "px-5 pb-5 pt-0 transition-transform duration-350 ease-out",
+              isOpen ? "translate-y-0" : "-translate-y-1.5",
+            )}
+          >
             <p className="text-sm leading-relaxed text-muted-foreground border-t border-border/40 pt-3">
               {answer}
             </p>

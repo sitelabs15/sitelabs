@@ -8,7 +8,7 @@ import { gsap, ScrollTrigger } from "@/lib/motion-system";
 export function useGSAPAnimation(
   callback: (context: gsap.Context) => void,
   dependencies: DependencyList = [],
-  scopeRef?: React.RefObject<HTMLElement | null>
+  scopeRef?: React.RefObject<HTMLElement | null>,
 ) {
   const scope = useRef<HTMLDivElement>(null);
   const targetScope = scopeRef || scope;

@@ -1,5 +1,5 @@
 import { useRef, useEffect } from "react";
-import { Code2, BarChart3, Sparkles, Palette, Globe, Zap } from "lucide-react";
+import { Code2, BarChart3, Sparkles, Palette, Globe, Zap, FileText } from "lucide-react";
 import { Btn } from "@/components/btn";
 import { LabMark } from "@/components/lab-mark";
 import { gsap, prefersReducedMotion } from "@/lib/motion-system";
@@ -47,6 +47,14 @@ function FloatCard({
   );
 }
 
+function WhatsAppIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.41a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.17 8.17 0 0 1-1.25-4.38c0-4.54 3.7-8.24 8.25-8.24zm4.52 11.59c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.18-.54.06s-1.05-.39-2-1.23c-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.66.31-.23.25-.88.86-.88 2.1 0 1.23.9 2.43 1.03 2.6.13.17 1.77 2.7 4.29 3.78.6.26 1.07.41 1.44.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.07-.12-.22-.19-.47-.32z" />
+    </svg>
+  );
+}
+
 export function Hero() {
   const heroRef = useRef<HTMLElement>(null);
   const eyebrowRef = useRef<HTMLDivElement>(null);
@@ -73,7 +81,7 @@ export function Hero() {
             labmarkRef.current,
             ".hero-card",
           ],
-          { opacity: 1, y: 0, scale: 1 }
+          { opacity: 1, y: 0, scale: 1 },
         );
         return;
       }
@@ -86,7 +94,7 @@ export function Hero() {
           eyebrowRef.current,
           { opacity: 0, y: 14 },
           { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" },
-          0.1
+          0.1,
         );
       }
 
@@ -96,7 +104,7 @@ export function Hero() {
           headlineRef.current,
           { opacity: 0, y: 24 },
           { opacity: 1, y: 0, duration: 0.85, ease: "power4.out" },
-          0.2
+          0.2,
         );
       }
 
@@ -106,7 +114,7 @@ export function Hero() {
           descRef.current,
           { opacity: 0, y: 18 },
           { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" },
-          0.5
+          0.5,
         );
       }
 
@@ -116,7 +124,7 @@ export function Hero() {
           btnsRef.current,
           { opacity: 0, y: 16 },
           { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" },
-          0.65
+          0.65,
         );
       }
 
@@ -126,7 +134,7 @@ export function Hero() {
           labmarkRef.current,
           { opacity: 0, scale: 0.8 },
           { opacity: 1, scale: 1, duration: 0.9, ease: "power3.out" },
-          0.35
+          0.35,
         );
       }
 
@@ -135,7 +143,7 @@ export function Hero() {
         ".hero-card",
         { opacity: 0, scale: 0.9, y: 20 },
         { opacity: 1, scale: 1, y: 0, duration: 0.8, stagger: 0.08, ease: "power3.out" },
-        0.45
+        0.45,
       );
     }, heroRef);
 
@@ -157,48 +165,57 @@ export function Hero() {
             ref={eyebrowRef}
             className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/60 px-4 py-1.5 text-xs text-muted-foreground backdrop-blur"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-            Laboratorio de productos digitales
+            <span className="h-1.5 w-1.5 rounded-full bg-primary animate-ping" />
+            <span className="font-semibold text-primary">Tu Departamento Digital Externo</span>
+            <span className="text-border">·</span>
+            <span>Laboratorio de Sitios en Internet</span>
           </div>
 
           <h1
             ref={headlineRef}
             className="mt-6 text-balance text-5xl font-semibold leading-[1.02] tracking-tight text-gradient sm:text-6xl lg:text-7xl"
           >
-            Diseñamos experiencias digitales que hacen{" "}
+            Construimos tu espacio en internet y{" "}
             <span
               ref={highlightRef}
               className="relative inline-block highlight-orange font-bold uppercase"
             >
-              CRECER
+              ESCALAMOS TUS VENTAS
               <Sparkles className="absolute -top-3 -right-5 h-5 w-5 text-primary animate-pulse" />
-            </span>{" "}
-            negocios.
+            </span>
+            .
           </h1>
 
-          <p
-            ref={descRef}
-            className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground"
-          >
-            Desarrollamos sitios web premium, branding, inteligencia artificial y estrategias
-            digitales para empresas que buscan destacar.
+          <p ref={descRef} className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
+            Operamos como tu{" "}
+            <strong className="text-foreground font-semibold">Departamento Digital Externo</strong>{" "}
+            bajo un modelo híbrido: <span className="text-foreground">Proyectos Setup</span> para
+            construir tu base sólida + <span className="text-foreground">Paquetes Mensuales</span>{" "}
+            de marketing, SEO e IA. Paga solo por lo que necesitas y el tiempo que lo necesitas, con
+            un equipo multidisciplinario a tu medida.
           </p>
 
-          <div
-            ref={btnsRef}
-            className="mt-9 flex flex-wrap items-center gap-4"
-          >
+          <div ref={btnsRef} className="mt-9 flex flex-wrap items-center gap-4">
             <Btn
               as="a"
-              href="https://wa.me/522212829599?text=Hola,%20me%20gustar%C3%ADa%20agendar%20una%20consulta"
+              href="https://wa.me/522212829599?text=Hola,%20me%20gustar%C3%ADa%20reservar%20una%20consultor%C3%ADa%20para%20mi%20empresa"
               target="_blank"
               rel="noopener noreferrer"
               size="lg"
+              variant="primary"
             >
-              Agenda una consulta
+              <WhatsAppIcon className="h-4.5 w-4.5 shrink-0" />
+              <span>Reservar consultoría</span>
             </Btn>
-            <Btn as="a" href="#servicios" size="lg" variant="secondary">
-              Ver servicios
+            <Btn
+              as="a"
+              href="/cuestionario"
+              size="lg"
+              variant="secondary"
+              className="border-[#8A3FFC]/40 bg-[#8A3FFC]/15 text-[#8A3FFC] hover:bg-[#8A3FFC] hover:text-white hover:border-[#8A3FFC] shadow-lg hover:shadow-[0_0_30px_-5px_rgba(138,63,252,0.45)] transition-all duration-300"
+            >
+              <FileText className="h-4 w-4" />
+              <span>Llenar formulario gratuito</span>
             </Btn>
           </div>
         </div>
@@ -212,21 +229,23 @@ export function Hero() {
             <LabMark className="h-40 w-40 opacity-90" hoverPlay />
           </div>
 
-          <FloatCard className="left-0 top-6 w-56" delay={0}>
+          <FloatCard className="left-0 top-6 w-60" delay={0}>
             <div className="mb-2 flex items-center gap-2 text-primary">
               <Code2 className="h-4 w-4" />
-              <span className="text-xs font-medium text-foreground">Código</span>
+              <span className="text-xs font-medium text-foreground">Setup + Iguala Mensual</span>
             </div>
             <pre className="font-mono text-[11px] leading-relaxed text-muted-foreground">
-{`export const site =
-  build({ speed: 100 });`}
+              {`const siteLabs = setup({
+  equipo: "multidisciplinario",
+  modelo: "100% flexible",
+});`}
             </pre>
           </FloatCard>
 
           <FloatCard className="right-0 top-0 w-52" delay={0.6}>
             <div className="mb-3 flex items-center gap-2">
               <BarChart3 className="h-4 w-4 text-primary" />
-              <span className="text-xs font-medium text-foreground">Analytics</span>
+              <span className="text-xs font-medium text-foreground">Ahorro vs. Nómina</span>
             </div>
             <div className="flex h-12 items-end gap-1.5">
               {[40, 65, 45, 80, 55, 95].map((h, i) => (
@@ -239,20 +258,20 @@ export function Hero() {
             </div>
           </FloatCard>
 
-          <FloatCard className="bottom-16 right-4 w-56" delay={1} amp={16}>
+          <FloatCard className="bottom-16 right-4 w-60" delay={1} amp={16}>
             <div className="flex items-center gap-2">
               <Sparkles className="h-4 w-4" style={{ color: "#8A3FFC" }} />
-              <span className="text-xs font-medium text-foreground">AI Assistant</span>
+              <span className="text-xs font-medium text-foreground">Depto. Digital Activo</span>
             </div>
             <p className="mt-2 text-[11px] text-muted-foreground">
-              Optimizando conversión en tiempo real…
+              SEO, Campañas Ads & Automatización en curso…
             </p>
             <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-surface">
               <div
                 className="h-full rounded-full animate-pulse"
                 style={{
                   background: "linear-gradient(90deg, #8A3FFC, #ff7a00)",
-                  width: "75%",
+                  width: "90%",
                 }}
               />
             </div>
@@ -263,19 +282,19 @@ export function Hero() {
               <Globe className="h-4 w-4 text-primary" />
             </div>
             <div>
-              <p className="text-xs font-medium text-foreground">Website</p>
-              <p className="text-[10px] text-muted-foreground">99 / 100 Lighthouse</p>
+              <p className="text-xs font-medium text-foreground">3 Pilares de Solución</p>
+              <p className="text-[10px] text-muted-foreground">Presencia · Atracción · Ventas</p>
             </div>
           </FloatCard>
 
           <FloatCard className="left-8 top-1/2 flex w-auto items-center gap-2" delay={1.3}>
             <Palette className="h-4 w-4 text-primary" />
-            <span className="text-xs font-medium text-foreground">Branding</span>
+            <span className="text-xs font-medium text-foreground">Branding & Menús QR</span>
           </FloatCard>
 
           <FloatCard className="right-16 top-1/2 flex w-auto items-center gap-2" delay={0.9}>
             <Zap className="h-4 w-4 text-primary" />
-            <span className="text-xs font-medium text-foreground">Motion</span>
+            <span className="text-xs font-medium text-foreground">Tarjetas NFC & Maps</span>
           </FloatCard>
         </div>
       </div>

@@ -6,13 +6,13 @@ import { cn } from "@/lib/utils";
 import { Bot } from "lucide-react";
 
 const links = [
+  { label: "Método", href: "/#proceso" },
+  { label: "Soluciones", href: "/#servicios" },
+  { label: "Ventajas", href: "/#beneficios" },
   { label: "Proyectos", href: "/proyectos" },
   { label: "Nosotros", href: "/nosotros" },
-  { label: "Servicios", href: "/#servicios" },
-  { label: "Proceso", href: "/#proceso" },
-  { label: "Cotiza", href: "/#cotiza" },
+  { label: "Diagnóstico", href: "/cuestionario" },
   { label: "FAQ", href: "/#faq" },
-  { label: "Contacto", href: "/#contacto" },
 ];
 
 export function Navbar() {
@@ -42,7 +42,7 @@ export function Navbar() {
           "mt-4 flex w-full max-w-6xl items-center justify-between rounded-full px-4 py-2.5 transition-all duration-300",
           scrolled
             ? "border border-border/80 bg-background/85 backdrop-blur-xl shadow-xl shadow-black/20"
-            : "border border-white/5 bg-background/40 backdrop-blur-md"
+            : "border border-white/5 bg-background/40 backdrop-blur-md",
         )}
       >
         <a
@@ -50,7 +50,10 @@ export function Navbar() {
           className="group flex items-center gap-2 rounded-full p-1 transition-colors"
           aria-label="SiteLabs inicio"
         >
-          <LabMark className="h-8 w-8 transition-transform duration-300 group-hover:scale-105" hoverPlay />
+          <LabMark
+            className="h-8 w-8 transition-transform duration-300 group-hover:scale-105"
+            hoverPlay
+          />
           <span className="hidden text-lg font-bold tracking-tight sm:block transition-colors group-hover:text-primary">
             SiteLabs
           </span>
@@ -61,17 +64,17 @@ export function Navbar() {
             <a
               key={l.href}
               href={l.href}
-              className="group relative rounded-full px-3.5 py-1.5 text-sm font-medium text-muted-foreground transition-colors duration-200 hover:text-foreground"
+              className="group relative rounded-full px-3 py-1.5 text-xs lg:text-sm font-medium text-muted-foreground transition-colors duration-200 hover:text-foreground"
             >
               <span>{l.label}</span>
-              <span className="absolute bottom-1 left-3.5 right-3.5 h-[1.5px] scale-x-0 bg-primary transition-transform duration-250 ease-out group-hover:scale-x-100" />
+              <span className="absolute bottom-1 left-3 right-3 h-[1.5px] scale-x-0 bg-primary transition-transform duration-250 ease-out group-hover:scale-x-100" />
             </a>
           ))}
 
           <button
             type="button"
             onClick={openSupportAgent}
-            className="flex items-center gap-1.5 rounded-full border border-primary/35 bg-primary/10 px-3.5 py-1.5 text-xs font-semibold text-primary shadow-sm transition-all duration-250 hover:border-primary hover:bg-primary/20 hover:text-foreground hover:scale-105 active:scale-95 cursor-pointer"
+            className="flex items-center gap-1.5 rounded-full border border-primary/35 bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary shadow-sm transition-all duration-250 hover:border-primary hover:bg-primary/20 hover:text-foreground hover:scale-105 active:scale-95 cursor-pointer"
           >
             <Bot className="h-3.5 w-3.5 animate-pulse" />
             <span>Soporte IA</span>
@@ -81,13 +84,13 @@ export function Navbar() {
         <div className="hidden md:block">
           <Btn
             as="a"
-            href="https://wa.me/522212829599?text=Hola,%20me%20gustar%C3%ADa%20agendar%20una%20consulta"
+            href="https://wa.me/522212829599?text=Hola,%20me%20gustar%C3%ADa%20agendar%20una%20consulta%20para%20mi%20empresa"
             target="_blank"
             rel="noopener noreferrer"
             size="md"
-            className="shadow-md shadow-primary/20 hover:shadow-primary/40"
+            className="shadow-md shadow-primary/20 hover:shadow-primary/40 text-xs font-semibold px-4 py-2"
           >
-            Agenda una consulta
+            Agendar Consulta
           </Btn>
         </div>
 
@@ -98,9 +101,21 @@ export function Navbar() {
           aria-label="Menú"
         >
           <div className="flex h-4 w-5 flex-col justify-between">
-            <span className={cn("h-0.5 w-full bg-foreground transition-all", open && "rotate-45 translate-y-1.5")} />
-            <span className={cn("h-0.5 w-full bg-foreground transition-all", open && "opacity-0")} />
-            <span className={cn("h-0.5 w-full bg-foreground transition-all", open && "-rotate-45 -translate-y-1.5")} />
+            <span
+              className={cn(
+                "h-0.5 w-full bg-foreground transition-all",
+                open && "rotate-45 translate-y-1.5",
+              )}
+            />
+            <span
+              className={cn("h-0.5 w-full bg-foreground transition-all", open && "opacity-0")}
+            />
+            <span
+              className={cn(
+                "h-0.5 w-full bg-foreground transition-all",
+                open && "-rotate-45 -translate-y-1.5",
+              )}
+            />
           </div>
         </button>
       </nav>
@@ -137,13 +152,13 @@ export function Navbar() {
             <div className="mt-2">
               <Btn
                 as="a"
-                href="https://wa.me/522212829599?text=Hola,%20me%20gustar%C3%ADa%20agendar%20una%20consulta"
+                href="https://wa.me/522212829599?text=Hola,%20me%20gustar%C3%ADa%20agendar%20una%20consulta%20para%20mi%20empresa"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full"
                 magnetic={false}
               >
-                Agenda una consulta
+                Agendar Consulta
               </Btn>
             </div>
           </div>

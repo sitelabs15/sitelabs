@@ -1,5 +1,13 @@
 import { useRef, useEffect } from "react";
-import { Mail, MessageCircle, MapPin, Linkedin, Instagram, Youtube, ArrowRight } from "lucide-react";
+import {
+  Mail,
+  MessageCircle,
+  MapPin,
+  Linkedin,
+  Instagram,
+  Youtube,
+  ArrowRight,
+} from "lucide-react";
 import { LabMark } from "@/components/lab-mark";
 import { MadeWithLoveBadge } from "@/components/made-with-love-badge";
 import { gsap, ScrollTrigger, prefersReducedMotion } from "@/lib/motion-system";
@@ -30,23 +38,23 @@ const socialLinks = [
 
 const cols = [
   {
-    title: "Servicios",
+    title: "3 Pilares de Solución",
     links: [
-      { label: "Sitio Web", href: "/#servicios" },
-      { label: "Branding / Rebranding", href: "/#servicios" },
-      { label: "Tiendas en Línea", href: "/#servicios" },
-      { label: "Renders de Productos", href: "/#servicios" },
-      { label: "Pasarelas de Pago", href: "/#servicios" },
+      { label: "Pilar 1: Presencia e Identidad", href: "/#servicios" },
+      { label: "Pilar 2: Atracción & SEO", href: "/#servicios" },
+      { label: "Pilar 3: Conversión & IA", href: "/#servicios" },
+      { label: "Google Maps & Tarjetas NFC", href: "/#servicios" },
+      { label: "Automatizaciones con IA", href: "/#ia-automatizaciones" },
     ],
   },
   {
-    title: "Empresa",
+    title: "Metodología",
     links: [
-      { label: "Proceso", href: "/#proceso" },
-      { label: "Casos de éxito", href: "/proyectos" },
-      { label: "Cotiza", href: "/#cotizador" },
-      { label: "FAQ", href: "/#faq" },
-      { label: "Contacto", href: "mailto:contacto@sitelabs.com.mx" },
+      { label: "El Embudo SiteLabs", href: "/#proceso" },
+      { label: "Ventajas SiteLabs", href: "/#beneficios" },
+      { label: "Casos de Éxito", href: "/proyectos" },
+      { label: "Diagnóstico Comercial", href: "/cuestionario" },
+      { label: "Preguntas Frecuentes", href: "/#faq" },
     ],
   },
 ];
@@ -78,7 +86,7 @@ export function Footer() {
             duration: 0.7,
             stagger: 0.08,
             ease: "power2.out",
-          }
+          },
         ),
       });
     }, footerRef);
@@ -94,14 +102,18 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-4">
           <div className="footer-anim-item lg:col-span-2 opacity-0 will-change-transform">
             <a href="/" className="flex items-center gap-2 group w-fit" data-cursor-hover>
-              <LabMark className="h-9 w-9 transition-transform duration-300 group-hover:scale-105" hoverPlay />
+              <LabMark
+                className="h-9 w-9 transition-transform duration-300 group-hover:scale-105"
+                hoverPlay
+              />
               <span className="text-xl font-bold tracking-tight text-foreground transition-colors group-hover:text-primary">
                 SiteLabs
               </span>
             </a>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
-              Un laboratorio de productos digitales. Diseñamos experiencias donde el rendimiento y la
-              estética trabajan juntos para hacer crecer negocios.
+              Tu Departamento Digital Externo · Laboratorio de sitios en internet. Combinamos
+              Proyectos Setup de infraestructura sólida con Paquetes Mensuales de crecimiento
+              continuo adaptados 100% a tu medida.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               {socialLinks.map((item) => (
@@ -120,7 +132,9 @@ export function Footer() {
 
           {cols.map((c) => (
             <div key={c.title} className="footer-anim-item opacity-0 will-change-transform">
-              <h4 className="text-sm font-semibold text-foreground tracking-wide uppercase">{c.title}</h4>
+              <h4 className="text-sm font-semibold text-foreground tracking-wide uppercase">
+                {c.title}
+              </h4>
               <ul className="mt-4 space-y-3">
                 {c.links.map((l) => (
                   <li key={l.label}>
@@ -169,7 +183,9 @@ export function Footer() {
 
           <MadeWithLoveBadge />
 
-          <p className="text-xs text-muted-foreground/80">© {new Date().getFullYear()} SiteLabs. Todos los derechos reservados.</p>
+          <p className="text-xs text-muted-foreground/80">
+            © {new Date().getFullYear()} SiteLabs. Todos los derechos reservados.
+          </p>
         </div>
       </div>
     </footer>

@@ -13,6 +13,8 @@ import type { LucideIcon } from "lucide-react";
 
 export interface ServiceDetail {
   icon: LucideIcon;
+  pillar?: string;
+  pillarBadge?: string;
   title: string;
   desc: string;
   fullDescription: string;
@@ -121,10 +123,11 @@ export function ServiceModal({
   const isPurple = accentColor === "purple";
 
   const whatsappMessage = encodeURIComponent(
-    `Hola, me interesa el servicio de ${service.title}. ¿Podrían darme más información?`,
+    `Hola, me gustaría agendar una consultoría para ${service.title} en mi negocio.`,
   );
   const defaultWhatsappUrl = `https://wa.me/522212829599?text=${whatsappMessage}`;
-  const finalCtaUrl = ctaUrl || (isPurple ? "https://automatika-nu.vercel.app/" : defaultWhatsappUrl);
+  const finalCtaUrl =
+    ctaUrl || (isPurple ? "https://automatika-nu.vercel.app/" : defaultWhatsappUrl);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -145,6 +148,18 @@ export function ServiceModal({
         {/* Content */}
         <div className="space-y-6 p-6 pt-5">
           <DialogHeader className="space-y-3">
+            {service.pillarBadge && (
+              <span
+                className={cn(
+                  "inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider border",
+                  isPurple
+                    ? "border-[#8A3FFC]/30 bg-[#8A3FFC]/10 text-[#8A3FFC]"
+                    : "border-primary/30 bg-primary/10 text-primary",
+                )}
+              >
+                {service.pillarBadge}
+              </span>
+            )}
             <div className="flex items-center gap-3">
               <div
                 className={cn(
@@ -173,7 +188,7 @@ export function ServiceModal({
                 isPurple ? "text-[#8A3FFC]" : "text-primary",
               )}
             >
-              ¿Qué incluye?
+              Solución y Entregables Clave
             </h4>
             <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               {service.features.map((feature) => (
@@ -181,16 +196,12 @@ export function ServiceModal({
                   <div
                     className={cn(
                       "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full",
-                      isPurple
-                        ? "bg-[#8A3FFC]/15 text-[#8A3FFC]"
-                        : "bg-primary/15 text-primary",
+                      isPurple ? "bg-[#8A3FFC]/15 text-[#8A3FFC]" : "bg-primary/15 text-primary",
                     )}
                   >
                     <Check className="h-3 w-3" />
                   </div>
-                  <span className="text-sm leading-relaxed text-muted-foreground">
-                    {feature}
-                  </span>
+                  <span className="text-sm leading-relaxed text-muted-foreground">{feature}</span>
                 </li>
               ))}
             </ul>
@@ -212,7 +223,7 @@ export function ServiceModal({
             data-cursor-hover
           >
             <MessageCircle className="h-5 w-5" />
-            Preguntar por este servicio
+            <span>Agendar consultoría</span>
           </motion.a>
         </div>
       </DialogContent>

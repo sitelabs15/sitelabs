@@ -59,7 +59,7 @@
   --accent: #ff7a00;
   --accent-foreground: #ffffff;
 
-  --ai: #8A3FFC;
+  --ai: #8a3ffc;
 
   --destructive: #ef4444;
   --destructive-foreground: #fafafa;
@@ -76,13 +76,17 @@
 
   *:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--primary);
+    box-shadow:
+      0 0 0 2px var(--background),
+      0 0 0 4px var(--primary);
   }
 
   body {
     background-color: var(--background);
     color: var(--foreground);
-    font-feature-settings: "rlig" 1, "calt" 1;
+    font-feature-settings:
+      "rlig" 1,
+      "calt" 1;
     overflow-x: hidden;
     min-height: 100vh;
   }
@@ -172,14 +176,18 @@
   .highlight-orange {
     color: #ff7a00;
     -webkit-text-fill-color: #ff7a00;
-    text-shadow: 0 0 25px rgba(255, 122, 0, 0.85), 0 0 50px rgba(255, 122, 0, 0.4);
+    text-shadow:
+      0 0 25px rgba(255, 122, 0, 0.85),
+      0 0 50px rgba(255, 122, 0, 0.4);
     filter: drop-shadow(0 0 15px rgba(255, 122, 0, 0.7));
   }
 
   .highlight-purple {
-    color: #8A3FFC;
-    -webkit-text-fill-color: #8A3FFC;
-    text-shadow: 0 0 25px rgba(138, 63, 252, 0.85), 0 0 50px rgba(138, 63, 252, 0.4);
+    color: #8a3ffc;
+    -webkit-text-fill-color: #8a3ffc;
+    text-shadow:
+      0 0 25px rgba(138, 63, 252, 0.85),
+      0 0 50px rgba(138, 63, 252, 0.4);
     filter: drop-shadow(0 0 15px rgba(138, 63, 252, 0.7));
   }
 }
@@ -205,7 +213,9 @@
 
 /* Reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after {
+  *,
+  ::before,
+  ::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

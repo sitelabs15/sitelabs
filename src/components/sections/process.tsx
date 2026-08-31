@@ -1,70 +1,63 @@
 import { useState, useRef, useEffect } from "react";
 import {
-  MessageSquare,
-  Palette,
-  Code2,
+  Search,
+  Compass,
   Rocket,
+  ShieldCheck,
   FolderKanban,
-  Heart,
   Sparkles,
   ArrowRight,
+  TrendingUp,
+  LineChart,
+  FileText,
 } from "lucide-react";
 import { Btn } from "@/components/btn";
 import { cn } from "@/lib/utils";
-import { gsap, ScrollTrigger, prefersReducedMotion, isDesktopPointer } from "@/lib/motion-system";
+import { gsap, ScrollTrigger, prefersReducedMotion } from "@/lib/motion-system";
 
 interface Phase {
   id: string;
   phaseNum: string;
   title: string;
   desc: string;
-  icon: typeof MessageSquare;
+  icon: typeof Search;
   chips: string[];
   nodeLabel: string;
 }
 
 const PHASES: Phase[] = [
   {
-    id: "consultoria",
-    phaseNum: "FASE 01",
-    title: "Consultoría & Descubrimiento",
-    desc: "Te escuchamos y entendemos qué necesitas. Analizamos tu negocio, caso de uso y te damos un presupuesto real.",
-    icon: MessageSquare,
-    chips: ["Videollamada 1 a 1", "Estudio de tu proyecto", "Presupuesto personalizado"],
-    nodeLabel: "Consulta",
+    id: "diagnostico",
+    phaseNum: "FASE 01 · SIN COSTO",
+    title: "01. Diagnóstico Inicial Gratuito",
+    desc: "Programa una llamada breve de 20-30 minutos o completa el formulario web para entender a fondo el reto comercial de tu empresa, evaluar tus canales actuales y detectar fugas de clientes.",
+    icon: Search,
+    chips: ["Llamada 1 a 1 Gratuita", "Detección de Retos Comerciales", "Evaluación de Fugas"],
+    nodeLabel: "01. Diagnóstico",
   },
   {
-    id: "estrategia",
-    phaseNum: "FASE 02",
-    title: "Estrategia & Diseño UI/UX",
-    desc: "Decidimos estructura, estética y funcionalidades. Wireframes interactivos, sistema de marca y mapa de contenido.",
-    icon: Palette,
-    chips: ["Wireframes interactivos", "Paleta de colores", "Aprobación de cliente"],
-    nodeLabel: "Diseño",
+    id: "setup",
+    phaseNum: "FASE 02 · SETUP & CONSTRUCCIÓN",
+    title: "02. Auditoría y Setup de Infraestructura",
+    desc: "Inversión inicial de desarrollo. Construcción de tu espacio propio en internet y cimientos digitales: desarrollo web de alta conversión, identidad de marca, pasarelas de pago y catálogos.",
+    icon: Compass,
+    chips: ["Desarrollo Web & E-commerce", "Identidad & Branding", "Setup Inicial"],
+    nodeLabel: "02. Setup Base",
   },
   {
-    id: "desarrollo",
-    phaseNum: "FASE 03",
-    title: "Desarrollo & Integración IA",
-    desc: "Convertimos el plan en realidad. Código optimizado, arquitectura escalable, diseño responsive y agentes de IA.",
-    icon: Code2,
-    chips: ["Código limpio", "100% responsive", "Pruebas en tiempo real"],
-    nodeLabel: "Dev & IA",
-  },
-  {
-    id: "lanzamiento",
-    phaseNum: "FASE 04",
-    title: "Lanzamiento & Crecimiento",
-    desc: "Publicamos tu producto web y te enseñamos a operarlo. Dominio, hosting, analítica y soporte continuo.",
+    id: "crecimiento",
+    phaseNum: "FASE 03 · PLAN MENSUAL",
+    title: "03. Hosting, Mantenimiento & Crecimiento",
+    desc: "Plan mensual flexible que cubre tu hosting de alta velocidad, modificaciones y ajustes mensuales, soporte técnico, SEO y pauta publicitaria para mantener tu sitio siempre activo.",
     icon: Rocket,
-    chips: ["Dominio + hosting", "Tutorial personalizado", "Soporte post-lanzamiento"],
-    nodeLabel: "Launch",
+    chips: ["Hosting de Alta Velocidad", "Modificaciones Mensuales", "Soporte & Crecimiento"],
+    nodeLabel: "03. Mantenimiento",
   },
 ];
 
 export function Process() {
   const [activeStepIndex, setActiveStepIndex] = useState<number>(0);
-  const activePhase = PHASES[activeStepIndex];
+  const activePhase = PHASES[activeStepIndex] || PHASES[0];
 
   const sectionRef = useRef<HTMLElement>(null);
   const labelRef = useRef<HTMLDivElement>(null);
@@ -93,7 +86,7 @@ export function Process() {
             ctaRef.current,
             sideCardRef.current,
           ],
-          { opacity: 1, y: 0, scale: 1 }
+          { opacity: 1, y: 0, scale: 1 },
         );
         if (progressBarRef.current) {
           progressBarRef.current.style.height = "100%";
@@ -114,7 +107,7 @@ export function Process() {
         introTl.fromTo(
           labelRef.current,
           { opacity: 0, y: 14 },
-          { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }
+          { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" },
         );
       }
 
@@ -123,7 +116,7 @@ export function Process() {
           titleRef.current,
           { opacity: 0, y: 32, filter: "blur(8px)" },
           { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.85, ease: "power4.out" },
-          "-=0.4"
+          "-=0.4",
         );
       }
 
@@ -132,7 +125,7 @@ export function Process() {
           descRef.current,
           { opacity: 0, y: 20 },
           { opacity: 1, y: 0, duration: 0.75, ease: "power3.out" },
-          "-=0.5"
+          "-=0.5",
         );
       }
 
@@ -146,7 +139,7 @@ export function Process() {
           animation: gsap.fromTo(
             progressBarRef.current,
             { height: "0%" },
-            { height: "100%", ease: "none" }
+            { height: "100%", ease: "none" },
           ),
         });
       }
@@ -163,7 +156,7 @@ export function Process() {
           animation: gsap.fromTo(
             el,
             { opacity: 0, y: 25 },
-            { opacity: 1, y: 0, duration: 0.75, ease: "power3.out" }
+            { opacity: 1, y: 0, duration: 0.75, ease: "power3.out" },
           ),
         });
 
@@ -211,7 +204,7 @@ export function Process() {
           animation: gsap.fromTo(
             ctaRef.current,
             { opacity: 0, y: 20, scale: 0.97 },
-            { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "power3.out" }
+            { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "power3.out" },
           ),
         });
       }
@@ -237,39 +230,33 @@ export function Process() {
             ref={labelRef}
             className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-primary"
           >
-            <span>Proceso</span>
+            <span>Metodología · El Embudo SiteLabs</span>
           </div>
 
           <h2
             ref={titleRef}
             className="mt-4 text-4xl font-bold tracking-tight text-gradient sm:text-5xl"
           >
-            Cómo{" "}
+            De la evaluación inicial al{" "}
             <span className="relative inline-block highlight-orange font-bold">
-              trabajamos
+              crecimiento
               <Sparkles className="absolute -top-2.5 -right-4.5 h-4 w-4 text-primary animate-pulse" />
-            </span>
+            </span>{" "}
+            continuo.
           </h2>
-          <p
-            ref={descRef}
-            className="mt-4 text-lg leading-relaxed text-muted-foreground"
-          >
-            4 fases simples. Resultados claros. Tú siempre tienes el control.
+          <p ref={descRef} className="mt-4 text-lg leading-relaxed text-muted-foreground">
+            Un modelo claro en 3 etapas: Diagnóstico sin costo para evaluar retos comerciales,
+            Proyecto Setup para construir tu infraestructura digital y Paquetes Mensuales para
+            operar como tu departamento digital externo.
           </p>
         </div>
 
         {/* Two-Column Process Layout */}
         <div className="mt-16 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
           {/* Left Column: Vertical Timeline Steps */}
-          <div
-            ref={timelineContainerRef}
-            className="relative lg:col-span-7 space-y-7"
-          >
+          <div ref={timelineContainerRef} className="relative lg:col-span-7 space-y-7">
             {/* Vertical Connecting Line Track */}
-            <div
-              aria-hidden="true"
-              className="absolute left-6 top-8 bottom-8 w-0.5 bg-border/60"
-            />
+            <div aria-hidden="true" className="absolute left-6 top-8 bottom-8 w-0.5 bg-border/60" />
             {/* Animated Progressive Orange Line */}
             <div
               ref={progressBarRef}
@@ -288,10 +275,10 @@ export function Process() {
                   onClick={() => setActiveStepIndex(idx)}
                   onMouseEnter={() => setActiveStepIndex(idx)}
                   className={cn(
-                    "process-step-item group relative flex items-start gap-5 rounded-2xl p-4 sm:p-5 transition-all duration-300 cursor-pointer border opacity-0 will-change-transform",
+                    "process-step-item group relative flex items-start gap-5 rounded-2xl p-5 sm:p-6 transition-all duration-300 cursor-pointer border opacity-0 will-change-transform",
                     isActive
                       ? "border-primary/40 bg-card/90 shadow-[0_0_30px_-10px_rgba(255,122,0,0.25)] backdrop-blur-xl"
-                      : "border-transparent bg-card/30 hover:bg-card/60 hover:border-border/60"
+                      : "border-transparent bg-card/30 hover:bg-card/60 hover:border-border/60",
                   )}
                   data-cursor-hover
                 >
@@ -301,7 +288,7 @@ export function Process() {
                       "relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl transition-all duration-300 shadow-md",
                       isActive
                         ? "bg-gradient-to-br from-primary to-orange-600 text-primary-foreground shadow-[0_0_20px_rgba(255,122,0,0.5)] scale-105"
-                        : "bg-surface border border-border/80 text-muted-foreground group-hover:text-foreground group-hover:border-primary/30"
+                        : "bg-surface border border-border/80 text-muted-foreground group-hover:text-foreground group-hover:border-primary/30",
                     )}
                   >
                     <IconComp className="h-5 w-5" />
@@ -312,7 +299,7 @@ export function Process() {
                     <span
                       className={cn(
                         "text-[11px] font-bold uppercase tracking-wider transition-colors duration-200",
-                        isActive ? "text-primary font-extrabold" : "text-muted-foreground/70"
+                        isActive ? "text-primary font-extrabold" : "text-muted-foreground/70",
                       )}
                     >
                       {phase.phaseNum}
@@ -320,7 +307,7 @@ export function Process() {
                     <h3
                       className={cn(
                         "mt-1 text-xl font-bold tracking-tight transition-colors duration-200",
-                        isActive ? "text-foreground" : "text-foreground/80"
+                        isActive ? "text-foreground" : "text-foreground/80",
                       )}
                     >
                       {phase.title}
@@ -328,7 +315,9 @@ export function Process() {
                     <p
                       className={cn(
                         "mt-2 text-sm leading-relaxed transition-opacity duration-200",
-                        isActive ? "text-muted-foreground opacity-100" : "text-muted-foreground/80 opacity-80"
+                        isActive
+                          ? "text-muted-foreground opacity-100"
+                          : "text-muted-foreground/80 opacity-80",
                       )}
                     >
                       {phase.desc}
@@ -343,7 +332,7 @@ export function Process() {
                             "rounded-full px-3 py-1 text-xs font-medium border transition-all duration-200",
                             isActive
                               ? "border-primary/40 bg-primary/10 text-primary"
-                              : "border-border/60 bg-surface/60 text-muted-foreground"
+                              : "border-border/60 bg-surface/60 text-muted-foreground",
                           )}
                         >
                           {chip}
@@ -355,18 +344,32 @@ export function Process() {
               );
             })}
 
-            {/* Bottom CTA Button */}
-            <div ref={ctaRef} className="pt-3 pl-3 opacity-0 will-change-transform">
+            {/* Bottom CTA Buttons */}
+            <div
+              ref={ctaRef}
+              className="pt-3 pl-3 flex flex-wrap items-center gap-3.5 opacity-0 will-change-transform"
+            >
               <Btn
                 as="a"
-                href="https://wa.me/522212829599?text=Hola,%20me%20gustar%C3%ADa%20agendar%20una%20consulta"
+                href="https://wa.me/522212829599?text=Hola,%20me%20gustar%C3%ADa%20reservar%20una%20consultor%C3%ADa%20para%20mi%20empresa"
                 target="_blank"
                 rel="noopener noreferrer"
                 size="lg"
                 className="w-full sm:w-auto shadow-lg hover:shadow-[0_0_30px_-5px_rgba(255,122,0,0.6)] transition-all duration-300 hover:scale-[1.02]"
               >
-                <span>Agenda una consulta de diagnóstico</span>
+                <span>Reservar consultoría</span>
                 <ArrowRight className="h-4 w-4" />
+              </Btn>
+
+              <Btn
+                as="a"
+                href="/cuestionario"
+                size="lg"
+                variant="secondary"
+                className="w-full sm:w-auto border-[#8A3FFC]/40 bg-[#8A3FFC]/15 text-[#8A3FFC] hover:bg-[#8A3FFC] hover:text-white hover:border-[#8A3FFC] shadow-lg hover:shadow-[0_0_30px_-5px_rgba(138,63,252,0.45)] transition-all duration-300 hover:scale-[1.02]"
+              >
+                <FileText className="h-4 w-4" />
+                <span>Llenar formulario gratuito</span>
               </Btn>
             </div>
           </div>
@@ -377,8 +380,8 @@ export function Process() {
               ref={sideCardRef}
               className="relative rounded-3xl border border-primary/30 bg-card/90 p-6 sm:p-8 shadow-[0_0_50px_-15px_rgba(255,122,0,0.25)] backdrop-blur-2xl will-change-transform"
             >
-              {/* Top Diagram Node Pills */}
-              <div className="grid grid-cols-4 gap-2 text-center">
+              {/* Top Diagram Node Pills (3 Pillars) */}
+              <div className="grid grid-cols-3 gap-2 text-center">
                 {PHASES.map((p, idx) => {
                   const isNodeActive = activeStepIndex === idx;
                   const NodeIcon = p.icon;
@@ -388,10 +391,10 @@ export function Process() {
                       type="button"
                       onClick={() => setActiveStepIndex(idx)}
                       className={cn(
-                        "flex flex-col items-center gap-1.5 rounded-xl border p-2.5 text-[11px] font-semibold transition-all duration-300",
+                        "flex flex-col items-center gap-1.5 rounded-xl border p-2.5 text-[11px] font-semibold transition-all duration-300 cursor-pointer",
                         isNodeActive
                           ? "border-primary bg-primary/20 text-primary shadow-[0_0_15px_rgba(255,122,0,0.4)] scale-105"
-                          : "border-border/60 bg-surface/80 text-muted-foreground hover:border-primary/30 hover:text-foreground"
+                          : "border-border/60 bg-surface/80 text-muted-foreground hover:border-primary/30 hover:text-foreground",
                       )}
                     >
                       <NodeIcon className="h-4 w-4" />
@@ -401,14 +404,18 @@ export function Process() {
                 })}
               </div>
 
-              {/* Connecting Tree Lines (SVG) */}
+              {/* Connecting Tree Lines (SVG for 3 nodes) */}
               <div className="relative h-12 w-full my-2" aria-hidden="true">
                 <svg className="h-full w-full stroke-primary/40" viewBox="0 0 300 48" fill="none">
-                  <path d="M 37.5 0 L 37.5 16 Q 37.5 24 50 24 L 150 24" strokeWidth="1.5" />
-                  <path d="M 112.5 0 L 112.5 16 Q 112.5 24 125 24 L 150 24" strokeWidth="1.5" />
-                  <path d="M 187.5 0 L 187.5 16 Q 187.5 24 175 24 L 150 24" strokeWidth="1.5" />
-                  <path d="M 262.5 0 L 262.5 16 Q 262.5 24 250 24 L 150 24" strokeWidth="1.5" />
-                  <path d="M 150 24 L 150 48" strokeWidth="2" stroke="#ff7a00" className="animate-pulse" />
+                  <path d="M 50 0 L 50 16 Q 50 24 75 24 L 150 24" strokeWidth="1.5" />
+                  <path d="M 150 0 L 150 24" strokeWidth="1.5" />
+                  <path d="M 250 0 L 250 16 Q 250 24 225 24 L 150 24" strokeWidth="1.5" />
+                  <path
+                    d="M 150 24 L 150 48"
+                    strokeWidth="2"
+                    stroke="#ff7a00"
+                    className="animate-pulse"
+                  />
                 </svg>
               </div>
 
@@ -419,19 +426,19 @@ export function Process() {
               >
                 <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1 text-xs font-semibold text-primary">
                   <Sparkles className="h-3.5 w-3.5 animate-spin" />
-                  <span>Tu proyecto, paso a paso</span>
+                  <span>Metodología SiteLabs B2B</span>
                 </div>
 
                 {/* Sub Nodes Flow */}
                 <div className="grid grid-cols-2 gap-3 pt-1">
                   <div className="flex items-center justify-center gap-2 rounded-xl border border-border bg-card/60 p-3 text-xs font-medium text-foreground">
-                    <Heart className="h-4 w-4 text-rose-500 fill-rose-500/20" />
-                    <span>Tu marca</span>
+                    <ShieldCheck className="h-4 w-4 text-emerald-400" />
+                    <span>Cero riesgo de inversión</span>
                   </div>
 
                   <div className="flex items-center justify-center gap-2 rounded-xl border border-border bg-card/60 p-3 text-xs font-medium text-foreground">
-                    <FolderKanban className="h-4 w-4 text-amber-400" />
-                    <span>En progreso</span>
+                    <TrendingUp className="h-4 w-4 text-amber-400" />
+                    <span>Máximo retorno (ROI)</span>
                   </div>
                 </div>
 
@@ -464,7 +471,7 @@ export function Process() {
                   <div className="mt-4 flex justify-center items-center gap-1.5">
                     <span className="h-2 w-2 rounded-full bg-primary animate-ping" />
                     <span className="text-[11px] font-mono font-bold text-primary">
-                      PRODUCTO DIGITAL SITE LABS
+                      ESTRATEGIA VALIDADA SITELABS
                     </span>
                   </div>
                 </div>
